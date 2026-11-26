@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Force X Group • 3D Interactive Physics Lab</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #060b16;
+      --bg-panel: #0c1426;
+      --bg-card: #111c33;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --accent-cyan: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-base);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .lab-grid-bg {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.06), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .glass-panel {
+      background: rgba(12, 20, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+    .hud-chip {
+      background: rgba(6, 11, 22, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #060b16;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #060b16;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+      cursor: pointer;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
+    #viewport-container canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+    #viewport-container canvas:active { cursor: grabbing; }
+    .classroom-expanded #sidebar-desktop { display: none !important; }
+    .classroom-expanded #viewport-wrapper { height: 560px !important; }
+  </style>
+</head>
+<body class="lab-grid-bg min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80 px-3 sm:px-5 py-2.5">
+    <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200" aria-label="Toggle syllabus menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+          <i data-lucide="atom" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">Air Force X Group • 3D Physics Lab</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Agniveer Vayu</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate hidden sm:block">Trishakti Defence Academy • Interactive 19-Chapter Formula &amp; Real-Life Application Simulator</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-syllabus-modal" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700/80 transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span class="hidden sm:inline">Full Syllabus</span>
+          <span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 font-mono-tech text-[10px]">19</span>
+        </button>
+
+        <button id="btn-lang-toggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-amber-500/30 transition" title="Toggle English / Hinglish teaching mode">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <button id="btn-classroom-mode" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-xs font-semibold text-sky-300 border border-sky-500/40 transition" title="Expand 3D Lab for Classroom Projector">
+          <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+          <span id="classroom-label">Classroom Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div id="app-shell" class="max-w-[1600px] w-full mx-auto flex-1 flex flex-col lg:flex-row gap-4 p-3 sm:p-4">
+
+    <!-- Mobile Sidebar Drawer Backdrop -->
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar: 19-Chapter Syllabus Navigator -->
+    <aside id="sidebar-desktop" class="fixed lg:static inset-y-0 left-0 z-50 lg:z-auto w-80 max-w-[85vw] lg:w-80 shrink-0 glass-panel lg:rounded-2xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:h-[calc(100vh-88px)] lg:sticky lg:top-[72px]">
+      <div class="p-3.5 border-b border-slate-800/80 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400">IAF Group X Syllabus</h2>
+            <p class="text-[11px] text-slate-400">25 Qs • 25 Marks • +1 / -0.25</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="taught-counter" class="text-[11px] font-mono-tech px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0/19</span>
+            <button id="btn-close-drawer" class="lg:hidden p-1 rounded hover:bg-slate-800 text-slate-400">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search input -->
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="syllabus-search" type="text" placeholder="Search chapter or formula..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <!-- Class Filter Pills -->
+        <div class="grid grid-cols-3 gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-800">
+          <button data-filter="all" class="filter-btn px-2 py-1 rounded text-[11px] font-semibold bg-sky-500 text-slate-950 transition">All (19)</button>
+          <button data-filter="11" class="filter-btn px-2 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-white transition">Class 11</button>
+          <button data-filter="12" class="filter-btn px-2 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-white transition">Class 12</button>
+        </div>
+      </div>
+
+      <!-- Chapter List -->
+      <div id="chapter-list" class="flex-1 overflow-y-auto custom-scroll p-2 space-y-1"></div>
+    </aside>
+
+    <!-- Main Right Content Area -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4">
+
+      <!-- Active Chapter Header Strip -->
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="ch-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono-tech font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">CH 02 • CLASS 11</span>
+            <span id="ch-weightage" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">High Priority</span>
+            <span id="ch-sim-tag" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">3D WebGL Active</span>
+          </div>
+          <h2 id="ch-title" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Kinematics</h2>
+          <p id="ch-subtitle" class="text-xs text-slate-400 mt-0.5">Projectile Motion, Equations of Motion &amp; Relative Velocity</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-prev-ch" class="p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Previous Chapter">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-mark-taught" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700/70 transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400"></i>
+            <span id="mark-taught-text">Mark Taught</span>
+          </button>
+          <button id="btn-next-ch" class="p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Next Chapter">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Simulation Stage + Interactive Parameter Controls -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <!-- 3D Canvas Viewport -->
+        <div class="xl:col-span-8 glass-panel rounded-2xl overflow-hidden flex flex-col">
+          <div id="viewport-wrapper" class="relative w-full h-[360px] sm:h-[430px] bg-[#040812] select-none">
+            <div id="viewport-container" class="w-full h-full"></div>
+
+            <!-- Top HUD Row (Formula + Orbit Hint, zero overlap) -->
+            <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+              <div class="hud-chip rounded-xl px-3 py-2 min-w-0 max-w-full sm:max-w-[68%]">
+                <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-sky-400 mb-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                  <span id="hud-sim-name" class="truncate">3D Projectile Range Lab</span>
+                </div>
+                <div id="hud-primary-formula" class="font-mono-tech text-xs font-bold text-white leading-snug break-words">R = u² sin(2θ) / g</div>
+              </div>
+
+              <div class="hidden md:flex hud-chip rounded-lg px-2.5 py-1.5 items-center gap-1.5 text-[11px] text-slate-300 shrink-0">
+                <i data-lucide="move-3d" class="w-3.5 h-3.5 text-sky-400"></i>
+                <span>Drag 360° • Scroll Zoom</span>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Live Telemetry Readouts -->
+            <div id="hud-telemetry" class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none"></div>
+          </div>
+
+          <!-- Simulation Transport Bar -->
+          <div class="bg-slate-950/90 border-t border-slate-800/80 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="btn-play-pause" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">
+                <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                <span id="play-pause-text">Pause</span>
+              </button>
+              <button id="btn-reset-sim" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset</span>
+              </button>
+              <button id="btn-reset-cam" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Reset View</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-400 mr-1">Speed:</span>
+              <button data-speed="0.25" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 hover:bg-slate-700 transition">0.25x</button>
+              <button data-speed="1" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">1x</button>
+              <button data-speed="2" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 hover:bg-slate-700 transition">2x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Formula Sliders & Teacher Demo Box -->
+        <div class="xl:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
+                <h3 class="text-sm font-bold text-white">Interactive Lab Controls</h3>
+              </div>
+              <button id="btn-preset-default" class="text-[11px] font-medium text-sky-400 hover:text-sky-300">Default Values</button>
+            </div>
+
+            <!-- Dynamic Sliders Container -->
+            <div id="controls-container" class="space-y-3.5"></div>
+          </div>
+
+          <!-- Classroom Demo Script Callout -->
+          <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Teacher's Live Demo Script
+              </span>
+              <span id="demo-lang-pill" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200">EN</span>
+            </div>
+            <p id="teacher-demo-script" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teaching Deck Tabs: Real-Life Applications | All Formulas | Quick Exam Check -->
+      <section class="glass-panel rounded-2xl overflow-hidden">
+        <div class="border-b border-slate-800/80 px-3 sm:px-4 pt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1">
+            <button data-tab="applications" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-sky-400 text-sky-300 transition flex items-center gap-1.5">
+              <i data-lucide="plane" class="w-4 h-4"></i>
+              <span>Real-Life &amp; Air Force Applications</span>
+            </button>
+            <button data-tab="formulas" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="sigma" class="w-4 h-4"></i>
+              <span>Chapter Formulas &amp; Units</span>
+            </button>
+            <button data-tab="quiz" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+              <span>X-Group Concept Check</span>
+            </button>
+          </div>
+          <div id="quiz-score-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono-tech text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg mb-2">
+            Score: <span id="global-quiz-score">0</span>/<span id="global-quiz-total">38</span>
+          </div>
+        </div>
+
+        <div id="tab-content" class="p-4 sm:p-5"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Full Syllabus & Exam Pattern Modal -->
+  <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-700/80 shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white">Indian Air Force Agniveer Vayu (Group X) — Physics Syllabus</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Official 19-Chapter CBSE Class 11 &amp; 12 Curriculum • Click any chapter to launch its 3D Lab</p>
+        </div>
+        <button id="btn-close-modal" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Physics Questions</div>
+            <div class="text-lg font-extrabold font-mono-tech text-sky-400">25 Qs</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Total X-Group Paper</div>
+            <div class="text-lg font-extrabold font-mono-tech text-white">70 Qs / 60m</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Marking Scheme</div>
+            <div class="text-lg font-extrabold font-mono-tech text-emerald-400">+1 / -0.25</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">3D Lab Coverage</div>
+            <div class="text-lg font-extrabold font-mono-tech text-amber-400">19 / 19 Units</div>
+          </div>
+        </div>
+        <div id="modal-syllabus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// COMPLETE 19-CHAPTER AIR FORCE X GROUP PHYSICS SYLLABUS DATA
+// ============================================================================
+const CHAPTERS = [
+  {
+    id: 1, cls: 11, priority: 'High Priority',
+    title: 'Physical World and Measurement',
+    subtitle: 'SI Units, Dimensional Analysis, Vernier Caliper & Error Propagation',
+    simName: '3D Vernier Caliper & Error Lab',
+    primaryFormula: 'Reading = MSR + (VSR × LC)   |   % Error = (Δx / x) × 100',
+    params: [
+      { key: 'msr', label: 'Main Scale Reading (MSR)', min: 10, max: 60, step: 1, default: 28, unit: 'mm' },
+      { key: 'vsr', label: 'Vernier Coincidence (VSR)', min: 0, max: 9, step: 1, default: 6, unit: 'div' },
+      { key: 'lc', label: 'Least Count (LC)', min: 0.05, max: 0.2, step: 0.05, default: 0.1, unit: 'mm' }
+    ],
+    compute(p) {
+      const reading = p.msr + p.vsr * p.lc;
+      const pctErr = reading > 0 ? (p.lc / reading) * 100 : 0;
+      const vol = (4 / 3) * Math.PI * Math.pow(reading / 2, 3) / 1000;
+      return [
+        { label: 'Diameter (D)', val: reading.toFixed(2) + ' mm', color: 'text-sky-300' },
+        { label: 'Max % Error', val: '±' + pctErr.toFixed(2) + '%', color: 'text-amber-300' },
+        { label: 'Sphere Vol', val: vol.toFixed(2) + ' cm³', color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Slide MSR from 10 mm to 50 mm to show how the 3D caliper jaws open around the turbine shaft. Then increase Least Count to prove why smaller LC drastically cuts percentage error in aircraft tolerances.',
+      hinglish: 'MSR slider ko 10 mm se 50 mm tak move karke dikhayein ki 3D caliper jaw kaise khulta hai. Fir Least Count badha kar students ko prove karein ki jitna kam LC hoga, aircraft parts mein % error utna hi kam aayega.'
+    },
+    formulas: [
+      { name: 'Vernier Caliper Reading', eq: 'L = MSR + (VSR × LC) − Zero Error', vars: 'LC = 1 MSD − 1 VSD', unit: 'mm or cm • [L¹]', tip: 'Always subtract zero error with its proper sign (+ or −).' },
+      { name: 'Percentage Error in Power Law', eq: 'Z = AᵃBᵇ/Cᶜ ⇒ ΔZ/Z = a(ΔA/A) + b(ΔB/B) + c(ΔC/C)', vars: 'Errors ALWAYS add up, even for denominator powers', unit: 'Dimensionless', tip: 'Most repeated Air Force X Group numerical!' },
+      { name: 'Key Dimensional Formulas', eq: 'Force [MLT⁻²] | Energy [ML²T⁻²] | Pressure [ML⁻¹T⁻²]', vars: 'Planck const h = [ML²T⁻¹] = Angular Momentum', unit: 'SI Base: kg, m, s, A, K', tip: 'Remember pairs with identical dimensions (Work & Torque, Stress & Pressure).' }
+    ],
+    applications: [
+      { title: 'Jet Engine Turbine Blade Tolerance', icon: 'wrench',
+        en: 'Aircraft turbine shafts require 0.01 mm precision using vernier calipers and micrometers. A small measurement error Δr triples the volume error (3Δr/r), causing rotor imbalance at 15,000 RPM.',
+        hinglish: 'Fighter jet ke turbine shaft mein 0.01 mm tak ki accuracy chahiye hoti hai. Agar radius mein thoda sa bhi error (Δr) ho, to volume error 3 guna (3Δr/r) ho jata hai aur high RPM par engine vibrate karta hai.' },
+      { title: 'Dimensional Check in Aerospace Equations', icon: 'shield-check',
+        en: 'Before wind-tunnel testing, aerospace engineers use dimensional homogeneity to verify drag force equations (F = ½ρAv²Cd) so no wrong unit slips into flight software.',
+        hinglish: 'Wind-tunnel testing se pehle engineers dimensional analysis se drag force equations check karte hain taaki flight computer mein koi unit mismatch na ho.' }
+    ],
+    quiz: [
+      { q: 'If percentage error in measuring radius of a sphere is 2%, what is the percentage error in its volume?', opts: ['2%', '4%', '6%', '8%'], ans: 2, exp: 'V = (4/3)πr³, so ΔV/V = 3(Δr/r) = 3 × 2% = 6%.' },
+      { q: 'Which pair of physical quantities has the same dimensional formula?', opts: ['Force & Power', 'Work & Torque', 'Impulse & Pressure', 'Velocity & Acceleration'], ans: 1, exp: 'Both Work (F·d) and Torque (r×F) have dimensions [ML²T⁻²].' }
+    ]
+  },
+  {
+    id: 2, cls: 11, priority: 'High Priority',
+    title: 'Kinematics',
+    subtitle: 'Equations of Motion, 3D Projectile Trajectory & Relative Velocity',
+    simName: '3D Projectile & Ballistic Trajectory Lab',
+    primaryFormula: 'R = u² sin(2θ) / g   |   H = u² sin²θ / 2g   |   T = 2u sinθ / g',
+    params: [
+      { key: 'u', label: 'Launch Speed (u)', min: 15, max: 60, step: 1, default: 36, unit: 'm/s' },
+      { key: 'theta', label: 'Launch Angle (θ)', min: 10, max: 85, step: 1, default: 45, unit: '°' },
+      { key: 'g', label: 'Gravity (g)', min: 1.6, max: 15, step: 0.2, default: 9.8, unit: 'm/s²' }
+    ],
+    compute(p) {
+      const rad = p.theta * Math.PI / 180;
+      const T = (2 * p.u * Math.sin(rad)) / p.g;
+      const H = (p.u * p.u * Math.sin(rad) * Math.sin(rad)) / (2 * p.g);
+      const R = (p.u * p.u * Math.sin(2 * rad)) / p.g;
+      return [
+        { label: 'Range (R)', val: R.toFixed(1) + ' m', color: 'text-sky-300' },
+        { label: 'Max Height (H)', val: H.toFixed(1) + ' m', color: 'text-amber-300' },
+        { label: 'Flight Time (T)', val: T.toFixed(2) + ' s', color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Set angle θ to 45° to show Maximum Range. Then switch between 30° and 60° (complementary angles) to prove live on the 3D grid that both hit the exact same target distance R!',
+      hinglish: 'Angle θ ko 45° par set karke Maximum Range dikhayein. Fir 30° aur 60° par switch karein aur 3D grid par live dikhayein ki complementary angles par Range R bilkul same rehti hai!'
+    },
+    formulas: [
+      { name: 'Equations of Uniformly Accelerated Motion', eq: 'v = u + at  |  s = ut + ½at²  |  v² − u² = 2as', vars: 'sₙ = u + (a/2)(2n − 1) for nth second', unit: 'm, m/s, m/s²', tip: 'Valid only when acceleration (a) is constant.' },
+      { name: 'Horizontal Range (R)', eq: 'R = u² sin(2θ) / g   (Max at θ = 45°)', vars: 'Same range for θ and (90° − θ)', unit: 'm • [L¹]', tip: 'At 45°, R_max = u²/g and H = R_max / 4.' },
+      { name: 'Maximum Height & Time of Flight', eq: 'H = u² sin²θ / 2g   |   T = 2u sinθ / g', vars: 'At apex: v_y = 0, v_x = u cosθ (minimum speed)', unit: 'm, s', tip: 'Acceleration at the highest point is still g downward, never zero!' }
+    ],
+    applications: [
+      { title: 'Artillery Fire & Air-Drop Precision', icon: 'crosshair',
+        en: 'Artillery guns and relief-supply aircraft use ballistic projectile equations to calculate exact release points. Choosing 45° maximizes horizontal reach, while steeper angles clear mountain ridges.',
+        hinglish: 'Artillery guns aur supply planes projectile formula se exact drop point calculate karte hain. 45° par maximum range milti hai, aur pahadi ilakon mein high-angle trajectory use hoti hai.' },
+      { title: 'Fighter Jet Runway Takeoff Distance', icon: 'plane',
+        en: 'Using v² = u² + 2as, pilots verify minimum runway length needed to reach lift-off speed (v ≈ 80 m/s) given jet engine acceleration a and aircraft payload weight.',
+        hinglish: 'v² = u² + 2as formula se pilots check karte hain ki fighter jet ko takeoff speed tak pahunchne ke liye minimum kitna runway length (s) chahiye.' }
+    ],
+    quiz: [
+      { q: 'At the highest point of a projectile trajectory, the angle between velocity and acceleration is:', opts: ['0°', '45°', '90°', '180°'], ans: 2, exp: 'At the apex, velocity is purely horizontal (u cosθ) while gravity g acts vertically downward (90°).' },
+      { q: 'For a projectile, if R = 4H, the angle of projection θ is:', opts: ['30°', '45°', '60°', '76°'], ans: 1, exp: 'tanθ = 4H/R = 4H/4H = 1 ⇒ θ = 45°.' }
+    ]
+  },
+  {
+    id: 3, cls: 11, priority: 'High Priority',
+    title: 'Laws of Motion',
+    subtitle: 'Newton’s Laws, Impulse, Friction & Banked Curved Tracks',
+    simName: '3D Inclined Plane & Force Vector Lab',
+    primaryFormula: 'F_net = mg sinθ − μmg cosθ   |   a = g(sinθ − μ cosθ)',
+    params: [
+      { key: 'm', label: 'Payload Mass (m)', min: 2, max: 30, step: 1, default: 10, unit: 'kg' },
+      { key: 'theta', label: 'Slope Angle (θ)', min: 5, max: 55, step: 1, default: 30, unit: '°' },
+      { key: 'mu', label: 'Friction Coeff (μ)', min: 0, max: 0.8, step: 0.05, default: 0.25, unit: '' }
+    ],
+    compute(p) {
+      const g = 9.8;
+      const rad = p.theta * Math.PI / 180;
+      const N = p.m * g * Math.cos(rad);
+      const down = p.m * g * Math.sin(rad);
+      const fMax = p.mu * N;
+      const a = down > fMax ? (down - fMax) / p.m : 0;
+      return [
+        { label: 'Normal (N)', val: N.toFixed(1) + ' N', color: 'text-sky-300' },
+        { label: 'Friction (f)', val: Math.min(down, fMax).toFixed(1) + ' N', color: 'text-amber-300' },
+        { label: 'Accel (a)', val: a.toFixed(2) + ' m/s²', color: a > 0 ? 'text-emerald-300' : 'text-rose-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Increase friction μ until acceleration drops to 0.00 m/s² — that exact angle where tanθ = μ is the Angle of Repose! Watch the 3D amber friction arrow balance the red gravity component.',
+      hinglish: 'Friction μ ko dheere-dheere badhayein jab tak acceleration 0.00 m/s² na ho jaye — yahi Angle of Repose (tanθ = μ) hai! 3D arrows mein dekhein friction kaise mg sinθ ko rok leta hai.'
+    },
+    formulas: [
+      { name: 'Newton’s Second Law & Impulse', eq: 'F = dp/dt = ma   |   Impulse J = F·Δt = Δp', vars: 'p = mv (Linear Momentum)', unit: 'N • [MLT⁻²], N·s • [MLT⁻¹]', tip: 'Force is rate of change of momentum; area under F-t graph gives Impulse.' },
+      { name: 'Static & Kinetic Friction', eq: 'f_max = μ_s N   |   Angle of Repose: tanθ = μ_s', vars: 'N = normal reaction', unit: 'μ is dimensionless', tip: 'Friction is independent of apparent contact area.' },
+      { name: 'Banking of Curved Roads', eq: 'v_max = √[rg (μ + tanθ) / (1 − μ tanθ)]', vars: 'Without friction: v = √(rg tanθ)', unit: 'm/s', tip: 'Essential for high-speed turns without skidding.' }
+    ],
+    applications: [
+      { title: 'Aircraft Carrier Arrestor Cables (Impulse)', icon: 'anchor',
+        en: 'When a fighter jet lands on INS Vikrant, arrestor wires stretch to increase stopping time Δt. By F = Δp/Δt, larger Δt drastically reduces peak G-force on the pilot and airframe.',
+        hinglish: 'INS Vikrant par jab fighter jet land karta hai, arrestor wire stopping time Δt badha deti hai. F = Δp/Δt ke karan pilot aur aircraft par lagne wala jhatka (force) kam ho jata hai.' },
+      { title: 'Banked Turns in Fighter Aircraft & Highways', icon: 'navigation',
+        en: 'Fighter jets bank their wings during tight turns so the horizontal component of lift (L sinθ) provides the centripetal force mv²/r needed to curve sharply.',
+        hinglish: 'Fighter jets tez turn lete waqt apne wings ko jhuka (bank) lete hain taaki lift ka horizontal component zaroori centripetal force (mv²/r) de sake.' }
+    ],
+    quiz: [
+      { q: 'A block rests on an inclined plane of angle 30° and just begins to slide. The coefficient of static friction is:', opts: ['1/2', '1/√3', '√3/2', '√3'], ans: 1, exp: 'At angle of repose, μ = tan30° = 1/√3.' },
+      { q: 'A cricketer pulls his hands backward while catching a fast ball to:', opts: ['Decrease impulse', 'Increase force', 'Increase time Δt and reduce force', 'Reduce momentum'], ans: 2, exp: 'Impulse Δp is fixed; increasing contact time Δt reduces impact force F = Δp/Δt.' }
+    ]
+  },
+  {
+    id: 4, cls: 11, priority: 'Medium-High',
+    title: 'Work, Energy and Power',
+    subtitle: 'Work-Energy Theorem, Conservation of Energy & Collisions',
+    simName: '3D Energy Conservation Track Lab',
+    primaryFormula: 'E_total = mgh + ½mv² = Constant   |   v = √(2gh)',
+    params: [
+      { key: 'm', label: 'Object Mass (m)', min: 1, max: 20, step: 1, default: 5, unit: 'kg' },
+      { key: 'h', label: 'Release Height (h)', min: 2, max: 20, step: 1, default: 12, unit: 'm' },
+      { key: 'e', label: 'Efficiency / Restitution', min: 0.4, max: 1.0, step: 0.05, default: 1.0, unit: '' }
+    ],
+    compute(p) {
+      const g = 9.8;
+      const E = p.m * g * p.h;
+      const vMax = Math.sqrt(2 * g * p.h * p.e);
+      return [
+        { label: 'Total Energy', val: E.toFixed(0) + ' J', color: 'text-sky-300' },
+        { label: 'Bottom Speed', val: vMax.toFixed(2) + ' m/s', color: 'text-emerald-300' },
+        { label: 'Energy Retained', val: Math.round(p.e * 100) + '%', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Watch the two glowing 3D energy towers (Cyan = PE, Emerald = KE) as the sphere rolls down the parabolic valley. Notice their sum stays constant when efficiency is 1.0!',
+      hinglish: '3D track par ball ko neeche aate dekhein — Cyan tower (PE) jaise-jaise ghat-ta hai, Emerald tower (KE) utna hi badhta hai. Total energy hamesha conserved rehti hai!'
+    },
+    formulas: [
+      { name: 'Work-Energy Theorem', eq: 'W_all = ΔK = ½mv² − ½mu²', vars: 'W = F·s·cosθ', unit: 'Joule (J) • [ML²T⁻²]', tip: 'Work done by centripetal force in circular motion is ALWAYS zero (θ = 90°).' },
+      { name: 'Power & Engine Output', eq: 'P = W/t = F·v·cosθ', vars: '1 Horsepower (HP) = 746 W', unit: 'Watt (W) • [ML²T⁻³]', tip: 'Often asked in Air Force X Group: 1 kWh = 3.6 × 10⁶ J.' },
+      { name: 'Momentum & Kinetic Energy Relation', eq: 'K = p² / 2m   ⇒   p = √(2mK)', vars: 'If p doubles, K becomes 4×', unit: 'kg·m/s, J', tip: 'Super frequent MCQ: If K increases by 300%, p increases by 100%.' }
+    ],
+    applications: [
+      { title: 'Dive-Bombing & Glider Energy Trade-off', icon: 'trending-down',
+        en: 'Pilots treat altitude as stored Potential Energy (mgh) and airspeed as Kinetic Energy (½mv²). Trading altitude for speed in a dive obeys v = √(2gh) in emergency engine-out glides.',
+        hinglish: 'Aviation mein altitude ko Potential Energy (mgh) aur speed ko Kinetic Energy (½mv²) mana jata hai. Engine fail hone par glider pilot height kam karke speed banata hai.' },
+      { title: 'Hydroelectric Turbines & Jet Thrust Power', icon: 'zap',
+        en: 'Jet engine power output P = Thrust × Velocity shows why high-speed flight requires exponentially more engine power to overcome air drag.',
+        hinglish: 'Jet engine power P = F·v dikhata hai ki supersonic speed par hawa ka drag todne ke liye engine ko kitni zyada power generate karni padti hai.' }
+    ],
+    quiz: [
+      { q: 'If the linear momentum of a body increases by 50%, its kinetic energy increases by:', opts: ['50%', '100%', '125%', '225%'], ans: 2, exp: 'K ∝ p². New p = 1.5p ⇒ New K = (1.5)²K = 2.25K ⇒ 125% increase.' },
+      { q: 'Work done by the gravitational force on a satellite revolving in a circular orbit is:', opts: ['Positive', 'Negative', 'Zero', 'Infinite'], ans: 2, exp: 'Gravitational force is always perpendicular (90°) to instantaneous displacement, so W = Fs cos90° = 0.' }
+    ]
+  },
+  {
+    id: 5, cls: 11, priority: 'High Priority',
+    title: 'Motion of System of Particles and Rigid Body',
+    subtitle: 'Center of Mass, Torque, Moment of Inertia & Angular Momentum',
+    simName: '3D Gyroscope & Moment of Inertia Lab',
+    primaryFormula: 'τ = Iα   |   L = Iω   |   K_rot = ½Iω²',
+    params: [
+      { key: 'm', label: 'Rotor Mass (M)', min: 2, max: 20, step: 1, default: 8, unit: 'kg' },
+      { key: 'r', label: 'Radius (R)', min: 0.5, max: 3.0, step: 0.1, default: 1.5, unit: 'm' },
+      { key: 'shape', label: 'Shape Factor k (0.4 Sph, 0.5 Disc, 1 Ring)', min: 0.4, max: 1.0, step: 0.1, default: 0.5, unit: '' }
+    ],
+    compute(p) {
+      const I = p.shape * p.m * p.r * p.r;
+      const tau = 15;
+      const alpha = I > 0 ? tau / I : 0;
+      const shapeName = p.shape <= 0.45 ? 'Solid Sphere (2/5)' : p.shape <= 0.65 ? 'Solid Disc (1/2)' : 'Thin Ring (1)';
+      return [
+        { label: 'Inertia (I)', val: I.toFixed(2) + ' kg·m²', color: 'text-sky-300' },
+        { label: 'Ang. Accel (α)', val: alpha.toFixed(2) + ' rad/s²', color: 'text-emerald-300' },
+        { label: 'Rotor Profile', val: shapeName, color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Slide Radius R from 0.5 m to 3.0 m while keeping mass constant: because I ∝ R², Moment of Inertia jumps 36× and the 3D flywheel slows down dramatically under the same torque!',
+      hinglish: 'Mass same rakh kar Radius R ko 0.5 m se 3.0 m karein: kyunki I ∝ R², Moment of Inertia 36 guna badh jata hai aur same torque par flywheel bahut dheeme ghoomta hai!'
+    },
+    formulas: [
+      { name: 'Moment of Inertia (Standard Bodies)', eq: 'Ring: MR²  |  Disc: ½MR²  |  Solid Sphere: (2/5)MR²', vars: 'Hollow Sphere: (2/3)MR²  |  Rod (center): ML²/12', unit: 'kg·m² • [ML²]', tip: 'Parallel Axis Theorem: I = I_cm + Md².' },
+      { name: 'Torque & Angular Momentum', eq: 'τ = r × F = Iα   |   L = r × p = Iω', vars: 'If τ_ext = 0, then I₁ω₁ = I₂ω₂ (Conservation of L)', unit: 'N·m, kg·m²/s', tip: 'Dimension of L is identical to Planck’s constant h [ML²T⁻¹].' },
+      { name: 'Rolling Motion on Incline', eq: 'a = g sinθ / (1 + k²/R²)', vars: 'Solid sphere reaches bottom fastest (smallest k²/R² = 2/5)', unit: 'm/s²', tip: 'Classic Air Force race: Solid Sphere > Disc > Ring!' }
+    ],
+    applications: [
+      { title: 'Aircraft Gyroscope & Attitude Indicator', icon: 'compass',
+        en: 'By Conservation of Angular Momentum (L = Iω), a high-RPM spinning gyroscope resists any change in orientation, giving fighter pilots an exact artificial horizon inside clouds.',
+        hinglish: 'Conservation of Angular Momentum (L = Iω) ki wajah se tez ghoomta hua gyroscope apni axis nahi badalta — isi se pilot ko badalon ke andar bhi plane ka exact angle (horizon) pata chalta hai.' },
+      { title: 'Helicopter Tail Rotor (Torque Balance)', icon: 'fan',
+        en: 'When the main rotor spins one way, Newton’s 3rd Law tries to spin the fuselage the opposite way. The tail rotor applies counter-torque τ = r × F at a long tail boom r to keep the helicopter straight.',
+        hinglish: 'Helicopter ke main rotor ke reaction torque ko cancel karne ke liye tail par lamba boom (bada r) aur tail rotor lagaya jata hai taaki fuselage gol na ghoome.' }
+    ],
+    quiz: [
+      { q: 'A solid sphere, a disc, and a ring of same mass and radius roll down an incline. Which reaches the bottom first?', opts: ['Ring', 'Disc', 'Solid Sphere', 'All reach together'], ans: 2, exp: 'Smallest I/(MR²) gives largest acceleration a = g sinθ / (1 + k²/R²). Solid sphere has 2/5 = 0.4.' },
+      { q: 'If Earth suddenly shrinks to half its radius without losing mass, the duration of a day will become:', opts: ['48 hours', '12 hours', '6 hours', '24 hours'], ans: 2, exp: 'Iω = const ⇒ (2/5)MR²(2π/T) = const ⇒ T ∝ R². Half R means T becomes 24/4 = 6 hours.' }
+    ]
+  },
+  {
+    id: 6, cls: 11, priority: 'High Priority',
+    title: 'Gravitation',
+    subtitle: 'Universal Gravitation, Variation of g, Escape & Orbital Velocity',
+    simName: '3D Satellite Orbital Mechanics Lab',
+    primaryFormula: 'v_o = √(GM/r)   |   v_e = √(2GM/R) = √2 · v_o',
+    params: [
+      { key: 'alt', label: 'Orbit Altitude (h)', min: 400, max: 36000, step: 400, default: 2400, unit: 'km' },
+      { key: 'vratio', label: 'Launch Speed Ratio (v / v_o)', min: 0.85, max: 1.5, step: 0.05, default: 1.0, unit: '×v₀' }
+    ],
+    compute(p) {
+      const Re = 6371;
+      const GM = 398600.4;
+      const r = Re + p.alt;
+      const vo = Math.sqrt(GM / r);
+      const ve = Math.SQRT2 * vo;
+      const T_hrs = (2 * Math.PI * Math.sqrt(Math.pow(r, 3) / GM)) / 3600;
+      const status = p.vratio >= 1.414 ? 'Escape Trajectory!' : p.vratio > 1.03 ? 'Elliptical Orbit' : p.vratio < 0.97 ? 'Sub-Orbital Decay' : 'Circular Orbit';
+      return [
+        { label: 'Orbital Speed (v₀)', val: vo.toFixed(2) + ' km/s', color: 'text-sky-300' },
+        { label: 'Period (T)', val: T_hrs.toFixed(2) + ' hrs', color: 'text-emerald-300' },
+        { label: 'State', val: status, color: p.vratio >= 1.414 ? 'text-rose-300' : 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Set altitude to 36,000 km to show students a Geostationary Satellite (T ≈ 24 hours). Then slide Launch Speed Ratio to 1.45×v₀ to trigger Escape Velocity in 3D!',
+      hinglish: 'Altitude ko 36,000 km set karke dikhayein ki Period T ≈ 24 ghante ho jata hai (Geostationary Orbit). Fir Launch Speed Ratio ko 1.45×v₀ karke satellite ko Earth ki gravity se escape karwayein!'
+    },
+    formulas: [
+      { name: 'Variation of g with Height & Depth', eq: 'g_h = g(1 − 2h/R)  [h≪R]   |   g_d = g(1 − d/R)', vars: 'At Earth center (d = R): g = 0', unit: 'm/s² • [LT⁻²]', tip: 'g is maximum at poles and minimum at equator due to Earth’s rotation & bulge.' },
+      { name: 'Escape & Orbital Velocity', eq: 'v_e = √(2gR) ≈ 11.2 km/s   |   v_o = √(gR) ≈ 7.9 km/s', vars: 'v_e = √2 · v_o (Independent of satellite mass!)', unit: 'km/s', tip: 'Increase orbital speed by 41.4% (√2 − 1) to make a satellite escape.' },
+      { name: 'Kepler’s Third Law', eq: 'T² ∝ r³', vars: 'Geostationary orbit: h ≈ 36,000 km, T = 24 hr', unit: 's², m³', tip: 'Polar satellites orbit at ~500–800 km for defence reconnaissance.' }
+    ],
+    applications: [
+      { title: 'ISRO GSAT-7A (IAF Communication Satellite)', icon: 'satellite',
+        en: 'Indian Air Force’s GSAT-7A sits in Geostationary Orbit (~36,000 km) where T = 24 hrs matches Earth’s rotation, keeping radar stations and AWACS aircraft continuously linked.',
+        hinglish: 'Indian Air Force ka GSAT-7A satellite 36,000 km height par Geostationary orbit mein rehta hai jahan T = 24 hrs hota hai, taaki radar aur fighter jets se 24×7 signal bana rahe.' },
+      { title: 'Ballistic Missile Escape & Re-entry', icon: 'rocket',
+        en: 'Launch vehicles must exceed 7.9 km/s for Low Earth Orbit and 11.2 km/s to escape Earth’s gravity well for interplanetary missions like Chandrayaan.',
+        hinglish: 'Low Earth Orbit ke liye 7.9 km/s aur Earth ki gravity se bahar nikalne (Chandrayaan/Mangalyaan) ke liye 11.2 km/s escape velocity zaroori hai.' }
+    ],
+    quiz: [
+      { q: 'Escape velocity from Earth’s surface depends on the mass of the projected body as:', opts: ['m¹', 'm⁻¹', 'm⁰ (Independent)', 'm¹/²'], ans: 2, exp: 'v_e = √(2GM/R) depends only on planet mass M and radius R, not on body mass m.' },
+      { q: 'If orbital velocity of a satellite close to Earth is increased by 41.4%, the satellite will:', opts: ['Fall to Earth', 'Double its period', 'Escape into space', 'Remain unchanged'], ans: 2, exp: 'v_e = √2 v_o = 1.414 v_o, which is a 41.4% increase.' }
+    ]
+  },
+  {
+    id: 7, cls: 11, priority: 'High Priority',
+    title: 'Properties of Bulk Matter',
+    subtitle: 'Elasticity, Pascal’s Law, Bernoulli’s Principle, Viscosity & Surface Tension',
+    simName: '3D Venturi Airflow & Bernoulli Lab',
+    primaryFormula: 'P₁ + ½ρv₁² = P₂ + ½ρv₂²   |   A₁v₁ = A₂v₂',
+    params: [
+      { key: 'v1', label: 'Inlet Airspeed (v₁)', min: 2, max: 20, step: 1, default: 8, unit: 'm/s' },
+      { key: 'ratio', label: 'Area Ratio (A₁ / A₂)', min: 1.2, max: 3.5, step: 0.1, default: 2.2, unit: '×' },
+      { key: 'rho', label: 'Fluid Density (ρ)', min: 1.2, max: 1000, step: 10, default: 1.2, unit: 'kg/m³' }
+    ],
+    compute(p) {
+      const v2 = p.v1 * p.ratio;
+      const dP = 0.5 * p.rho * (v2 * v2 - p.v1 * p.v1);
+      return [
+        { label: 'Throat Speed (v₂)', val: v2.toFixed(1) + ' m/s', color: 'text-sky-300' },
+        { label: 'Pressure Drop (ΔP)', val: dP > 1000 ? (dP/1000).toFixed(2) + ' kPa' : dP.toFixed(1) + ' Pa', color: 'text-amber-300' },
+        { label: 'Lift Principle', val: 'High v ⇒ Low P', color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Increase Area Ratio (A₁/A₂) to constrict the 3D Venturi throat: watch particles accelerate through the narrow section while the middle 3D pressure column drops — the exact physics behind aircraft wing lift!',
+      hinglish: 'Area Ratio badha kar 3D tube ke beech ke hisse ko patla karein: dekhein particles ki speed badhte hi beech ka pressure column neeche gir jata hai — yahi fighter jet ke wing par Lift banata hai!'
+    },
+    formulas: [
+      { name: 'Young’s Modulus & Bulk Modulus', eq: 'Y = (F/A) / (ΔL/L)   |   Energy/Vol = ½ × Stress × Strain', vars: 'Steel is more elastic than rubber (higher Y)', unit: 'N/m² or Pa • [ML⁻¹T⁻²]', tip: 'Air Force favourite: Which is more elastic, Steel or Rubber? Answer: Steel!' },
+      { name: 'Bernoulli’s & Continuity Equation', eq: 'A₁v₁ = A₂v₂   |   P + ½ρv² + ρgh = Constant', vars: 'Based on conservation of mass & energy', unit: 'Pa (Energy per unit volume)', tip: 'Higher fluid velocity always means lower static pressure.' },
+      { name: 'Stokes’ Law & Surface Tension', eq: 'F_v = 6πηrv   |   Excess Pressure (Soap Bubble) = 4T/R', vars: 'Liquid drop = 2T/R  |  Capillary rise h = 2T cosθ / rρg', unit: 'η: Pa·s, T: N/m', tip: 'Viscosity of liquids decreases with temperature, but for gases it INCREASES.' }
+    ],
+    applications: [
+      { title: 'Aerodynamic Lift on Fighter Aircraft Wings', icon: 'wind',
+        en: 'An airfoil’s curved upper surface forces air to travel faster than underneath. By Bernoulli’s theorem, lower pressure on top and higher pressure below create upward Lift.',
+        hinglish: 'Aircraft wing ka upar wala hissa curved hota hai jisse upar hawa tez behti hai. Bernoulli principle se upar kam pressure aur neeche zyada pressure banta hai — yahi plane ko hawa mein uthata hai.' },
+      { title: 'Pitot Tube Airspeed Indicator & Hydraulic Brakes', icon: 'gauge',
+        en: 'The sharp Pitot probe on a fighter jet’s nose measures pressure difference ΔP = ½ρv² to compute live airspeed, while Pascal’s Law powers landing-gear hydraulic brakes.',
+        hinglish: 'Fighter jet ki naak par laga Pitot tube ΔP = ½ρv² se live speed batata hai, aur landing gear ke hydraulic brakes Pascal’s Law par kaam karte hain.' }
+    ],
+    quiz: [
+      { q: 'Bernoulli’s theorem is a consequence of conservation of:', opts: ['Momentum', 'Angular Momentum', 'Energy', 'Charge'], ans: 2, exp: 'Bernoulli’s equation expresses conservation of mechanical energy per unit volume of an ideal fluid.' },
+      { q: 'With increase in temperature, the viscosity of a gas:', opts: ['Increases', 'Decreases', 'Remains constant', 'Becomes zero'], ans: 0, exp: 'In gases, higher temperature increases molecular collisions & momentum transfer, so viscosity increases.' }
+    ]
+  },
+  {
+    id: 8, cls: 11, priority: 'High Priority',
+    title: 'Thermodynamics',
+    subtitle: 'Laws of Thermodynamics, Isothermal/Adiabatic Processes & Carnot Engine',
+    simName: '3D Carnot Heat Engine Piston Lab',
+    primaryFormula: 'η = 1 − (T_C / T_H)   |   ΔQ = ΔU + PΔV',
+    params: [
+      { key: 'th', label: 'Hot Source Temp (T_H)', min: 400, max: 1400, step: 20, default: 900, unit: 'K' },
+      { key: 'tc', label: 'Cold Sink Temp (T_C)', min: 200, max: 500, step: 10, default: 300, unit: 'K' },
+      { key: 'qh', label: 'Heat Input (Q_H)', min: 100, max: 1000, step: 50, default: 500, unit: 'kJ' }
+    ],
+    compute(p) {
+      const safeTc = Math.min(p.tc, p.th - 20);
+      const eta = (1 - safeTc / p.th) * 100;
+      const W = p.qh * (eta / 100);
+      const Qc = p.qh - W;
+      return [
+        { label: 'Carnot Eff (η)', val: eta.toFixed(1) + '%', color: 'text-emerald-300' },
+        { label: 'Work Output (W)', val: W.toFixed(1) + ' kJ', color: 'text-sky-300' },
+        { label: 'Heat Rejected', val: Qc.toFixed(1) + ' kJ', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Raise T_H toward 1400 K (like a jet afterburner) and watch the 3D gas glow red-hot as piston speed and Carnot efficiency η surge. Note that η can NEVER reach 100% unless T_C = 0 K!',
+      hinglish: 'T_H ko 1400 K tak badhayein (jet engine combustion ki tarah): 3D cylinder ke andar gas molecules laal aur tez ho jayenge aur Carnot efficiency badh jayegi. Students ko batayein η kabhi 100% nahi ho sakti!'
+    },
+    formulas: [
+      { name: 'First Law of Thermodynamics', eq: 'ΔQ = ΔU + ΔW   (ΔW = PΔV)', vars: 'Based on Conservation of Energy', unit: 'Joule (J)', tip: 'Isothermal (ΔT=0 ⇒ ΔU=0); Adiabatic (ΔQ=0 ⇒ ΔU = −ΔW).' },
+      { name: 'Carnot Engine Efficiency', eq: 'η = 1 − (T_C / T_H) = W / Q_H', vars: 'Temperatures MUST be in Kelvin (K = °C + 273)', unit: 'Dimensionless (%)', tip: 'Most common exam trap: forgetting to convert °C to Kelvin!' },
+      { name: 'Mayer’s Relation & Adiabatic Law', eq: 'C_p − C_v = R   |   PV^γ = Constant', vars: 'γ = C_p/C_v (1.67 mono, 1.4 diatomic)', unit: 'J/mol·K', tip: 'Slope of adiabatic curve = γ × slope of isothermal curve.' }
+    ],
+    applications: [
+      { title: 'Jet Turbine & High-Altitude Efficiency', icon: 'flame',
+        en: 'Jet engines cruise at 35,000 ft where outside air T_C is −55°C (218 K). A lower cold-sink temperature T_C directly boosts thermodynamic efficiency η = 1 − T_C/T_H, saving fuel.',
+        hinglish: 'Jet planes 35,000 ft upar isliye udte hain kyunki wahan bahar ki hawa thandi (T_C ≈ 218 K) hoti hai. Kam T_C se Carnot efficiency η badh jati hai aur fuel bachta hai.' },
+      { title: 'Diesel & Petrol IC Engines', icon: 'cpu',
+        en: 'Inside every military truck engine, adiabatic compression heats air-fuel mixture rapidly without heat loss (ΔQ = 0), converting thermal energy into piston work PΔV.',
+        hinglish: 'Army trucks ke diesel engine mein adiabatic compression se hawa itni garam ho jati hai ki fuel bina spark plug ke jal uthta hai aur piston ko work milta hai.' }
+    ],
+    quiz: [
+      { q: 'A Carnot engine operates between 327°C and 27°C. Its maximum efficiency is:', opts: ['25%', '50%', '75%', '91%'], ans: 1, exp: 'Convert to Kelvin: T_H = 600 K, T_C = 300 K ⇒ η = 1 − 300/600 = 0.50 = 50%.' },
+      { q: 'In an isothermal expansion of an ideal gas, which quantity remains zero?', opts: ['Work done ΔW', 'Heat absorbed ΔQ', 'Change in internal energy ΔU', 'Pressure P'], ans: 2, exp: 'Internal energy U of an ideal gas depends only on temperature T. Since ΔT = 0, ΔU = 0.' }
+    ]
+  },
+  {
+    id: 9, cls: 11, priority: 'Medium',
+    title: 'Behaviour of Perfect Gases & Kinetic Theory',
+    subtitle: 'Ideal Gas Equation, RMS Velocity & Degrees of Freedom',
+    simName: '3D Molecular Gas Chamber Lab',
+    primaryFormula: 'PV = nRT   |   v_rms = √(3RT / M)',
+    params: [
+      { key: 'T', label: 'Temperature (T)', min: 100, max: 900, step: 20, default: 300, unit: 'K' },
+      { key: 'V', label: 'Chamber Volume (V)', min: 10, max: 50, step: 2, default: 25, unit: 'L' },
+      { key: 'M', label: 'Molar Mass (M: 4 He, 28 N₂, 32 O₂)', min: 4, max: 44, step: 4, default: 28, unit: 'g/mol' }
+    ],
+    compute(p) {
+      const R = 8.314;
+      const vrms = Math.sqrt((3 * R * p.T) / (p.M / 1000));
+      const P_atm = (1 * 0.0821 * p.T) / p.V;
+      const keAvg = 1.5 * 1.38e-23 * p.T * 1e21;
+      return [
+        { label: 'v_rms Speed', val: vrms.toFixed(0) + ' m/s', color: 'text-sky-300' },
+        { label: 'Pressure (1 mol)', val: P_atm.toFixed(2) + ' atm', color: 'text-amber-300' },
+        { label: 'Avg KE/mol', val: keAvg.toFixed(2) + ' zJ', color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Shrink Chamber Volume V while keeping T constant to demonstrate Boyle’s Law (P rises). Then heat T from 200 K to 800 K and watch 70 3D molecules shift from cool blue to high-speed fiery orange!',
+      hinglish: 'Volume V ko chhota karke Boyle’s Law dikhayein (pressure badhta hai). Fir Temperature T ko 200 K se 800 K karein — 3D glass box mein molecules neele se laal hokar tez takrane lagte hain!'
+    },
+    formulas: [
+      { name: 'Ideal Gas Law & Kinetic Pressure', eq: 'PV = nRT   |   P = (1/3)ρ v_rms²', vars: 'R = 8.314 J/mol·K, k_B = 1.38 × 10⁻²³ J/K', unit: 'Pa, m³, K', tip: 'Average translational KE per molecule = (3/2)k_B T (depends ONLY on T).' },
+      { name: 'Molecular Speeds Ratio', eq: 'v_rms = √(3RT/M)  |  v_avg = √(8RT/πM)  |  v_mp = √(2RT/M)', vars: 'Order: v_rms > v_avg > v_mp', unit: 'm/s', tip: 'Lighter gases (H₂, He) move much faster at the same temperature.' },
+      { name: 'Degrees of Freedom (f)', eq: 'Monoatomic: f = 3 | Diatomic: f = 5 | γ = 1 + 2/f', vars: 'U = (f/2)nRT', unit: 'Dimensionless', tip: 'For O₂/N₂ (diatomic): f = 5 ⇒ γ = 1.4.' }
+    ],
+    applications: [
+      { title: 'Aircraft Cabin Pressurization & Oxygen Cylinders', icon: 'gauge',
+        en: 'At high altitude, outside pressure drops dangerously. Aircraft bleed-air systems regulate cabin P, V, and T using PV = nRT so pilots breathe comfortably without hypoxia.',
+        hinglish: 'High altitude par bahar air pressure bahut kam hota hai. PV = nRT ke hisaab se fighter jet ka cockpit pressurize kiya jata hai taaki pilot ko oxygen ki kami (hypoxia) na ho.' },
+      { title: 'Why Moon Has No Atmosphere (v_rms vs v_e)', icon: 'globe',
+        en: 'Because Moon’s escape velocity is only 2.38 km/s, gas molecules with high v_rms = √(3RT/M) easily escape into space!',
+        hinglish: 'Chand par escape velocity sirf 2.38 km/s hai, isliye gas molecules apni v_rms speed ki wajah se space mein udd jate hain aur wahan atmosphere nahi tikta.' }
+    ],
+    quiz: [
+      { q: 'If absolute temperature of a gas is made 4 times, its RMS velocity becomes:', opts: ['Same', '2 times', '4 times', '16 times'], ans: 1, exp: 'v_rms ∝ √T ⇒ √4 = 2 times.' },
+      { q: 'Average translational kinetic energy of a gas molecule depends ONLY on:', opts: ['Pressure', 'Volume', 'Absolute Temperature', 'Molar Mass'], ans: 2, exp: 'KE_avg = (3/2)k_B T depends solely on absolute temperature T.' }
+    ]
+  },
+  {
+    id: 10, cls: 11, priority: 'High Priority',
+    title: 'Oscillations and Waves',
+    subtitle: 'SHM, Simple Pendulum, Standing Waves & Doppler Effect',
+    simName: '3D Pendulum & Standing Wave Lab',
+    primaryFormula: 'T = 2π√(L / g)   |   f_n = n·v / (2L)',
+    params: [
+      { key: 'L', label: 'Pendulum Length (L)', min: 0.5, max: 4.0, step: 0.1, default: 1.6, unit: 'm' },
+      { key: 'n', label: 'Harmonic Mode (n)', min: 1, max: 5, step: 1, default: 3, unit: 'loops' },
+      { key: 'amp', label: 'Wave Amplitude (A)', min: 0.2, max: 1.2, step: 0.1, default: 0.7, unit: 'm' }
+    ],
+    compute(p) {
+      const g = 9.8;
+      const T = 2 * Math.PI * Math.sqrt(p.L / g);
+      const fPend = 1 / T;
+      const nodes = p.n + 1;
+      return [
+        { label: 'Pendulum Period (T)', val: T.toFixed(2) + ' s', color: 'text-sky-300' },
+        { label: 'Frequency (f)', val: fPend.toFixed(2) + ' Hz', color: 'text-emerald-300' },
+        { label: 'Standing Nodes', val: nodes + ' nodes', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Increase Harmonic Mode n from 1 to 5 on the 3D string to highlight stationary glowing amber Nodes and oscillating Antinodes. Then lengthen L to show the 3D pendulum swinging slower!',
+      hinglish: 'Harmonic Mode n ko 1 se 5 tak badha kar 3D string par chamakte hue Nodes aur Antinodes dikhayein. Fir Length L badhayein aur dikhayein ki pendulum ka time period T = 2π√(L/g) kaise badhta hai.'
+    },
+    formulas: [
+      { name: 'Simple Harmonic Motion (SHM)', eq: 'a = −ω²x   |   v = ω√(A² − x²)', vars: 'v_max = ωA (at mean), a_max = ω²A (at extreme)', unit: 'rad/s, m/s', tip: 'At mean position: KE is max, PE is 0. At extreme: PE is max, KE is 0.' },
+      { name: 'Simple Pendulum & Spring-Mass', eq: 'T = 2π√(L/g)   |   T_spring = 2π√(m/k)', vars: 'Second’s pendulum: T = 2 s, L ≈ 1 m', unit: 'seconds (s)', tip: 'Pendulum period is INDEPENDENT of bob mass; inside a freely falling lift, T = ∞.' },
+      { name: 'Doppler Effect & Beat Frequency', eq: 'f\' = f (v ± v_o) / (v ∓ v_s)   |   f_beat = |f₁ − f₂|', vars: 'Approach ⇒ frequency increases; Recede ⇒ decreases', unit: 'Hz • [T⁻¹]', tip: 'Speed of sound in air v = √(γRT/M) increases with temperature & humidity.' }
+    ],
+    applications: [
+      { title: 'IAF Doppler Weather & Fighter Radar', icon: 'radar',
+        en: 'Air Force Doppler radars measure the frequency shift Δf of reflected waves off incoming aircraft to calculate target closing speed instantaneously.',
+        hinglish: 'Air Force ka Doppler Radar enemy aircraft se takra kar wapas aane wali wave ki frequency shift se uski exact speed aur direction turant nikal leta hai.' },
+      { title: 'Avoiding Resonance in Aircraft Wings & Bridges', icon: 'activity',
+        en: 'Marching soldiers break step on suspension bridges and aircraft engineers damp wing flutter so driving frequency never matches natural frequency (Resonance).',
+        hinglish: 'Bridge par soldiers march-past tod dete hain aur aircraft wings mein dampers lagaye jate hain taaki Resonance ki wajah se structure toot na jaye.' }
+    ],
+    quiz: [
+      { q: 'If a simple pendulum is taken to the Moon where g is g/6, its time period will:', opts: ['Decrease by √6', 'Increase by √6', 'Increase by 6 times', 'Remain unchanged'], ans: 1, exp: 'T ∝ 1/√g ⇒ T_moon = √6 · T_earth.' },
+      { q: 'The time period of a simple pendulum inside an artificial satellite orbiting Earth is:', opts: ['Zero', '2 seconds', 'Infinite', '1 second'], ans: 2, exp: 'Inside an orbiting satellite, g_eff = 0 ⇒ T = 2π√(L/0) = ∞ (does not oscillate).' }
+    ]
+  },
+  {
+    id: 11, cls: 12, priority: 'High Priority',
+    title: 'Electrostatics',
+    subtitle: 'Coulomb’s Law, Electric Field, Dipole, Gauss’s Law & Capacitors',
+    simName: '3D Electric Dipole & Field Lines Lab',
+    primaryFormula: 'F = k·q₁q₂ / r²   |   C = Kε₀A / d',
+    params: [
+      { key: 'q1', label: 'Charge q₁ (+)', min: 1, max: 10, step: 1, default: 5, unit: 'μC' },
+      { key: 'q2', label: 'Charge q₂ (−)', min: 1, max: 10, step: 1, default: 5, unit: 'μC' },
+      { key: 'r', label: 'Separation (r)', min: 1.5, max: 5.0, step: 0.25, default: 3.0, unit: 'm' }
+    ],
+    compute(p) {
+      const k = 9e9;
+      const F = k * (p.q1 * 1e-6) * (p.q2 * 1e-6) / (p.r * p.r);
+      const Emid = (k * (p.q1 + p.q2) * 1e-6) / Math.pow(p.r / 2, 2);
+      return [
+        { label: 'Coulomb Force', val: (F * 1000).toFixed(2) + ' mN', color: 'text-sky-300' },
+        { label: 'Midpoint E-Field', val: (Emid / 1000).toFixed(1) + ' kN/C', color: 'text-amber-300' },
+        { label: 'Interaction', val: 'Attractive', color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Orbit the 3D electric dipole to show students how field lines emerge from the glowing red +q charge and terminate cleanly on the blue −q charge. Bring r closer to watch Force surge by 1/r²!',
+      hinglish: '3D dipole ko ghuma kar dikhayein ki Electric Field lines hamesha +q (laal) se nikal kar −q (neele) par khatam hoti hain. Distance r kam karein aur 1/r² se force ka jump dikhayein!'
+    },
+    formulas: [
+      { name: 'Coulomb’s Law & Electric Field', eq: 'F = (1/4πε₀)·(q₁q₂/r²)   |   E = F/q = kq/r²', vars: 'k = 9 × 10⁹ N·m²/C², ε₀ = 8.85 × 10⁻¹² C²/N·m²', unit: 'N, N/C or V/m', tip: 'Inside a hollow charged conductor, E = 0 and V = constant (Electrostatic Shielding).' },
+      { name: 'Gauss’s Law & Dipole Torque', eq: 'Φ = ∮E·dA = q_in / ε₀   |   τ = pE sinθ', vars: 'Dipole moment p = q × 2a', unit: 'N·m²/C', tip: 'On axial line E_axial = 2kp/r³; on equatorial line E_eq = kp/r³ (Ratio = 2:1).' },
+      { name: 'Parallel Plate Capacitor & Energy', eq: 'C = Kε₀A / d   |   U = ½CV² = Q²/2C', vars: 'Series: 1/C = 1/C₁ + 1/C₂ | Parallel: C = C₁ + C₂', unit: 'Farad (F)', tip: 'Inserting a dielectric slab K increases capacitance by K times.' }
+    ],
+    applications: [
+      { title: 'Faraday Cage Lightning Protection on Aircraft', icon: 'shield',
+        en: 'An aircraft’s metallic fuselage acts as a hollow conductor (Gauss’s Law: E_inside = 0). Even when lightning strikes a jet mid-flight, the charge flows safely along the outer skin.',
+        hinglish: 'Aircraft ki metal body Faraday Cage (Electrostatic Shielding) ka kaam karti hai. Aasman mein bijli girne par bhi andar E = 0 rehta hai aur pilot bilkul surakshit rehta hai.' },
+      { title: 'Radar Pulse Capacitors & Static Wicks', icon: 'zap',
+        en: 'High-voltage capacitor banks (U = ½CV²) store and discharge mega-watt bursts for military radar transmitters, while static wicks on wingtips bleed off triboelectric charge.',
+        hinglish: 'Radar transmitter ko instant high-power pulse dene ke liye heavy capacitors (U = ½CV²) lagte hain, aur wingtips par static wicks extra charge ko hawa mein discharge kar dete hain.' }
+    ],
+    quiz: [
+      { q: 'The ratio of electric field on the axial line to the equatorial line of a short electric dipole at the same distance is:', opts: ['1 : 2', '2 : 1', '1 : 1', '4 : 1'], ans: 1, exp: 'E_axial = 2kp/r³ and E_eq = kp/r³, so the ratio is 2 : 1.' },
+      { q: 'Inside a charged hollow spherical conductor, the electric field is:', opts: ['Maximum at center', 'Constant non-zero', 'Zero everywhere', 'Proportional to r'], ans: 2, exp: 'By Gauss’s Law, enclosed charge q_in = 0 inside a conductor, hence E = 0.' }
+    ]
+  },
+  {
+    id: 12, cls: 12, priority: 'High Priority',
+    title: 'Current Electricity',
+    subtitle: 'Ohm’s Law, Drift Velocity, Kirchhoff’s Laws & Wheatstone Bridge',
+    simName: '3D Electron Drift & Joule Heating Lab',
+    primaryFormula: 'V = IR   |   I = n·e·A·v_d   |   P = I²R = V²/R',
+    params: [
+      { key: 'V', label: 'Applied Voltage (V)', min: 2, max: 24, step: 1, default: 12, unit: 'V' },
+      { key: 'R', label: 'Wire Resistance (R)', min: 1, max: 12, step: 0.5, default: 4, unit: 'Ω' }
+    ],
+    compute(p) {
+      const I = p.V / p.R;
+      const P = p.V * I;
+      const vd = I * 0.14;
+      return [
+        { label: 'Current (I)', val: I.toFixed(2) + ' A', color: 'text-sky-300' },
+        { label: 'Power Heat (P)', val: P.toFixed(1) + ' W', color: 'text-amber-300' },
+        { label: 'Drift Speed (v_d)', val: vd.toFixed(2) + ' mm/s', color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Crank Voltage V up to 24 V and drop Resistance R to 1 Ω: watch the cyan electrons drift faster through the 3D copper lattice while the lattice ions vibrate violently and glow hot (P = I²R)!',
+      hinglish: 'Voltage V ko 24 V aur Resistance R ko 1 Ω karein: 3D copper wire mein neele electrons tez bhagenge aur lattice atoms tez vibrate hokar garam (glow) honge — yahi Joule heating (I²R) hai!'
+    },
+    formulas: [
+      { name: 'Ohm’s Law & Resistance', eq: 'V = IR   |   R = ρ(L / A)', vars: 'If wire is stretched to n times length, R_new = n²R', unit: 'Ohm (Ω) • [ML²T⁻³A⁻²]', tip: 'Super frequent X-Group trick: Stretching to double length makes resistance 4×!' },
+      { name: 'Drift Velocity & Current Density', eq: 'I = neAv_d   |   v_d = (eE/m)τ', vars: 'J = I/A = σE', unit: 'm/s, A/m²', tip: 'Drift velocity is tiny (~10⁻⁴ m/s), yet light turns on instantly because the electric field travels at ~c.' },
+      { name: 'Kirchhoff’s Laws & Wheatstone Bridge', eq: 'ΣI = 0 (Charge)  |  ΣV = 0 (Energy)  |  P/Q = R/S', vars: 'Balanced bridge: zero current in galvanometer', unit: 'A, V', tip: 'KCL = Conservation of Charge; KVL = Conservation of Energy.' }
+    ],
+    applications: [
+      { title: '28V DC Avionics Bus & Circuit Breakers', icon: 'cpu',
+        en: 'Military aircraft run on standardized 28V DC electrical buses. Engineers size copper wiring using R = ρL/A and P = I²R so high-current radar circuits never overheat in flight.',
+        hinglish: 'Fighter jets mein 28V DC power bus hoti hai. Engineers R = ρL/A aur P = I²R se exact wire thickness choose karte hain taaki cockpit wiring kabhi overheat na ho.' },
+      { title: 'Strain Gauges on Aircraft Wings (Wheatstone Bridge)', icon: 'activity',
+        en: 'Precision Wheatstone bridges bonded onto fighter wing spars detect micro-ohm resistance changes caused by structural stress during high-G maneuvers.',
+        hinglish: 'Aircraft ke wings par Wheatstone Bridge strain gauges lage hote hain jo high-G turns ke dauran wing par padne wale stress ko turant measure karte hain.' }
+    ],
+    quiz: [
+      { q: 'A wire of resistance 10 Ω is stretched to double its original length. Its new resistance will be:', opts: ['5 Ω', '20 Ω', '40 Ω', '10 Ω'], ans: 2, exp: 'When stretched keeping volume constant, R ∝ L². Doubling L makes R = 2² × 10 = 40 Ω.' },
+      { q: 'Kirchhoff’s First Law (Junction Rule) and Second Law (Loop Rule) are based on conservation of:', opts: ['Energy & Charge', 'Charge & Energy', 'Momentum & Charge', 'Mass & Energy'], ans: 1, exp: 'KCL (ΣI=0) is conservation of Charge; KVL (ΣV=0) is conservation of Energy.' }
+    ]
+  },
+  {
+    id: 13, cls: 12, priority: 'High Priority',
+    title: 'Magnetic Effects of Current & Magnetism',
+    subtitle: 'Biot-Savart Law, Lorentz Force, Cyclotron Motion & Solenoid',
+    simName: '3D Cyclotron Helical Particle Lab',
+    primaryFormula: 'F = q(v × B)   |   r = mv / (qB)   |   T = 2πm / (qB)',
+    params: [
+      { key: 'B', label: 'Magnetic Field (B)', min: 0.5, max: 3.0, step: 0.1, default: 1.4, unit: 'T' },
+      { key: 'v', label: 'Particle Speed (v)', min: 1.0, max: 5.0, step: 0.2, default: 2.8, unit: '×10⁶ m/s' },
+      { key: 'pitch', label: 'Forward Angle (Helix)', min: 0, max: 45, step: 5, default: 15, unit: '°' }
+    ],
+    compute(p) {
+      const r = (p.v * 1.04) / p.B;
+      const freq = (15.2 * p.B);
+      return [
+        { label: 'Orbit Radius (r)', val: r.toFixed(2) + ' cm', color: 'text-sky-300' },
+        { label: 'Cyclotron Freq', val: freq.toFixed(1) + ' MHz', color: 'text-emerald-300' },
+        { label: 'Work by B-Field', val: '0.00 J', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Set Forward Angle to 0° for a pure circle, then slide it to 25° to form a 3D Helix along the green B-field arrows! Increase B to watch the cyclotron radius r = mv/qB tighten immediately.',
+      hinglish: 'Angle 0° par particle pure circle mein ghoomega, aur 25° karte hi 3D Helix path ban jayega! Magnetic field B badhayein aur dikhayein ki radius r = mv/qB turant chhota ho jata hai.'
+    },
+    formulas: [
+      { name: 'Lorentz Magnetic Force', eq: 'F = qvB sinθ   |   Wire: F = BIL sinθ', vars: 'Max at 90°, Zero when parallel (0° or 180°)', unit: 'Tesla (T) = N/(A·m)', tip: 'Magnetic force NEVER does work on a moving charge (only changes direction, not speed!).' },
+      { name: 'Cyclotron Radius & Frequency', eq: 'r = mv / (qB)   |   f = qB / (2πm)', vars: 'Frequency f is INDEPENDENT of speed v and radius r', unit: 'm, Hz', tip: 'Key exam question: Does cyclotron time period depend on particle speed? NO!' },
+      { name: 'Biot-Savart & Solenoid Field', eq: 'Loop center: B = μ₀I / (2R)   |   Solenoid: B = μ₀nI', vars: 'μ₀ = 4π × 10⁻⁷ T·m/A', unit: 'Tesla (T)', tip: 'Parallel currents in same direction ATTRACT; opposite directions REPEL.' }
+    ],
+    applications: [
+      { title: 'Earth’s Magnetic Shield (Van Allen Belts)', icon: 'shield',
+        en: 'Solar wind charged particles spiral along Earth’s magnetic field lines in helical paths (just like this 3D simulation!), protecting satellites and humans from lethal cosmic radiation.',
+        hinglish: 'Suraj se aane wale charged particles Earth ki magnetic field mein aise hi 3D helical path mein phans jate hain (Van Allen Belt), jisse hamara atmosphere safe rehta hai.' },
+      { title: 'Electric Motors & Railgun Electromagnetic Launch', icon: 'magnet',
+        en: 'Modern aircraft carrier EMALS catapults and electric motors use F = BIL to accelerate heavy loads smoothly using intense magnetic fields.',
+        hinglish: 'Aircraft carriers ke modern electromagnetic catapults aur motors F = BIL force se bhari fighter jets ko seconds mein launch speed de dete hain.' }
+    ],
+    quiz: [
+      { q: 'Two long parallel wires carrying electric current in the same direction will:', opts: ['Repel each other', 'Attract each other', 'Exert no force', 'Rotate perpendicular'], ans: 1, exp: 'Parallel currents in the same direction always attract each other (F/L = μ₀I₁I₂/2πd).' },
+      { q: 'When a charged particle moves perpendicular to a uniform magnetic field, its kinetic energy:', opts: ['Increases', 'Decreases', 'Remains constant', 'Becomes zero'], ans: 2, exp: 'Magnetic force is always perpendicular to velocity, so work done is zero and KE stays constant.' }
+    ]
+  },
+  {
+    id: 14, cls: 12, priority: 'High Priority',
+    title: 'Electromagnetic Induction & Alternating Current',
+    subtitle: 'Faraday’s Law, Lenz’s Law, LCR Resonance & Transformers',
+    simName: '3D Faraday Solenoid & Bar Magnet Lab',
+    primaryFormula: 'ε = −N (dΦ/dt)   |   f_r = 1 / (2π√(LC))   |   V_s/V_p = N_s/N_p',
+    params: [
+      { key: 'N', label: 'Coil Turns (N)', min: 4, max: 16, step: 2, default: 10, unit: 'turns' },
+      { key: 'omega', label: 'Magnet Oscillation Freq', min: 0.5, max: 3.5, step: 0.25, default: 1.5, unit: 'Hz' },
+      { key: 'B', label: 'Magnet Strength (B)', min: 0.5, max: 2.5, step: 0.25, default: 1.5, unit: 'T' }
+    ],
+    compute(p) {
+      const peakEmf = 0.25 * p.N * p.B * (2 * Math.PI * p.omega);
+      const rmsEmf = peakEmf / Math.SQRT2;
+      return [
+        { label: 'Peak EMF (ε₀)', val: peakEmf.toFixed(1) + ' V', color: 'text-sky-300' },
+        { label: 'RMS Voltage', val: rmsEmf.toFixed(1) + ' V', color: 'text-emerald-300' },
+        { label: 'Lenz Law', val: 'Opposes ΔΦ', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Speed up Magnet Oscillation Freq and watch the glowing cyan current ring around the 3D copper coil flare brightly — proving EMF depends on the RATE of change of flux (dΦ/dt), not static flux!',
+      hinglish: 'Magnet ki frequency badhayein aur 3D copper coil mein chamakti hui induced current ring dekhein — ye saaf dikhata hai ki EMF flux ke badalne ki speed (dΦ/dt) par depend karta hai!'
+    },
+    formulas: [
+      { name: 'Faraday’s & Lenz’s Law', eq: 'ε = −N(dΦ/dt)   |   Motional EMF: ε = B·l·v', vars: 'Lenz’s Law obeys Conservation of Energy', unit: 'Volt (V), Weber (Wb)', tip: 'Air Force X Group favourite: Lenz’s law is based on Conservation of Energy!' },
+      { name: 'AC RMS Values & Reactance', eq: 'I_rms = I₀/√2   |   X_L = ωL   |   X_C = 1/(ωC)', vars: 'Impedance Z = √[R² + (X_L − X_C)²]', unit: 'Ohm (Ω), A', tip: 'For DC (f = 0): Inductor is short circuit (X_L = 0), Capacitor is open circuit (X_C = ∞).' },
+      { name: 'LCR Resonance & Power Factor', eq: 'f_r = 1 / (2π√LC)   |   cosφ = R / Z', vars: 'At resonance: X_L = X_C, Z = R (min), I = max, cosφ = 1', unit: 'Hz', tip: 'Transformers work ONLY on AC (mutual induction), never on DC.' }
+    ],
+    applications: [
+      { title: 'Aircraft AC Generators (400 Hz Avionics)', icon: 'zap',
+        en: 'Fighter jet engine-driven alternators generate 115V / 400 Hz AC power via Faraday’s Law (ε = NBAω sinωt). Using 400 Hz instead of 50 Hz lets aircraft transformers be 8× lighter!',
+        hinglish: 'Fighter jets mein 50 Hz ki jagah 400 Hz AC generator use hota hai kyunki high frequency par transformers aur coils bahut chhote aur halke ban jate hain!' },
+      { title: 'Radar & Radio Tuning (LCR Resonance)', icon: 'radio',
+        en: 'Air Traffic Control radios tune variable capacitor C so f_r = 1/(2π√LC) matches the exact tower frequency, maximizing signal current while rejecting noise.',
+        hinglish: 'ATC radio mein capacitor C adjust karke f_r = 1/(2π√LC) par resonance set kiya jata hai taaki sirf exact tower ki aawaz crystal clear sunai de.' }
+    ],
+    quiz: [
+      { q: 'Lenz’s Law is a direct consequence of the law of conservation of:', opts: ['Charge', 'Mass', 'Momentum', 'Energy'], ans: 3, exp: 'Mechanical work done against the opposing magnetic force converts into electrical energy.' },
+      { q: 'At resonance in a series LCR circuit, the power factor (cosφ) is:', opts: ['0', '0.5', '1', 'Infinite'], ans: 2, exp: 'At resonance X_L = X_C, so Z = R and power factor cosφ = R/Z = 1.' }
+    ]
+  },
+  {
+    id: 15, cls: 12, priority: 'Medium-High',
+    title: 'Electromagnetic Waves',
+    subtitle: 'Transverse E & B Propagation, Speed of Light & EM Spectrum',
+    simName: '3D Orthogonal E & B Radar Wave Lab',
+    primaryFormula: 'c = 1 / √(μ₀ε₀) = E₀ / B₀ = f·λ',
+    params: [
+      { key: 'freq', label: 'Wave Frequency (scale)', min: 1, max: 6, step: 0.5, default: 2.5, unit: 'GHz' },
+      { key: 'e0', label: 'Electric Field Amp (E₀)', min: 0.5, max: 2.0, step: 0.1, default: 1.3, unit: 'kV/m' }
+    ],
+    compute(p) {
+      const c = 3e8;
+      const lambdaCm = (c / (p.freq * 1e9)) * 100;
+      const b0uT = (p.e0 * 1000 / c) * 1e6;
+      const band = p.freq < 2 ? 'L-Band Radar' : p.freq < 4 ? 'S-Band Radar' : 'C-Band Radar';
+      return [
+        { label: 'Wavelength (λ)', val: lambdaCm.toFixed(1) + ' cm', color: 'text-sky-300' },
+        { label: 'B₀ Field', val: b0uT.toFixed(2) + ' μT', color: 'text-amber-300' },
+        { label: 'IAF Band', val: band, color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Rotate the 3D view around the X-axis! Point out how Cyan Electric vectors (Y-axis) and Amber Magnetic vectors (Z-axis) oscillate at 90° to each other and in phase as the radar wave travels along X.',
+      hinglish: '3D camera ko ghuma kar students ko dikhayein ki Cyan Electric field (Y-axis) aur Amber Magnetic field (Z-axis) ek-doosre ke 90° par aur same phase mein X-axis par travel karti hain!'
+    },
+    formulas: [
+      { name: 'Speed of EM Waves in Vacuum', eq: 'c = 1 / √(μ₀ε₀) = 3 × 10⁸ m/s   |   E₀ / B₀ = c', vars: 'Direction of propagation = E × B', unit: 'm/s • [LT⁻¹]', tip: 'Air Force favourite: Dimension of 1/√(μ₀ε₀) is [LT⁻¹] (velocity).' },
+      { name: 'EM Spectrum (Increasing Frequency)', eq: 'Radio → Micro → IR → Visible → UV → X-Ray → Gamma', vars: 'λ decreases from Radio to Gamma; Energy E = hf increases', unit: 'Hz, m', tip: 'Mnemonic: "R-M-I-V-U-X-G" — All travel at c = 3×10⁸ m/s in vacuum!' },
+      { name: 'Displacement Current', eq: 'I_d = ε₀ (dΦ_E / dt)', vars: 'Introduced by Maxwell inside charging capacitor plates', unit: 'Ampere (A)', tip: 'EM waves are produced by ACCELERATED charges, never stationary or constant-velocity charges.' }
+    ],
+    applications: [
+      { title: 'Stealth Aircraft & Microwave Radar', icon: 'radar',
+        en: 'Air defence radars emit centimeter-wavelength microwaves (GHz). Stealth jets use angled panels and radar-absorbent coatings to scatter E & B waves away from the receiver.',
+        hinglish: 'Air defence radar GHz microwave waves bhejta hai. Stealth fighter jets ke angled panels in EM waves ko doosri disha mein reflect kar dete hain taaki radar par pakad mein na aayein.' },
+      { title: 'Infrared (IR) Heat-Seeking Missiles', icon: 'target',
+        en: 'Hot jet exhaust emits strong Infrared EM radiation. IR-guided missiles lock onto this thermal signature without needing active radar.',
+        hinglish: 'Fighter jet ke garam exhaust se Infrared (IR) waves nikalti hain, jinhe heat-seeking missiles lock karke target ko track karti hain.' }
+    ],
+    quiz: [
+      { q: 'Electromagnetic waves are produced by:', opts: ['Stationary charge', 'Charge moving with constant velocity', 'Accelerated charge', 'Neutral particle'], ans: 2, exp: 'Only an accelerating or oscillating electric charge radiates electromagnetic waves.' },
+      { q: 'Which of the following EM waves has the shortest wavelength and highest penetrating power?', opts: ['Microwaves', 'Ultraviolet', 'X-rays', 'Gamma rays'], ans: 3, exp: 'Gamma rays have the highest frequency and shortest wavelength in the EM spectrum.' }
+    ]
+  },
+  {
+    id: 16, cls: 12, priority: 'High Priority',
+    title: 'Optics',
+    subtitle: 'Reflection, Refraction, TIR, Thin Lens, Interference & Diffraction',
+    simName: '3D Optical Bench & Laser Ray Tracer',
+    primaryFormula: '1/v − 1/u = 1/f   |   m = v / u   |   P = 1/f (D)',
+    params: [
+      { key: 'u', label: 'Object Distance |u|', min: 15, max: 60, step: 1, default: 36, unit: 'cm' },
+      { key: 'f', label: 'Focal Length (f)', min: 8, max: 25, step: 1, default: 15, unit: 'cm' }
+    ],
+    compute(p) {
+      const uSigned = -p.u;
+      const denom = (1 / p.f) + (1 / uSigned);
+      const isInf = Math.abs(denom) < 0.002;
+      const v = isInf ? 999 : 1 / denom;
+      const m = isInf ? 99 : v / uSigned;
+      const nature = isInf ? 'At Infinity' : v > 0 ? 'Real & Inverted' : 'Virtual & Erect';
+      return [
+        { label: 'Image Dist (v)', val: isInf ? '∞' : v.toFixed(1) + ' cm', color: 'text-sky-300' },
+        { label: 'Magnification (m)', val: isInf ? '∞' : m.toFixed(2) + '×', color: 'text-amber-300' },
+        { label: 'Image Nature', val: nature, color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Slide Object Distance |u| past the focal point f (from 36 cm down to 10 cm): watch the 3D laser rays flip from forming a Real Inverted image on the right to a magnified Virtual Erect image!',
+      hinglish: 'Object Distance |u| ko focal length f se kam karein (jaise 10 cm): live 3D laser rays mein dekhein image Real & Inverted se turant magnified Virtual & Erect ban jati hai (magnifying glass)!'
+    },
+    formulas: [
+      { name: 'Thin Lens & Power Formula', eq: '1/v − 1/u = 1/f   |   P = 1/f (m) = 100/f (cm)', vars: 'Convex f > 0 (+P); Concave f < 0 (−P)', unit: 'Dioptre (D) = m⁻¹', tip: 'In contact: P_eq = P₁ + P₂. Mirror formula has + sign: 1/v + 1/u = 1/f.' },
+      { name: 'Snell’s Law & Total Internal Reflection', eq: 'n₁ sin(i) = n₂ sin(r)   |   sin(i_c) = 1 / n', vars: 'TIR needs denser → rarer medium and i > i_c', unit: 'n is dimensionless', tip: 'Optical fibers, mirage, and sparkling diamonds all work on TIR!' },
+      { name: 'Young’s Double Slit (YDSE)', eq: 'Fringe Width β = λD / d', vars: 'Path diff: nλ (bright), (2n−1)λ/2 (dark)', unit: 'mm or m', tip: 'Immersed in water (refractive index n), fringe width shrinks to β/n.' }
+    ],
+    applications: [
+      { title: 'Fighter Helmet HUD & Targeting Pods', icon: 'eye',
+        en: 'Head-Up Displays (HUD) place symbology at the focal plane of a collimating lens (u = f ⇒ v = ∞) so pilots read airspeed and targets without refocusing their eyes away from the sky.',
+        hinglish: 'Fighter jet ke HUD (Head-Up Display) mein collimating lens display ko infinity (v = ∞) par focus karta hai taaki pilot ko bahar aasman aur screen ke beech aankhein refocus na karni padein.' },
+      { title: 'Optical Fiber Fly-by-Light Avionics (TIR)', icon: 'sparkles',
+        en: 'Modern aircraft use optical fibers working on Total Internal Reflection (i > i_c) to transmit gigabits of sensor data immune to electromagnetic jamming.',
+        hinglish: 'Optical fibers mein Total Internal Reflection (TIR) se light ke zariye data travel karta hai jise koi enemy radar jam nahi kar sakta.' }
+    ],
+    quiz: [
+      { q: 'Optical fibers used in high-speed military communication work on the principle of:', opts: ['Diffraction', 'Polarization', 'Total Internal Reflection', 'Scattering'], ans: 2, exp: 'Light signals bounce inside the fiber core at angles exceeding the critical angle (TIR).' },
+      { q: 'Two thin lenses of power +5 D and −3 D are placed in contact. The focal length of the combination is:', opts: ['+50 cm', '−50 cm', '+20 cm', '+100 cm'], ans: 0, exp: 'P = +5 − 3 = +2 D ⇒ f = 100/2 = +50 cm.' }
+    ]
+  },
+  {
+    id: 17, cls: 12, priority: 'High Priority',
+    title: 'Dual Nature of Matter and Radiation',
+    subtitle: 'Photoelectric Effect, Einstein’s Equation & de Broglie Wavelength',
+    simName: '3D Photoelectric Vacuum Tube Lab',
+    primaryFormula: 'K_max = hν − φ₀ = eV₀   |   λ = h / (mv)',
+    params: [
+      { key: 'Ephoton', label: 'Photon Energy (hν)', min: 1.5, max: 6.5, step: 0.1, default: 4.2, unit: 'eV' },
+      { key: 'phi', label: 'Work Function (φ₀)', min: 1.8, max: 5.0, step: 0.1, default: 2.3, unit: 'eV' },
+      { key: 'intensity', label: 'Beam Intensity', min: 1, max: 5, step: 1, default: 3, unit: 'lvl' }
+    ],
+    compute(p) {
+      const kmax = Math.max(0, p.Ephoton - p.phi);
+      const emitted = p.Ephoton > p.phi;
+      const lambdaNm = 1240 / p.Ephoton;
+      return [
+        { label: 'Max KE (K_max)', val: kmax.toFixed(2) + ' eV', color: emitted ? 'text-emerald-300' : 'text-rose-300' },
+        { label: 'Stopping V₀', val: kmax.toFixed(2) + ' V', color: 'text-sky-300' },
+        { label: 'Wavelength (λ)', val: lambdaNm.toFixed(0) + ' nm', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Lower Photon Energy (hν) below Work Function φ₀: even if you max out Beam Intensity to 5, ZERO electrons leave the 3D cathode! Raise hν above φ₀ and photoelectrons immediately shoot across.',
+      hinglish: 'Photon Energy (hν) ko Work Function φ₀ se neeche laayein: bhale hi Intensity 5 kar dein, ek bhi electron nahi niklega! Jaise hi hν > φ₀ hoga, 3D tube mein photoelectrons turant anode ki taraf bhagenge.'
+    },
+    formulas: [
+      { name: 'Einstein’s Photoelectric Equation', eq: 'K_max = hν − φ₀ = h(ν − ν₀) = eV₀', vars: 'h = 6.63 × 10⁻³⁴ J·s  |  hc ≈ 1240 eV·nm', unit: 'eV or Joule', tip: 'K_max depends ONLY on frequency ν, NEVER on intensity. Photocurrent depends on intensity!' },
+      { name: 'de Broglie Matter Wavelength', eq: 'λ = h / p = h / √(2mK)', vars: 'For electron accelerated by V volts: λ = 12.27 / √V Å', unit: 'Angstrom (Å) = 10⁻¹⁰ m', tip: 'Direct Air Force numerical: λ = 12.27 / √V Å (if V = 100V, λ = 1.227 Å).' }
+    ],
+    applications: [
+      { title: 'Night-Vision Goggles (Image Intensifiers)', icon: 'moon',
+        en: 'Pilots’ night-vision goggles use a photocathode where faint starlight photons eject electrons via the photoelectric effect, which are multiplied 30,000× to light up a green phosphor screen.',
+        hinglish: 'Pilots ke Night-Vision Goggles photoelectric effect par kaam karte hain — raat ki halki roshni se photocathode electrons nikalta hai jinhe amplify karke clear image banayi jati hai.' },
+      { title: 'Satellite Solar Arrays & Automatic Hangar Lights', icon: 'sun',
+        en: 'Defence satellites rely on photovoltaic cells converting solar photon energy hν directly into electrical power in orbit.',
+        hinglish: 'Space mein defence satellites ke solar panels suraj ke photons (hν) ko seedha electric current mein badalte hain.' }
+    ],
+    quiz: [
+      { q: 'In the photoelectric effect, increasing the intensity of incident light (above threshold frequency) increases:', opts: ['Maximum KE of electrons', 'Stopping potential', 'Photoelectric current', 'Work function'], ans: 2, exp: 'Higher intensity means more photons per second ⇒ more emitted electrons ⇒ higher photocurrent.' },
+      { q: 'The de Broglie wavelength of an electron accelerated through a potential difference of 100 V is approximately:', opts: ['12.27 Å', '1.227 Å', '0.1227 Å', '122.7 Å'], ans: 1, exp: 'λ = 12.27 / √100 = 12.27 / 10 = 1.227 Å.' }
+    ]
+  },
+  {
+    id: 18, cls: 12, priority: 'High Priority',
+    title: 'Atoms and Nuclei',
+    subtitle: 'Bohr’s Model, Hydrogen Spectrum, Radioactivity & Binding Energy',
+    simName: '3D Bohr Quantum Atom Transition Lab',
+    primaryFormula: 'E_n = −13.6 / n² eV   |   r_n = 0.529 n² Å   |   N = N₀ e^(−λt)',
+    params: [
+      { key: 'ni', label: 'Upper Shell (n_i)', min: 2, max: 5, step: 1, default: 3, unit: 'shell' },
+      { key: 'nf', label: 'Lower Shell (n_f)', min: 1, max: 4, step: 1, default: 2, unit: 'shell' }
+    ],
+    compute(p) {
+      const upper = Math.max(p.ni, p.nf + 1);
+      const lower = Math.min(p.nf, upper - 1);
+      const dE = 13.6 * (1 / (lower * lower) - 1 / (upper * upper));
+      const lambdaNm = 1240 / dE;
+      const series = lower === 1 ? 'Lyman (UV)' : lower === 2 ? 'Balmer (Visible)' : lower === 3 ? 'Paschen (IR)' : 'Brackett (IR)';
+      return [
+        { label: 'Photon ΔE', val: dE.toFixed(2) + ' eV', color: 'text-sky-300' },
+        { label: 'Emitted λ', val: lambdaNm.toFixed(0) + ' nm', color: 'text-amber-300' },
+        { label: 'Series', val: series, color: 'text-emerald-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Set n_f = 2 (Balmer Series) and switch n_i between 3, 4, and 5: watch the 3D electron jump between concentric quantum shells and emit glowing visible photons (Red 656 nm → Cyan → Violet)!',
+      hinglish: 'n_f = 2 (Balmer Series) set karke n_i ko 3, 4, 5 par badlein: 3D atom mein electron upar ke shell se jump karega aur exact visible color ka photon emit karega!'
+    },
+    formulas: [
+      { name: 'Bohr’s Hydrogen Atom Quantization', eq: 'r_n = 0.529 n² Å  |  E_n = −13.6 / n² eV  |  L = nh / 2π', vars: 'n = 1: −13.6 eV, n = 2: −3.4 eV, n = 3: −1.51 eV', unit: 'Å, eV', tip: 'Lyman = UV, Balmer = Visible, Paschen = IR (asked almost every year!).' },
+      { name: 'Nuclear Size & Mass-Energy', eq: 'R = R₀ A^(1/3)   |   E = Δm·c²', vars: 'R₀ ≈ 1.2 fm; Nuclear density is INDEPENDENT of mass number A', unit: 'MeV (1 u = 931.5 MeV)', tip: 'Nuclear density (~2.3 × 10¹⁷ kg/m³) is same for all nuclei!' },
+      { name: 'Radioactive Decay & Half-Life', eq: 'N = N₀(½)^(t/T½)   |   T½ = 0.693 / λ', vars: 'Mean life τ = 1/λ = 1.44 T½', unit: 's, yr', tip: 'Nuclear fission splits heavy U-235; fusion powers the Sun (light H nuclei).' }
+    ],
+    applications: [
+      { title: 'Atomic Clocks in GPS & NavIC Satellites', icon: 'clock',
+        en: 'Every GPS/NavIC defence navigation satellite carries a Cesium/Rubidium atomic clock locked to exact quantum energy transitions ΔE = hν, enabling centimeter-level positioning.',
+        hinglish: 'GPS aur India ke NavIC satellites mein Atomic Clocks hoti hain jo exact quantum energy transitions par chalti hain — bina inke missile ya aircraft navigation accurate nahi ho sakta.' },
+      { title: 'Nuclear Submarines (INS Arihant) & Lasers', icon: 'atom',
+        en: 'Nuclear reactors harness E = Δmc² fission energy so submarines can stay submerged for months without refueling, while military rangefinders use quantum-transition Lasers.',
+        hinglish: 'INS Arihant jaisi nuclear submarines E = Δmc² (fission) se mahinon bina refuel kiye paani ke neeche reh sakti hain.' }
+    ],
+    quiz: [
+      { q: 'Which spectral series of the Hydrogen atom lies in the visible region?', opts: ['Lyman', 'Balmer', 'Paschen', 'Brackett'], ans: 1, exp: 'Transitions ending at n = 2 (Balmer series) fall in the visible spectrum.' },
+      { q: 'The density of an atomic nucleus is proportional to mass number A as:', opts: ['A¹', 'A^(1/3)', 'A⁰ (Constant)', 'A⁻¹'], ans: 2, exp: 'Volume ∝ R³ ∝ A and Mass ∝ A, so Density = Mass/Volume is independent of A.' }
+    ]
+  },
+  {
+    id: 19, cls: 12, priority: 'High Priority',
+    title: 'Electronic Devices',
+    subtitle: 'Semiconductors, P-N Junction Diode, Rectifiers & Logic Gates',
+    simName: '3D P-N Junction Depletion Layer Lab',
+    primaryFormula: 'Forward Bias: V > V_b (0.7V Si) ⇒ Conducts  |  Reverse: Depletion Widens',
+    params: [
+      { key: 'vbias', label: 'Bias Voltage (V_bias)', min: -5.0, max: 5.0, step: 0.2, default: 1.4, unit: 'V' },
+      { key: 'vbarrier', label: 'Barrier (0.3V Ge / 0.7V Si)', min: 0.3, max: 0.7, step: 0.4, default: 0.7, unit: 'V' }
+    ],
+    compute(p) {
+      const isFwd = p.vbias > p.vbarrier;
+      const isRev = p.vbias < 0;
+      const current = isFwd ? (p.vbias - p.vbarrier) * 18 : 0;
+      const widthNm = Math.max(8, Math.min(180, 60 - p.vbias * 24));
+      return [
+        { label: 'Bias Mode', val: isFwd ? 'Forward ON' : isRev ? 'Reverse OFF' : 'Below Knee', color: isFwd ? 'text-emerald-300' : 'text-rose-300' },
+        { label: 'Diode Current', val: current.toFixed(1) + ' mA', color: 'text-sky-300' },
+        { label: 'Depletion Width', val: widthNm.toFixed(0) + ' nm', color: 'text-amber-300' }
+      ];
+    },
+    demoScript: {
+      en: 'Slide Bias Voltage from −5 V (Reverse) to +5 V (Forward): watch the glowing translucent Depletion Layer in the 3D crystal shrink dramatically until holes and electrons cross the junction and current flows!',
+      hinglish: 'Bias Voltage ko −5 V (Reverse) se +5 V (Forward) ki taraf slide karein: 3D semiconductor crystal ke beech ki Depletion Layer patli hote dekhein aur 0.7V cross karte hi current start ho jayega!'
+    },
+    formulas: [
+      { name: 'P-Type & N-Type Semiconductors', eq: 'n_e · n_h = n_i²', vars: 'N-type: Pentavalent (P, As, Sb), majority = e⁻ | P-type: Trivalent (B, Al, In), majority = holes', unit: 'm⁻⁶', tip: 'Remember: Both N-type and P-type semiconductors are ELECTRICALLY NEUTRAL!' },
+      { name: 'Rectifiers & Zener Diode', eq: 'Half-Wave: f_out = f  |  Full-Wave: f_out = 2f', vars: 'Zener diode operates in REVERSE breakdown as a voltage regulator', unit: 'Hz, V', tip: 'Very frequent MCQ: Zener diode is used as a Voltage Regulator.' },
+      { name: 'Universal Logic Gates (NAND & NOR)', eq: 'AND: Y=A·B | OR: Y=A+B | NOT: Y=Ā | NAND: Y=(A·B)̅', vars: 'NAND & NOR are Universal Gates (can build any other gate)', unit: 'Boolean (0 / 1)', tip: 'De Morgan’s Law: (A + B)̅ = Ā·B̅ and (A·B)̅ = Ā + B̅.' }
+    ],
+    applications: [
+      { title: 'Avionics Power Supply Rectifiers & Zener Regulators', icon: 'cpu',
+        en: 'Aircraft alternators produce AC, which Full-Wave Bridge Rectifiers convert to DC while Zener diodes lock supply voltages steady for flight-control computers.',
+        hinglish: 'Aircraft ke AC generator se milne wale current ko Bridge Rectifier DC mein badalta hai aur Zener diode flight computer ke liye voltage stable rakhta hai.' },
+      { title: 'Cockpit Safety Interlocks (Digital Logic Gates)', icon: 'shield-alert',
+        en: 'Weapon release and ejection-seat systems use hardware AND logic gates (Master Arm = 1 AND Trigger = 1) so accidental single-switch presses can never fire.',
+        hinglish: 'Fighter jet ke weapon release mein AND Logic Gate laga hota hai — jab tak Master Arm (1) AUR Trigger (1) dono ON na hon, missile fire nahi hoti!' }
+    ],
+    quiz: [
+      { q: 'Which of the following logic gates are called Universal Gates?', opts: ['AND & OR', 'NAND & NOR', 'XOR & XNOR', 'NOT & AND'], ans: 1, exp: 'Any Boolean function or basic gate can be constructed using only NAND or only NOR gates.' },
+      { q: 'In a P-N junction diode, when reverse bias voltage is increased, the width of the depletion layer:', opts: ['Decreases', 'Increases', 'Remains constant', 'Becomes zero'], ans: 1, exp: 'Reverse bias pulls majority carriers away from the junction, widening the depletion layer.' }
+    ]
+  }
+];
+
+// ============================================================================
+// APP STATE
+// ============================================================================
+const state = {
+  activeChapterId: 2,
+  classFilter: 'all',
+  searchQuery: '',
+  activeTab: 'applications',
+  lang: 'en',
+  classroomMode: false,
+  isPlaying: true,
+  simSpeed: 1,
+  params: {},
+  taughtChapters: {},
+  quizAnswers: {}
+};
+
+// Safely load persisted taught progress
+try {
+  const saved = localStorage.getItem('iaf_x_lab_taught');
+  if (saved) state.taughtChapters = JSON.parse(saved);
+} catch (e) {}
+
+function saveTaught() {
+  try { localStorage.setItem('iaf_x_lab_taught', JSON.stringify(state.taughtChapters)); } catch (e) {}
+}
+
+function getActiveChapter() {
+  return CHAPTERS.find(c => c.id === state.activeChapterId) || CHAPTERS[0];
+}
+
+function initParamsForChapter(ch) {
+  if (!state.params[ch.id]) {
+    state.params[ch.id] = {};
+    ch.params.forEach(p => { state.params[ch.id][p.key] = p.default; });
+  }
+  return state.params[ch.id];
+}
+
+// ============================================================================
+// THREE.JS 3D SIMULATION ENGINE (19 PURPOSE-BUILT CHAPTER SCENES)
+// ============================================================================
+let renderer, scene, camera, simGroup, animId;
+let simTime = 0;
+let camOrbit = { theta: 0.55, phi: 1.12, radius: 13.5, targetY: 1.2 };
+let isDragging = false, prevPointer = { x: 0, y: 0 };
+let activeSimUpdater = null;
+
+function initThree() {
+  const container = document.getElementById('viewport-container');
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x040812);
+  scene.fog = new THREE.FogExp2(0x040812, 0.022);
+
+  camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 200);
+  updateCameraPosition();
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  container.innerHTML = '';
+  container.appendChild(renderer.domElement);
+
+  // Lighting
+  scene.add(new THREE.AmbientLight(0x94a3b8, 0.75));
+  const dir1 = new THREE.DirectionalLight(0x38bdf8, 1.1);
+  dir1.position.set(10, 16, 12);
+  scene.add(dir1);
+  const dir2 = new THREE.DirectionalLight(0xf59e0b, 0.55);
+  dir2.position.set(-10, 8, -10);
+  scene.add(dir2);
+
+  // Lab reference floor grid
+  const grid = new THREE.GridHelper(24, 24, 0x1e3a5f, 0x0f1c33);
+  grid.position.y = -2.2;
+  scene.add(grid);
+
+  simGroup = new THREE.Group();
+  scene.add(simGroup);
+
+  // Orbit Controls (Mouse + Touch)
+  const dom = renderer.domElement;
+  dom.addEventListener('pointerdown', e => {
+    isDragging = true;
+    prevPointer = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener('pointerup', () => { isDragging = false; });
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevPointer.x;
+    const dy = e.clientY - prevPointer.y;
+    prevPointer = { x: e.clientX, y: e.clientY };
+    camOrbit.theta -= dx * 0.007;
+    camOrbit.phi = Math.max(0.25, Math.min(Math.PI - 0.25, camOrbit.phi - dy * 0.007));
+    updateCameraPosition();
+  });
+  dom.addEventListener('wheel', e => {
+    e.preventDefault();
+    camOrbit.radius = Math.max(5.5, Math.min(26, camOrbit.radius + e.deltaY * 0.01));
+    updateCameraPosition();
+  }, { passive: false });
+
+  window.addEventListener('resize', resizeThree);
+  animateLoop();
+}
+
+function resizeThree() {
+  const container = document.getElementById('viewport-container');
+  if (!container || !renderer || !camera) return;
+  const w = container.clientWidth || 600;
+  const h = container.clientHeight || 400;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+function updateCameraPosition() {
+  if (!camera) return;
+  camera.position.x = camOrbit.radius * Math.sin(camOrbit.phi) * Math.sin(camOrbit.theta);
+  camera.position.y = camOrbit.targetY + camOrbit.radius * Math.cos(camOrbit.phi);
+  camera.position.z = camOrbit.radius * Math.sin(camOrbit.phi) * Math.cos(camOrbit.theta);
+  camera.lookAt(0, camOrbit.targetY, 0);
+}
+
+function clearSimGroup() {
+  while (simGroup.children.length > 0) {
+    const obj = simGroup.children[0];
+    simGroup.remove(obj);
+    if (obj.geometry) obj.geometry.dispose();
+    if (obj.material) {
+      if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+      else obj.material.dispose();
+    }
+  }
+}
+
+function makeArrow(color, len = 2) {
+  return new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 0), len, color, 0.35, 0.22);
+}
+
+function buildChapterSimulation(ch) {
+  clearSimGroup();
+  simTime = 0;
+  const p = initParamsForChapter(ch);
+
+  // Reset nice default camera angle per chapter
+  camOrbit = { theta: 0.45, phi: 1.18, radius: 13.5, targetY: 0.8 };
+  updateCameraPosition();
+
+  // ---- CH 1: Vernier Caliper ----
+  if (ch.id === 1) {
+    const barMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.75, roughness: 0.25 });
+    const jawMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.3 });
+    const mainBar = new THREE.Mesh(new THREE.BoxGeometry(10, 0.55, 0.35), barMat);
+    mainBar.position.set(0, 2.2, 0);
+    simGroup.add(mainBar);
+
+    const fixedJaw = new THREE.Mesh(new THREE.BoxGeometry(0.45, 3.2, 0.4), barMat);
+    fixedJaw.position.set(-4.6, 0.8, 0);
+    simGroup.add(fixedJaw);
+
+    const movableJaw = new THREE.Mesh(new THREE.BoxGeometry(0.45, 3.2, 0.45), jawMat);
+    simGroup.add(movableJaw);
+
+    const vernierSlide = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.72, 0.48), jawMat);
+    simGroup.add(vernierSlide);
+
+    const shaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(1, 1, 2.2, 32),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.5, roughness: 0.25, emissive: 0x451a03 })
+    );
+    shaft.rotation.x = Math.PI / 2;
+    simGroup.add(shaft);
+
+    activeSimUpdater = (t, params) => {
+      const reading = params.msr + params.vsr * params.lc;
+      const gap = (reading / 65) * 7.2;
+      const jawX = -4.35 + gap;
+      movableJaw.position.set(jawX, 0.8, 0);
+      vernierSlide.position.set(jawX + 0.7, 2.2, 0);
+      const rad = Math.max(0.2, gap / 2);
+      shaft.scale.set(rad, 1, rad);
+      shaft.position.set(-4.35 + gap / 2, 0.2, 0);
+      shaft.rotation.z = t * 0.8;
+    };
+  }
+
+  // ---- CH 2: Kinematics Projectile ----
+  else if (ch.id === 2) {
+    const cannon = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.32, 1.6, 16),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.25 })
+    );
+    cannon.position.set(-5.5, -1.6, 0);
+    simGroup.add(cannon);
+
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, roughness: 0.2 })
+    );
+    simGroup.add(ball);
+
+    const targetRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.55, 0.08, 12, 32),
+      new THREE.MeshBasicMaterial({ color: 0x10b981 })
+    );
+    targetRing.rotation.x = Math.PI / 2;
+    simGroup.add(targetRing);
+
+    const trailGeo = new THREE.BufferGeometry();
+    const trailPos = new Float32Array(80 * 3);
+    trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+    const trailLine = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    simGroup.add(trailLine);
+
+    const vArrow = makeArrow(0x10b981, 1.8);
+    simGroup.add(vArrow);
+
+    activeSimUpdater = (t, params) => {
+      const rad = params.theta * Math.PI / 180;
+      cannon.rotation.z = rad - Math.PI / 2;
+      const T = (2 * params.u * Math.sin(rad)) / params.g;
+      const R = (params.u * params.u * Math.sin(2 * rad)) / params.g;
+      const scale = Math.min(11 / Math.max(R, 20), 0.14);
+
+      const posArr = trailLine.geometry.attributes.position.array;
+      for (let i = 0; i < 80; i++) {
+        const ti = (i / 79) * T;
+        const x = -5.5 + params.u * Math.cos(rad) * ti * scale;
+        const y = -2.0 + (params.u * Math.sin(rad) * ti - 0.5 * params.g * ti * ti) * scale;
+        posArr[i * 3] = x; posArr[i * 3 + 1] = y; posArr[i * 3 + 2] = 0;
+      }
+      trailLine.geometry.attributes.position.needsUpdate = true;
+      targetRing.position.set(-5.5 + R * scale, -2.1, 0);
+
+      const curT = (t * 1.4) % (T + 0.5);
+      const tc = Math.min(curT, T);
+      const bx = -5.5 + params.u * Math.cos(rad) * tc * scale;
+      const by = -2.0 + (params.u * Math.sin(rad) * tc - 0.5 * params.g * tc * tc) * scale;
+      ball.position.set(bx, Math.max(-1.9, by), 0);
+
+      const vx = params.u * Math.cos(rad);
+      const vy = params.u * Math.sin(rad) - params.g * tc;
+      vArrow.position.copy(ball.position);
+      const dir = new THREE.Vector3(vx, vy, 0).normalize();
+      vArrow.setDirection(dir);
+      vArrow.setLength(Math.min(2.6, Math.hypot(vx, vy) * 0.045));
+    };
+  }
+
+  // ---- CH 3: Laws of Motion (Inclined Plane + Vectors) ----
+  else if (ch.id === 3) {
+    const rampGroup = new THREE.Group();
+    rampGroup.position.set(0, -1.8, 0);
+    simGroup.add(rampGroup);
+
+    const plank = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 0.3, 3.2),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.6 })
+    );
+    rampGroup.add(plank);
+
+    const block = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 1.0, 1.4),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.3 })
+    );
+    rampGroup.add(block);
+
+    const arrowN = makeArrow(0x38bdf8, 2.0);
+    const arrowF = makeArrow(0xf59e0b, 1.5);
+    const arrowMg = makeArrow(0xf43f5e, 2.4);
+    simGroup.add(arrowN, arrowF, arrowMg);
+
+    activeSimUpdater = (t, params) => {
+      const rad = params.theta * Math.PI / 180;
+      rampGroup.rotation.z = -rad;
+      const g = 9.8;
+      const down = Math.sin(rad);
+      const fMax = params.mu * Math.cos(rad);
+      const a = Math.max(0, g * (down - fMax));
+      const slide = a > 0 ? ((0.5 * a * Math.pow((t * 0.9) % 2.8, 2)) % 6.8) - 3.4 : 0;
+      block.position.set(slide, 0.68, 0);
+
+      const worldPos = new THREE.Vector3();
+      block.getWorldPosition(worldPos);
+
+      arrowMg.position.copy(worldPos);
+      arrowMg.setDirection(new THREE.Vector3(0, -1, 0));
+      arrowMg.setLength(1.4 + params.m * 0.05);
+
+      arrowN.position.copy(worldPos);
+      arrowN.setDirection(new THREE.Vector3(Math.sin(rad), Math.cos(rad), 0));
+      arrowN.setLength((1.4 + params.m * 0.05) * Math.cos(rad));
+
+      arrowF.position.copy(worldPos);
+      arrowF.setDirection(new THREE.Vector3(-Math.cos(rad), Math.sin(rad), 0));
+      arrowF.setLength(Math.max(0.3, (1.4 + params.m * 0.05) * Math.min(down, fMax)));
+    };
+  }
+
+  // ---- CH 4: Work, Energy & Power ----
+  else if (ch.id === 4) {
+    const pts = [];
+    for (let i = -40; i <= 40; i++) {
+      const x = i * 0.14;
+      pts.push(new THREE.Vector3(x, 0.13 * x * x - 1.8, 0));
+    }
+    const track = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+    );
+    simGroup.add(track);
+
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(0.42, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x78350f, metalness: 0.4, roughness: 0.25 })
+    );
+    simGroup.add(ball);
+
+    const peBar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1, 0.8), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1 }));
+    peBar.position.set(-6.5, -2.0, -1.5);
+    const keBar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1, 0.8), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857 }));
+    keBar.position.set(-5.2, -2.0, -1.5);
+    simGroup.add(peBar, keBar);
+
+    activeSimUpdater = (t, params) => {
+      const maxAmp = 2.0 + (params.h / 20) * 3.4;
+      const damp = Math.pow(params.e, (t * 0.25) % 4);
+      const x = maxAmp * damp * Math.cos(t * 2.1);
+      const y = 0.13 * x * x - 1.4;
+      ball.position.set(x, y, 0);
+
+      const hNorm = Math.min(1, (0.13 * x * x) / (0.13 * maxAmp * maxAmp + 0.001));
+      const peH = Math.max(0.15, hNorm * 4.5);
+      const keH = Math.max(0.15, (1 - hNorm) * damp * 4.5);
+      peBar.scale.y = peH; peBar.position.y = -2.1 + peH / 2;
+      keBar.scale.y = keH; keBar.position.y = -2.1 + keH / 2;
+    };
+  }
+
+  // ---- CH 5: Rigid Body & Gyroscope ----
+  else if (ch.id === 5) {
+    const axle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.12, 0.12, 5.5, 16),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 })
+    );
+    simGroup.add(axle);
+
+    const rotor = new THREE.Group();
+    simGroup.add(rotor);
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(2.0, 0.25, 16, 48),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.2 })
+    );
+    rim.rotation.x = Math.PI / 2;
+    rotor.add(rim);
+
+    const disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.9, 1.9, 0.18, 36),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.55 })
+    );
+    rotor.add(disc);
+
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.22, 0.22), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+    rotor.add(spoke);
+
+    const arrowL = makeArrow(0x10b981, 3.2);
+    arrowL.position.set(0, 0.5, 0);
+    simGroup.add(arrowL);
+
+    activeSimUpdater = (t, params) => {
+      const s = params.r / 1.5;
+      rotor.scale.set(s, 1, s);
+      disc.visible = params.shape < 0.85;
+      const I = params.shape * params.m * params.r * params.r;
+      const omega = Math.min(8, 22 / Math.max(I, 1));
+      rotor.rotation.y += 0.02 * omega * (state.isPlaying ? state.simSpeed : 0);
+      arrowL.setLength(1.8 + Math.min(2.5, I * 0.06));
+    };
+  }
+
+  // ---- CH 6: Gravitation (Earth + Satellite) ----
+  else if (ch.id === 6) {
+    const earth = new THREE.Mesh(
+      new THREE.SphereGeometry(2.0, 32, 32),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x082f49, roughness: 0.5 })
+    );
+    const wire = new THREE.Mesh(
+      new THREE.SphereGeometry(2.03, 18, 14),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.3 })
+    );
+    earth.add(wire);
+    simGroup.add(earth);
+
+    const sat = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7 }));
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.05, 0.42), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0c4a6e }));
+    sat.add(body, panel);
+    simGroup.add(sat);
+
+    const orbitRing = new THREE.Mesh(
+      new THREE.TorusGeometry(4.2, 0.03, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0x10b981 })
+    );
+    orbitRing.rotation.x = Math.PI / 2;
+    simGroup.add(orbitRing);
+
+    activeSimUpdater = (t, params) => {
+      earth.rotation.y = t * 0.35;
+      const baseR = 2.9 + (params.alt / 36000) * 3.8;
+      const ecc = Math.max(0, Math.min(0.65, (params.vratio - 1.0) * 1.4));
+      orbitRing.scale.set(baseR / 4.2, (baseR * (1 - ecc * 0.4)) / 4.2, 1);
+
+      if (params.vratio >= 1.414) {
+        const escT = (t * 0.9) % 4.0;
+        sat.position.set(baseR + escT * 2.2, 0.4 * escT, -escT * 1.8);
+      } else {
+        const ang = t * (3.2 / Math.pow(baseR, 0.8));
+        sat.position.set(Math.cos(ang) * baseR, 0, Math.sin(ang) * baseR * (1 - ecc * 0.4));
+      }
+      sat.lookAt(0, 0, 0);
+    };
+  }
+
+  // ---- CH 7: Bulk Matter (Venturi Tube & Bernoulli) ----
+  else if (ch.id === 7) {
+    const matGlass = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, roughness: 0.1 });
+    const leftPipe = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 3.2, 24, 1, true), matGlass);
+    leftPipe.rotation.z = Math.PI / 2; leftPipe.position.x = -3.4;
+    const rightPipe = leftPipe.clone(); rightPipe.position.x = 3.4;
+    const throat = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 3.6, 24, 1, true), matGlass);
+    throat.rotation.z = Math.PI / 2;
+    simGroup.add(leftPipe, rightPipe, throat);
+
+    const col1 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1, 16), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1 }));
+    col1.position.set(-3.4, 2.0, 0);
+    const col2 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1, 16), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x92400e }));
+    col2.position.set(0, 1.5, 0);
+    simGroup.add(col1, col2);
+
+    const particles = [];
+    const pGeo = new THREE.SphereGeometry(0.1, 8, 8);
+    const pMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    for (let i = 0; i < 48; i++) {
+      const m = new THREE.Mesh(pGeo, pMat);
+      m.userData = { x: -5 + Math.random() * 10, ang: Math.random() * Math.PI * 2, rFrac: Math.random() * 0.85 };
+      simGroup.add(m);
+      particles.push(m);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const throatR = 1.5 / Math.sqrt(params.ratio);
+      throat.scale.set(throatR / 0.8, 1, throatR / 0.8);
+      col1.scale.y = 2.6; col1.position.y = 1.5 + 1.3;
+      const p2H = Math.max(0.35, 2.6 - (params.ratio - 1) * 0.85);
+      col2.scale.y = p2H; col2.position.y = throatR + p2H / 2;
+
+      particles.forEach(m => {
+        const inThroat = Math.abs(m.userData.x) < 1.8;
+        const spd = (params.v1 * 0.012) * (inThroat ? params.ratio : 1) * (state.isPlaying ? state.simSpeed : 0);
+        m.userData.x += spd;
+        if (m.userData.x > 5) m.userData.x = -5;
+        const rad = (inThroat ? throatR : 1.45) * m.userData.rFrac;
+        m.position.set(m.userData.x, Math.cos(m.userData.ang) * rad, Math.sin(m.userData.ang) * rad);
+      });
+    };
+  }
+
+  // ---- CH 8: Thermodynamics (Carnot Piston) ----
+  else if (ch.id === 8) {
+    const cyl = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.1, 2.1, 5.2, 32, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+    );
+    cyl.position.y = 0.6;
+    simGroup.add(cyl);
+
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x881337 }));
+    base.position.y = -2.0;
+    simGroup.add(base);
+
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.45, 32), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.75, roughness: 0.2 }));
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.0, 16), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8 }));
+    rod.position.y = 1.6;
+    piston.add(rod);
+    simGroup.add(piston);
+
+    const mols = [];
+    const mGeo = new THREE.SphereGeometry(0.13, 10, 10);
+    const mMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309 });
+    for (let i = 0; i < 40; i++) {
+      const m = new THREE.Mesh(mGeo, mMat);
+      m.userData = { x: (Math.random() - 0.5) * 3, y: -1.6 + Math.random() * 2, z: (Math.random() - 0.5) * 3, vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.12, vz: (Math.random() - 0.5) * 0.12 };
+      simGroup.add(m);
+      mols.push(m);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const hotFrac = (params.th - 400) / 1000;
+      mMat.color.setHSL(0.12 - hotFrac * 0.11, 0.95, 0.55);
+      mMat.emissive.setHSL(0.1 - hotFrac * 0.09, 0.9, 0.25);
+      const pistonY = 0.8 + Math.sin(t * (1.2 + hotFrac * 1.8)) * 1.4;
+      piston.position.y = pistonY;
+
+      const spdScale = (0.7 + hotFrac * 1.8) * (state.isPlaying ? state.simSpeed : 0);
+      mols.forEach(m => {
+        const d = m.userData;
+        d.x += d.vx * spdScale; d.y += d.vy * spdScale; d.z += d.vz * spdScale;
+        if (Math.hypot(d.x, d.z) > 1.75) { d.vx *= -1; d.vz *= -1; }
+        if (d.y < -1.7) { d.y = -1.7; d.vy = Math.abs(d.vy); }
+        if (d.y > pistonY - 0.35) { d.y = pistonY - 0.35; d.vy = -Math.abs(d.vy); }
+        m.position.set(d.x, d.y, d.z);
+      });
+    };
+  }
+
+  // ---- CH 9: Kinetic Theory of Gases ----
+  else if (ch.id === 9) {
+    const box = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(5, 5, 5)),
+      new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+    );
+    box.position.y = 0.5;
+    simGroup.add(box);
+
+    const mols = [];
+    const mGeo = new THREE.SphereGeometry(0.14, 10, 10);
+    const mMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7 });
+    for (let i = 0; i < 65; i++) {
+      const m = new THREE.Mesh(mGeo, mMat);
+      m.userData = {
+        p: new THREE.Vector3((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3),
+        v: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize()
+      };
+      simGroup.add(m);
+      mols.push(m);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const side = 2.6 + (params.V / 50) * 3.4;
+      box.scale.set(side / 5, side / 5, side / 5);
+      const half = side / 2 - 0.2;
+      const tNorm = (params.T - 100) / 800;
+      mMat.color.setHSL(0.58 - tNorm * 0.55, 0.9, 0.55);
+      const speed = Math.sqrt(params.T / params.M) * 0.025 * (state.isPlaying ? state.simSpeed : 0);
+
+      mols.forEach(m => {
+        const d = m.userData;
+        d.p.addScaledVector(d.v, speed);
+        ['x', 'y', 'z'].forEach(ax => {
+          if (d.p[ax] > half) { d.p[ax] = half; d.v[ax] *= -1; }
+          if (d.p[ax] < -half) { d.p[ax] = -half; d.v[ax] *= -1; }
+        });
+        m.position.set(d.p.x, d.p.y + 0.5, d.p.z);
+      });
+    };
+  }
+
+  // ---- CH 10: Oscillations & Waves ----
+  else if (ch.id === 10) {
+    // 3D Standing Wave String
+    const wavePts = 90;
+    const waveGeo = new THREE.BufferGeometry();
+    waveGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wavePts * 3), 3));
+    const waveLine = new THREE.Line(waveGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    simGroup.add(waveLine);
+
+    const nodesGroup = new THREE.Group();
+    simGroup.add(nodesGroup);
+    const nodeSpheres = [];
+    for (let i = 0; i < 6; i++) {
+      const ns = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+      nodesGroup.add(ns);
+      nodeSpheres.push(ns);
+    }
+
+    // 3D Pendulum behind
+    const pivot = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), new THREE.MeshBasicMaterial({ color: 0x94a3b8 }));
+    pivot.position.set(0, 3.8, -2.5);
+    simGroup.add(pivot);
+    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 20), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x065f46 }));
+    simGroup.add(bob);
+    const rodGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 3.8, -2.5), new THREE.Vector3(0, 0, -2.5)]);
+    const rodLine = new THREE.Line(rodGeo, new THREE.LineBasicMaterial({ color: 0xcbd5e1 }));
+    simGroup.add(rodLine);
+
+    activeSimUpdater = (t, params) => {
+      const arr = waveLine.geometry.attributes.position.array;
+      for (let i = 0; i < wavePts; i++) {
+        const frac = i / (wavePts - 1);
+        const x = -5 + frac * 10;
+        const y = 0.5 + params.amp * 1.4 * Math.sin(params.n * Math.PI * frac) * Math.cos(t * 4.0);
+        arr[i * 3] = x; arr[i * 3 + 1] = y; arr[i * 3 + 2] = 1.2;
+      }
+      waveLine.geometry.attributes.position.needsUpdate = true;
+
+      for (let i = 0; i < 6; i++) {
+        if (i <= params.n) {
+          nodeSpheres[i].visible = true;
+          nodeSpheres[i].position.set(-5 + (i / params.n) * 10, 0.5, 1.2);
+        } else nodeSpheres[i].visible = false;
+      }
+
+      const omega = Math.sqrt(9.8 / params.L);
+      const ang = 0.45 * Math.cos(omega * t);
+      const len3d = 1.6 + params.L * 0.75;
+      const bx = Math.sin(ang) * len3d;
+      const by = 3.8 - Math.cos(ang) * len3d;
+      bob.position.set(bx, by, -2.5);
+      const rArr = rodLine.geometry.attributes.position.array;
+      rArr[3] = bx; rArr[4] = by; rArr[5] = -2.5;
+      rodLine.geometry.attributes.position.needsUpdate = true;
+    };
+  }
+
+  // ---- CH 11: Electrostatics (Dipole) ----
+  else if (ch.id === 11) {
+    const posCharge = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 24), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x9f1239 }));
+    const negCharge = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 24), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1 }));
+    simGroup.add(posCharge, negCharge);
+
+    const fieldLines = [];
+    for (let ring = 0; ring < 8; ring++) {
+      const ang = (ring / 8) * Math.PI * 2;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(30 * 3), 3));
+      const ln = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.7 }));
+      ln.userData = { ang };
+      simGroup.add(ln);
+      fieldLines.push(ln);
+    }
+
+    const testCharge = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
+    simGroup.add(testCharge);
+
+    activeSimUpdater = (t, params) => {
+      const d = params.r * 0.9;
+      posCharge.position.set(-d, 0.8, 0);
+      negCharge.position.set(d, 0.8, 0);
+      posCharge.scale.setScalar(0.7 + params.q1 * 0.06);
+      negCharge.scale.setScalar(0.7 + params.q2 * 0.06);
+
+      fieldLines.forEach(ln => {
+        const arr = ln.geometry.attributes.position.array;
+        const a = ln.userData.ang + t * 0.2;
+        const arch = 1.4 + (params.q1 + params.q2) * 0.12;
+        for (let i = 0; i < 30; i++) {
+          const u = i / 29;
+          const x = -d + u * (2 * d);
+          const rOut = Math.sin(u * Math.PI) * arch;
+          arr[i * 3] = x;
+          arr[i * 3 + 1] = 0.8 + Math.cos(a) * rOut;
+          arr[i * 3 + 2] = Math.sin(a) * rOut;
+        }
+        ln.geometry.attributes.position.needsUpdate = true;
+      });
+
+      const uTest = (t * 0.65) % 1;
+      testCharge.position.set(-d + uTest * 2 * d, 0.8 + Math.sin(uTest * Math.PI) * 1.8, 0);
+    };
+  }
+
+  // ---- CH 12: Current Electricity (Drift Velocity) ----
+  else if (ch.id === 12) {
+    const wire = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.7, 1.7, 10, 28, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.2, side: THREE.DoubleSide })
+    );
+    wire.rotation.z = Math.PI / 2;
+    wire.position.y = 0.6;
+    simGroup.add(wire);
+
+    const ions = [];
+    const ionMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x78350f });
+    for (let x = -3.6; x <= 3.6; x += 1.8) {
+      for (let k = 0; k < 3; k++) {
+        const ang = (k / 3) * Math.PI * 2 + x;
+        const ion = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 14), ionMat);
+        ion.userData = { bx: x, by: 0.6 + Math.cos(ang) * 0.8, bz: Math.sin(ang) * 0.8 };
+        simGroup.add(ion);
+        ions.push(ion);
+      }
+    }
+
+    const electrons = [];
+    const eGeo = new THREE.SphereGeometry(0.11, 10, 10);
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    for (let i = 0; i < 55; i++) {
+      const e = new THREE.Mesh(eGeo, eMat);
+      e.userData = { x: -4.8 + Math.random() * 9.6, y: (Math.random() - 0.5) * 2.2, z: (Math.random() - 0.5) * 2.2 };
+      simGroup.add(e);
+      electrons.push(e);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const I = params.V / params.R;
+      const heat = Math.min(1, (params.V * I) / 140);
+      ionMat.emissive.setRGB(0.35 + heat * 0.65, 0.1 + heat * 0.15, 0.02);
+      ions.forEach((ion, idx) => {
+        const vib = 0.04 + heat * 0.16;
+        ion.position.set(
+          ion.userData.bx + Math.sin(t * 22 + idx) * vib,
+          ion.userData.by + Math.cos(t * 19 + idx) * vib,
+          ion.userData.bz
+        );
+      });
+      const drift = Math.min(0.35, I * 0.015) * (state.isPlaying ? state.simSpeed : 0);
+      electrons.forEach(e => {
+        e.userData.x += drift;
+        if (e.userData.x > 4.8) e.userData.x = -4.8;
+        e.position.set(e.userData.x, 0.6 + e.userData.y * 0.6, e.userData.z * 0.6);
+      });
+    };
+  }
+
+  // ---- CH 13: Magnetism (Cyclotron Helical Motion) ----
+  else if (ch.id === 13) {
+    for (let y = -1.5; y <= 2.5; y += 2) {
+      for (let z = -2; z <= 2; z += 2) {
+        const a = makeArrow(0x10b981, 8.5);
+        a.position.set(-4.2, y, z);
+        a.setDirection(new THREE.Vector3(1, 0, 0));
+        simGroup.add(a);
+      }
+    }
+
+    const helixGeo = new THREE.BufferGeometry();
+    helixGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(180 * 3), 3));
+    const helixLine = new THREE.Line(helixGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    simGroup.add(helixLine);
+
+    const particle = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 20, 20),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706 })
+    );
+    simGroup.add(particle);
+
+    activeSimUpdater = (t, params) => {
+      const r = Math.min(2.8, (params.v / params.B) * 0.85);
+      const pitchStep = Math.sin(params.pitch * Math.PI / 180) * 0.055;
+      const arr = helixLine.geometry.attributes.position.array;
+      for (let i = 0; i < 180; i++) {
+        const ang = i * 0.22;
+        arr[i * 3] = -4.0 + i * pitchStep;
+        arr[i * 3 + 1] = 0.6 + Math.cos(ang) * r;
+        arr[i * 3 + 2] = Math.sin(ang) * r;
+      }
+      helixLine.geometry.attributes.position.needsUpdate = true;
+
+      const idx = Math.floor((t * 38) % 180);
+      particle.position.set(arr[idx * 3], arr[idx * 3 + 1], arr[idx * 3 + 2]);
+    };
+  }
+
+  // ---- CH 14: EMI & AC (Solenoid + Moving Bar Magnet) ----
+  else if (ch.id === 14) {
+    const coilGroup = new THREE.Group();
+    simGroup.add(coilGroup);
+    const coils = [];
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.75, roughness: 0.25 });
+    for (let i = 0; i < 16; i++) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.08, 12, 36), copperMat);
+      ring.rotation.y = Math.PI / 2;
+      coilGroup.add(ring);
+      coils.push(ring);
+    }
+
+    const glowRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.9, 0.09, 12, 40),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 })
+    );
+    glowRing.rotation.y = Math.PI / 2;
+    glowRing.position.set(0, 0.8, 0);
+    simGroup.add(glowRing);
+
+    const magnet = new THREE.Group();
+    const north = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 0.7), new THREE.MeshStandardMaterial({ color: 0xf43f5e }));
+    north.position.x = 0.9;
+    const south = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 0.7), new THREE.MeshStandardMaterial({ color: 0x3b82f6 }));
+    south.position.x = -0.9;
+    magnet.add(north, south);
+    magnet.position.y = 0.8;
+    simGroup.add(magnet);
+
+    activeSimUpdater = (t, params) => {
+      for (let i = 0; i < 16; i++) {
+        coils[i].visible = i < params.N;
+        coils[i].position.set(-2.2 + (i / Math.max(1, params.N - 1)) * 4.4, 0.8, 0);
+      }
+      const w = params.omega * 2.5;
+      magnet.position.x = Math.sin(t * w) * 3.4;
+      const dPhiDt = Math.abs(Math.cos(t * w)) * params.omega * (params.N / 10) * params.B;
+      glowRing.material.opacity = Math.min(1, 0.1 + dPhiDt * 0.28);
+      glowRing.scale.setScalar(1 + Math.min(0.25, dPhiDt * 0.05));
+    };
+  }
+
+  // ---- CH 15: Electromagnetic Waves (Orthogonal E & B) ----
+  else if (ch.id === 15) {
+    const axis = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-5.5, 0.8, 0), new THREE.Vector3(5.5, 0.8, 0)]),
+      new THREE.LineBasicMaterial({ color: 0x64748b })
+    );
+    simGroup.add(axis);
+
+    const eBars = [], bBars = [];
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const bMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+    const barGeo = new THREE.BoxGeometry(0.08, 1, 0.08);
+    for (let i = 0; i < 44; i++) {
+      const eb = new THREE.Mesh(barGeo, eMat);
+      const bb = new THREE.Mesh(barGeo, bMat);
+      bb.rotation.x = Math.PI / 2;
+      simGroup.add(eb, bb);
+      eBars.push(eb); bBars.push(bb);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const k = params.freq * 0.65;
+      for (let i = 0; i < 44; i++) {
+        const x = -5.2 + (i / 43) * 10.4;
+        const val = Math.sin(k * x - t * 4.0) * params.e0 * 1.4;
+        eBars[i].scale.y = Math.max(0.05, Math.abs(val));
+        eBars[i].position.set(x, 0.8 + val / 2, 0);
+
+        bBars[i].scale.y = Math.max(0.05, Math.abs(val));
+        bBars[i].position.set(x, 0.8, val / 2);
+      }
+    };
+  }
+
+  // ---- CH 16: Optics (3D Optical Bench & Convex Lens) ----
+  else if (ch.id === 16) {
+    const bench = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6, 0.5, 0), new THREE.Vector3(6, 0.5, 0)]),
+      new THREE.LineBasicMaterial({ color: 0x64748b })
+    );
+    simGroup.add(bench);
+
+    const lens = new THREE.Mesh(
+      new THREE.SphereGeometry(2.4, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0.1 })
+    );
+    lens.scale.set(0.16, 1, 1);
+    lens.position.set(0, 0.5, 0);
+    simGroup.add(lens);
+
+    const objArrow = makeArrow(0x10b981, 1.5);
+    const imgArrow = makeArrow(0xf59e0b, 1.5);
+    simGroup.add(objArrow, imgArrow);
+
+    const ray1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xf43f5e }));
+    const ray2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    simGroup.add(ray1, ray2);
+
+    const f1Dot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+    const f2Dot = f1Dot.clone();
+    simGroup.add(f1Dot, f2Dot);
+
+    activeSimUpdater = (t, params) => {
+      const sc = 0.095;
+      const uX = -params.u * sc;
+      const fX = params.f * sc;
+      f1Dot.position.set(-fX, 0.5, 0);
+      f2Dot.position.set(fX, 0.5, 0);
+
+      objArrow.position.set(uX, 0.5, 0);
+      objArrow.setDirection(new THREE.Vector3(0, 1, 0));
+      objArrow.setLength(1.4);
+
+      const denom = (1 / params.f) - (1 / params.u);
+      const isInf = Math.abs(denom) < 0.002;
+      const v = isInf ? 60 : Math.max(-55, Math.min(55, 1 / denom));
+      const vX = v * sc;
+      const m = v / (-params.u);
+      const imgH = Math.max(-3.2, Math.min(3.2, 1.4 * m));
+
+      imgArrow.visible = !isInf;
+      imgArrow.position.set(vX, 0.5, 0);
+      imgArrow.setDirection(new THREE.Vector3(0, imgH >= 0 ? 1 : -1, 0));
+      imgArrow.setLength(Math.max(0.2, Math.abs(imgH)));
+
+      const r1 = ray1.geometry.attributes.position.array;
+      r1[0] = uX; r1[1] = 1.9; r1[2] = 0;
+      r1[3] = 0;  r1[4] = 1.9; r1[5] = 0;
+      r1[6] = vX; r1[7] = 0.5 + imgH; r1[8] = 0;
+      ray1.geometry.attributes.position.needsUpdate = true;
+
+      const r2 = ray2.geometry.attributes.position.array;
+      r2[0] = uX; r2[1] = 1.9; r2[2] = 0;
+      r2[3] = vX; r2[4] = 0.5 + imgH; r2[5] = 0;
+      ray2.geometry.attributes.position.needsUpdate = true;
+    };
+  }
+
+  // ---- CH 17: Dual Nature (Photoelectric Tube) ----
+  else if (ch.id === 17) {
+    const cathode = new THREE.Mesh(new THREE.BoxGeometry(0.35, 3.6, 2.8), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8 }));
+    cathode.position.set(-3.8, 0.6, 0);
+    const anode = new THREE.Mesh(new THREE.BoxGeometry(0.35, 3.6, 2.8), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6 }));
+    anode.position.set(3.8, 0.6, 0);
+    simGroup.add(cathode, anode);
+
+    const photons = [], electrons = [];
+    const pGeo = new THREE.SphereGeometry(0.14, 12, 12);
+    const pMat = new THREE.MeshBasicMaterial({ color: 0xa855f7 });
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+    for (let i = 0; i < 15; i++) {
+      const ph = new THREE.Mesh(pGeo, pMat);
+      ph.userData = { prog: i / 15, yOff: (Math.random() - 0.5) * 2.2, zOff: (Math.random() - 0.5) * 1.4 };
+      simGroup.add(ph); photons.push(ph);
+
+      const el = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), eMat);
+      el.userData = { prog: i / 15, yOff: (Math.random() - 0.5) * 2.4, zOff: (Math.random() - 0.5) * 1.6 };
+      simGroup.add(el); electrons.push(el);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const hue = Math.max(0, Math.min(0.78, (params.Ephoton - 1.5) / 5.0 * 0.78));
+      pMat.color.setHSL(hue, 0.95, 0.6);
+      const emitted = params.Ephoton > params.phi;
+      const keSpd = emitted ? 0.012 + (params.Ephoton - params.phi) * 0.009 : 0;
+
+      photons.forEach((ph, idx) => {
+        ph.visible = idx < params.intensity * 3;
+        ph.userData.prog = (ph.userData.prog + 0.02 * (state.isPlaying ? state.simSpeed : 0)) % 1;
+        const u = ph.userData.prog;
+        ph.position.set(-0.5 - u * 3.2, 3.4 - u * 2.8 + ph.userData.yOff * 0.3, ph.userData.zOff);
+      });
+
+      electrons.forEach((el, idx) => {
+        el.visible = emitted && idx < params.intensity * 3;
+        if (emitted) {
+          el.userData.prog = (el.userData.prog + keSpd * (state.isPlaying ? state.simSpeed : 0)) % 1;
+          el.position.set(-3.6 + el.userData.prog * 7.2, 0.6 + el.userData.yOff, el.userData.zOff);
+        }
+      });
+    };
+  }
+
+  // ---- CH 18: Atoms & Nuclei (Bohr Atom) ----
+  else if (ch.id === 18) {
+    const nucleus = new THREE.Mesh(
+      new THREE.SphereGeometry(0.45, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c })
+    );
+    nucleus.position.y = 0.6;
+    simGroup.add(nucleus);
+
+    for (let n = 1; n <= 5; n++) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.85 * n, 0.025, 8, 64),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.6;
+      simGroup.add(ring);
+    }
+
+    const electron = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    const photon = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+    simGroup.add(electron, photon);
+
+    activeSimUpdater = (t, params) => {
+      const upper = Math.max(params.ni, params.nf + 1);
+      const lower = Math.min(params.nf, upper - 1);
+      const cycle = (t * 0.7) % 2.4;
+      const curN = cycle < 1.2 ? upper : lower;
+      const r = 0.85 * curN;
+      const ang = t * (4.5 / curN);
+      electron.position.set(Math.cos(ang) * r, 0.6, Math.sin(ang) * r);
+
+      if (cycle >= 1.2) {
+        photon.visible = true;
+        const pT = cycle - 1.2;
+        photon.position.set(pT * 5.2, 0.6 + Math.sin(pT * 18) * 0.35, 0);
+        photon.material.color.setHex(lower === 1 ? 0xa855f7 : lower === 2 ? 0x10b981 : 0xf43f5e);
+      } else {
+        photon.visible = false;
+      }
+    };
+  }
+
+  // ---- CH 19: Electronic Devices (P-N Junction) ----
+  else if (ch.id === 19) {
+    const pBlock = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.0, 2.2), new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.22 }));
+    pBlock.position.set(-2.1, 0.6, 0);
+    const nBlock = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.0, 2.2), new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22 }));
+    nBlock.position.set(2.1, 0.6, 0);
+    simGroup.add(pBlock, nBlock);
+
+    const depZone = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 3.05, 2.25),
+      new THREE.MeshStandardMaterial({ color: 0xa855f7, transparent: true, opacity: 0.45, emissive: 0x581c87 })
+    );
+    depZone.position.set(0, 0.6, 0);
+    simGroup.add(depZone);
+
+    const carriers = [];
+    for (let i = 0; i < 36; i++) {
+      const isHole = i < 18;
+      const c = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 12, 12),
+        new THREE.MeshBasicMaterial({ color: isHole ? 0xf59e0b : 0x38bdf8 })
+      );
+      c.userData = { isHole, x: isHole ? -3.8 + Math.random() * 3.0 : 0.8 + Math.random() * 3.0, y: (Math.random() - 0.5) * 2.2, z: (Math.random() - 0.5) * 1.4 };
+      simGroup.add(c);
+      carriers.push(c);
+    }
+
+    activeSimUpdater = (t, params) => {
+      const isFwd = params.vbias > params.vbarrier;
+      const depW = Math.max(0.2, Math.min(3.2, 1.3 - params.vbias * 0.35));
+      depZone.scale.x = depW / 1.4;
+
+      const spd = isFwd ? (0.04 + (params.vbias - params.vbarrier) * 0.015) * (state.isPlaying ? state.simSpeed : 0) : 0;
+      carriers.forEach(c => {
+        if (isFwd) {
+          c.userData.x += c.userData.isHole ? spd : -spd;
+          if (c.userData.isHole && c.userData.x > 4.0) c.userData.x = -4.0;
+          if (!c.userData.isHole && c.userData.x < -4.0) c.userData.x = 4.0;
+        } else {
+          const edge = depW / 2 + 0.25;
+          if (c.userData.isHole && c.userData.x > -edge) c.userData.x = -edge - Math.random() * 1.5;
+          if (!c.userData.isHole && c.userData.x < edge) c.userData.x = edge + Math.random() * 1.5;
+        }
+        c.position.set(c.userData.x, 0.6 + c.userData.y, c.userData.z);
+      });
+    };
+  }
+}
+
+function animateLoop() {
+  animId = requestAnimationFrame(animateLoop);
+  if (state.isPlaying) simTime += 0.016 * state.simSpeed;
+  const ch = getActiveChapter();
+  const params = initParamsForChapter(ch);
+  if (activeSimUpdater) activeSimUpdater(simTime, params);
+  if (renderer && scene && camera) renderer.render(scene, camera);
+}
+
+// ============================================================================
+// UI RENDERING FUNCTIONS
+// ============================================================================
+function renderSidebar() {
+  const list = document.getElementById('chapter-list');
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = CHAPTERS.filter(ch => {
+    if (state.classFilter !== 'all' && String(ch.cls) !== state.classFilter) return false;
+    if (!q) return true;
+    const inTitle = ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q);
+    const inFormula = ch.formulas.some(f => f.name.toLowerCase().includes(q) || f.eq.toLowerCase().includes(q));
+    return inTitle || inFormula;
+  });
+
+  const taughtCount = Object.values(state.taughtChapters).filter(Boolean).length;
+  document.getElementById('taught-counter').textContent = `${taughtCount}/19`;
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No chapter or formula matches "${state.searchQuery}".</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(ch => {
+    const active = ch.id === state.activeChapterId;
+    const taught = !!state.taughtChapters[ch.id];
+    return `
+      <button data-ch="${ch.id}" class="ch-item w-full text-left px-3 py-2.5 rounded-xl border transition flex items-start gap-2.5 ${
+        active
+          ? 'bg-sky-500/15 border-sky-500/50 text-white shadow-sm'
+          : 'bg-transparent border-transparent hover:bg-slate-800/70 text-slate-300'
+      }">
+        <span class="font-mono-tech text-[11px] font-bold px-1.5 py-0.5 rounded mt-0.5 shrink-0 ${
+          active ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+        }">${String(ch.id).padStart(2, '0')}</span>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold leading-snug truncate">${ch.title}</div>
+          <div class="text-[10px] text-slate-400 flex items-center gap-2 mt-0.5">
+            <span>Class ${ch.cls}</span>
+            <span>•</span>
+            <span>${ch.formulas.length} Formulas</span>
+          </div>
+        </div>
+        ${taught ? '<span class="text-emerald-400 mt-0.5 shrink-0" title="Taught"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.ch-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectChapter(Number(btn.dataset.ch));
+      closeMobileDrawer();
+    });
+  });
+  lucide.createIcons();
+}
+
+function renderTelemetry(ch) {
+  const params = initParamsForChapter(ch);
+  const metrics = ch.compute(params);
+  document.getElementById('hud-telemetry').innerHTML = metrics.map(m => `
+    <div class="hud-chip rounded-lg px-2.5 py-1.5">
+      <div class="text-[10px] uppercase tracking-wider text-slate-400">${m.label}</div>
+      <div class="font-mono-tech text-xs sm:text-sm font-bold ${m.color}">${m.val}</div>
+    </div>
+  `).join('');
+}
+
+function renderControls(ch) {
+  const params = initParamsForChapter(ch);
+  const container = document.getElementById('controls-container');
+  container.innerHTML = ch.params.map(p => `
+    <div class="space-y-1.5">
+      <div class="flex items-center justify-between text-xs">
+        <label for="slider-${p.key}" class="font-medium text-slate-300">${p.label}</label>
+        <span id="val-${p.key}" class="font-mono-tech font-bold text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">${params[p.key]} ${p.unit}</span>
+      </div>
+      <input id="slider-${p.key}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}" />
+    </div>
+  `).join('');
+
+  ch.params.forEach(p => {
+    const input = document.getElementById(`slider-${p.key}`);
+    input.addEventListener('input', () => {
+      const val = Number(input.value);
+      state.params[ch.id][p.key] = val;
+      document.getElementById(`val-${p.key}`).textContent = `${val} ${p.unit}`;
+      renderTelemetry(ch);
+    });
+  });
+}
+
+function renderActiveChapterHeader(ch) {
+  document.getElementById('ch-badge').textContent = `CH ${String(ch.id).padStart(2, '0')} • CLASS ${ch.cls}`;
+  document.getElementById('ch-weightage').textContent = ch.priority;
+  document.getElementById('ch-title').textContent = ch.title;
+  document.getElementById('ch-subtitle').textContent = ch.subtitle;
+  document.getElementById('hud-sim-name').textContent = ch.simName;
+  document.getElementById('hud-primary-formula').textContent = ch.primaryFormula;
+
+  const isTaught = !!state.taughtChapters[ch.id];
+  const btn = document.getElementById('btn-mark-taught');
+  document.getElementById('mark-taught-text').textContent = isTaught ? 'Taught ✓' : 'Mark Taught';
+  btn.className = isTaught
+    ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-semibold text-emerald-300 border border-emerald-500/40 transition'
+    : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700/70 transition';
+
+  document.getElementById('demo-lang-pill').textContent = state.lang === 'en' ? 'EN' : 'HINGLISH';
+  document.getElementById('teacher-demo-script').textContent = ch.demoScript[state.lang];
+}
+
+function renderTabContent(ch) {
+  const container = document.getElementById('tab-content');
+
+  // Update tab styling
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const active = btn.dataset.tab === state.activeTab;
+    btn.className = active
+      ? 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-sky-400 text-sky-300 transition flex items-center gap-1.5'
+      : 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition flex items-center gap-1.5';
+  });
+
+  if (state.activeTab === 'applications') {
+    container.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${ch.applications.map(app => `
+          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 space-y-2 hover:border-sky-500/40 transition">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                <i data-lucide="${app.icon}" class="w-4 h-4"></i>
+              </div>
+              <h4 class="text-sm font-bold text-white">${app.title}</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${app[state.lang]}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (state.activeTab === 'formulas') {
+    container.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        ${ch.formulas.map(f => `
+          <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-sky-400 uppercase tracking-wide mb-1.5">${f.name}</div>
+              <div class="font-mono-tech text-xs sm:text-sm font-bold text-white bg-slate-950/90 border border-slate-800 rounded-lg px-3 py-2.5 break-words">${f.eq}</div>
+              <p class="text-[11px] text-slate-400 mt-2">${f.vars}</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800/80">
+              <div class="text-[11px] font-mono-tech text-emerald-300">Unit: ${f.unit}</div>
+              <div class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-md px-2 py-1"><strong>X-Group Tip:</strong> ${f.tip}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (state.activeTab === 'quiz') {
+    container.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${ch.quiz.map((qObj, qIdx) => {
+          const key = `${ch.id}-${qIdx}`;
+          const chosen = state.quizAnswers[key];
+          const answered = chosen !== undefined;
+          return `
+            <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-4 space-y-3">
+              <div class="flex items-start gap-2">
+                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Q${qIdx + 1}</span>
+                <p class="text-xs sm:text-sm font-semibold text-white leading-snug">${qObj.q}</p>
+              </div>
+              <div class="space-y-1.5">
+                ${qObj.opts.map((opt, oIdx) => {
+                  let cls = 'bg-slate-950/80 border-slate-800 text-slate-300 hover:border-sky-500/50';
+                  if (answered) {
+                    if (oIdx === qObj.ans) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                    else if (oIdx === chosen) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  }
+                  return `
+                    <button data-qidx="${qIdx}" data-oidx="${oIdx}" class="quiz-opt w-full text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">
+                      <span class="font-mono-tech mr-2 opacity-70">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${answered ? `
+                <div class="text-xs rounded-lg p-2.5 ${chosen === qObj.ans ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-200 border border-amber-500/30'}">
+                  <strong>${chosen === qObj.ans ? 'Correct (+1)!' : 'Explanation (−0.25):'}</strong> ${qObj.exp}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    container.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.qidx);
+        const oIdx = Number(btn.dataset.oidx);
+        state.quizAnswers[`${ch.id}-${qIdx}`] = oIdx;
+        updateGlobalQuizScore();
+        renderTabContent(ch);
+      });
+    });
+  }
+  lucide.createIcons();
+}
+
+function updateGlobalQuizScore() {
+  let correct = 0;
+  CHAPTERS.forEach(c => {
+    c.quiz.forEach((q, idx) => {
+      if (state.quizAnswers[`${c.id}-${idx}`] === q.ans) correct++;
+    });
+  });
+  document.getElementById('global-quiz-score').textContent = String(correct);
+  document.getElementById('global-quiz-total').textContent = String(CHAPTERS.length * 2);
+}
+
+function selectChapter(id) {
+  state.activeChapterId = id;
+  const ch = getActiveChapter();
+  renderSidebar();
+  renderActiveChapterHeader(ch);
+  renderControls(ch);
+  renderTelemetry(ch);
+  renderTabContent(ch);
+  buildChapterSimulation(ch);
+}
+
+function renderSyllabusModal() {
+  const grid = document.getElementById('modal-syllabus-grid');
+  grid.innerHTML = CHAPTERS.map(ch => `
+    <button data-jump="${ch.id}" class="modal-jump-btn text-left p-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-sky-500/50 transition flex items-start gap-3">
+      <span class="font-mono-tech text-xs font-bold px-2 py-1 rounded bg-sky-500/15 text-sky-300 shrink-0">${String(ch.id).padStart(2, '0')}</span>
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-white">${ch.title}</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">${ch.simName}</div>
+        <div class="text-[10px] font-mono-tech text-amber-300/90 mt-1 truncate">${ch.primaryFormula}</div>
+      </div>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('.modal-jump-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectChapter(Number(btn.dataset.jump));
+      closeSyllabusModal();
+    });
+  });
+}
+
+function openMobileDrawer() {
+  document.getElementById('sidebar-desktop').classList.remove('-translate-x-full');
+  document.getElementById('mobile-drawer-backdrop').classList.remove('hidden');
+}
+function closeMobileDrawer() {
+  document.getElementById('sidebar-desktop').classList.add('-translate-x-full');
+  document.getElementById('mobile-drawer-backdrop').classList.add('hidden');
+}
+function closeSyllabusModal() {
+  const m = document.getElementById('syllabus-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+// ============================================================================
+// EVENT LISTENERS & BOOTSTRAP
+// ============================================================================
+function bindEvents() {
+  document.getElementById('btn-mobile-menu').addEventListener('click', openMobileDrawer);
+  document.getElementById('btn-close-drawer').addEventListener('click', closeMobileDrawer);
+  document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeMobileDrawer);
+
+  document.getElementById('syllabus-search').addEventListener('input', e => {
+    state.searchQuery = e.target.value;
+    renderSidebar();
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.classFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = b === btn
+          ? 'filter-btn px-2 py-1 rounded text-[11px] font-semibold bg-sky-500 text-slate-950 transition'
+          : 'filter-btn px-2 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-white transition';
+      });
+      renderSidebar();
+    });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      renderTabContent(getActiveChapter());
+    });
+  });
+
+  document.getElementById('btn-prev-ch').addEventListener('click', () => {
+    const prev = state.activeChapterId > 1 ? state.activeChapterId - 1 : CHAPTERS.length;
+    selectChapter(prev);
+  });
+  document.getElementById('btn-next-ch').addEventListener('click', () => {
+    const next = state.activeChapterId < CHAPTERS.length ? state.activeChapterId + 1 : 1;
+    selectChapter(next);
+  });
+
+  document.getElementById('btn-mark-taught').addEventListener('click', () => {
+    const id = state.activeChapterId;
+    state.taughtChapters[id] = !state.taughtChapters[id];
+    saveTaught();
+    renderActiveChapterHeader(getActiveChapter());
+    renderSidebar();
+  });
+
+  document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'hinglish' : 'en';
+    document.getElementById('lang-label').textContent = state.lang === 'en' ? 'EN' : 'Hinglish';
+    const ch = getActiveChapter();
+    renderActiveChapterHeader(ch);
+    renderTabContent(ch);
+  });
+
+  document.getElementById('btn-classroom-mode').addEventListener('click', () => {
+    state.classroomMode = !state.classroomMode;
+    document.body.classList.toggle('classroom-expanded', state.classroomMode);
+    document.getElementById('classroom-label').textContent = state.classroomMode ? 'Exit Classroom' : 'Classroom Mode';
+    setTimeout(resizeThree, 60);
+  });
+
+  document.getElementById('btn-play-pause').addEventListener('click', () => {
+    state.isPlaying = !state.isPlaying;
+    document.getElementById('play-pause-text').textContent = state.isPlaying ? 'Pause' : 'Play';
+    const icon = document.querySelector('#btn-play-pause i');
+    if (icon) icon.setAttribute('data-lucide', state.isPlaying ? 'pause' : 'play');
+    lucide.createIcons();
+  });
+
+  document.getElementById('btn-reset-sim').addEventListener('click', () => {
+    simTime = 0;
+  });
+
+  document.getElementById('btn-reset-cam').addEventListener('click', () => {
+    camOrbit = { theta: 0.45, phi: 1.18, radius: 13.5, targetY: 0.8 };
+    updateCameraPosition();
+  });
+
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.simSpeed = Number(btn.dataset.speed);
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.className = b === btn
+          ? 'speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-sky-500/20 text-sky-300 border border-sky-500/40 transition'
+          : 'speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      });
+    });
+  });
+
+  document.getElementById('btn-preset-default').addEventListener('click', () => {
+    const ch = getActiveChapter();
+    state.params[ch.id] = {};
+    ch.params.forEach(p => { state.params[ch.id][p.key] = p.default; });
+    renderControls(ch);
+    renderTelemetry(ch);
+  });
+
+  document.getElementById('btn-syllabus-modal').addEventListener('click', () => {
+    renderSyllabusModal();
+    const m = document.getElementById('syllabus-modal');
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  });
+  document.getElementById('btn-close-modal').addEventListener('click', closeSyllabusModal);
+  document.getElementById('syllabus-modal').addEventListener('click', e => {
+    if (e.target.id === 'syllabus-modal') closeSyllabusModal();
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initThree();
+  bindEvents();
+  updateGlobalQuizScore();
+  selectChapter(2);
+});
+</script>
+</body>
+</html>
