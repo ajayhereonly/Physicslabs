@@ -9,77 +9,77 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #060b16;
-      --bg-panel: #0c1426;
-      --bg-card: #111c33;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --accent-cyan: #38bdf8;
-      --accent-amber: #f59e0b;
-      --accent-emerald: #10b981;
+      --bg-base: #ffffff;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --border-subtle: #cbd5e1;
+      --accent-blue: #0369a1;
+      --accent-amber: #b45309;
+      --accent-emerald: #047857;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-base);
-      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #000000;
       overflow-x: hidden;
     }
     .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
     .lab-grid-bg {
+      background-color: #f8fafc;
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.06), transparent 40%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
     .glass-panel {
-      background: rgba(12, 20, 38, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
     .hud-chip {
-      background: rgba(6, 11, 22, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 8px;
       border-radius: 999px;
-      background: #1e293b;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #38bdf8;
-      border: 2px solid #060b16;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+      background: #0f172a;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
     input[type="range"]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #38bdf8;
-      border: 2px solid #060b16;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+      background: #0f172a;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
-    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
+    .custom-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
     #viewport-container canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
     #viewport-container canvas:active { cursor: grabbing; }
     .classroom-expanded #sidebar-desktop { display: none !important; }
@@ -89,39 +89,39 @@
 <body class="lab-grid-bg min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80 px-3 sm:px-5 py-2.5">
+  <header class="sticky top-0 z-30 bg-white border-b-2 border-slate-900 px-3 sm:px-5 py-2.5 shadow-sm">
     <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200" aria-label="Toggle syllabus menu">
+        <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-black border border-slate-400" aria-label="Toggle syllabus menu">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-950 flex items-center justify-center shadow shrink-0">
           <i data-lucide="atom" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">Air Force X Group • 3D Physics Lab</h1>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Agniveer Vayu</span>
+            <h1 id="hdr-title" class="text-sm sm:text-base font-extrabold tracking-tight text-black truncate">Air Force X Group • 3D Physics Lab <span class="text-slate-600 font-bold">| 3D भौतिकी प्रयोगशाला</span></h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white">Agniveer Vayu</span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate hidden sm:block">Trishakti Defence Academy • Interactive 19-Chapter Formula &amp; Real-Life Application Simulator</p>
+          <p id="hdr-subtitle" class="text-[11px] text-slate-700 font-medium truncate hidden sm:block">Trishakti Defence Academy • 19-अध्याय 3D सूत्र एवं वास्तविक जीवन अनुप्रयोग लैब (English + हिन्दी)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-syllabus-modal" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700/80 transition">
-          <i data-lucide="book-open" class="w-3.5 h-3.5 text-sky-400"></i>
-          <span class="hidden sm:inline">Full Syllabus</span>
-          <span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 font-mono-tech text-[10px]">19</span>
+        <button id="btn-syllabus-modal" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-bold text-black border-2 border-slate-800 transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-black"></i>
+          <span id="lbl-full-syllabus" class="hidden sm:inline">Syllabus / पाठ्यक्रम</span>
+          <span class="px-1.5 py-0.2 rounded bg-slate-900 text-white font-mono-tech text-[10px]">19</span>
         </button>
 
-        <button id="btn-lang-toggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-amber-500/30 transition" title="Toggle English / Hinglish teaching mode">
+        <button id="btn-lang-toggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-bold text-black border-2 border-slate-800 transition" title="Toggle English / Hinglish teaching mode">
           <i data-lucide="languages" class="w-3.5 h-3.5"></i>
-          <span id="lang-label">EN</span>
+          <span id="lang-label">EN + हिन्दी</span>
         </button>
 
-        <button id="btn-classroom-mode" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-xs font-semibold text-sky-300 border border-sky-500/40 transition" title="Expand 3D Lab for Classroom Projector">
+        <button id="btn-classroom-mode" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-bold text-white border-2 border-slate-950 transition" title="Expand 3D Lab for Classroom Projector">
           <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
-          <span id="classroom-label">Classroom Mode</span>
+          <span id="classroom-label">Classroom / प्रोजेक्टर</span>
         </button>
       </div>
     </div>
@@ -135,15 +135,15 @@
 
     <!-- Left Sidebar: 19-Chapter Syllabus Navigator -->
     <aside id="sidebar-desktop" class="fixed lg:static inset-y-0 left-0 z-50 lg:z-auto w-80 max-w-[85vw] lg:w-80 shrink-0 glass-panel lg:rounded-2xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:h-[calc(100vh-88px)] lg:sticky lg:top-[72px]">
-      <div class="p-3.5 border-b border-slate-800/80 space-y-2.5">
+      <div class="p-3.5 border-b-2 border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400">IAF Group X Syllabus</h2>
-            <p class="text-[11px] text-slate-400">25 Qs • 25 Marks • +1 / -0.25</p>
+            <h2 id="lbl-sidebar-title" class="text-xs font-extrabold uppercase tracking-wider text-black">IAF Group X • पाठ्यक्रम</h2>
+            <p class="text-[11px] font-semibold text-slate-700">25 Qs • 25 Marks • +1 / -0.25</p>
           </div>
           <div class="flex items-center gap-2">
-            <span id="taught-counter" class="text-[11px] font-mono-tech px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0/19</span>
-            <button id="btn-close-drawer" class="lg:hidden p-1 rounded hover:bg-slate-800 text-slate-400">
+            <span id="taught-counter" class="text-[11px] font-mono-tech font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-950 border border-emerald-700">0/19</span>
+            <button id="btn-close-drawer" class="lg:hidden p-1 rounded hover:bg-slate-200 text-black">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
@@ -151,15 +151,15 @@
 
         <!-- Search input -->
         <div class="relative">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="syllabus-search" type="text" placeholder="Search chapter or formula..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-700 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="syllabus-search" type="text" placeholder="Search chapter / अध्याय या सूत्र खोजें..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-white border-2 border-slate-400 text-black placeholder-slate-500 font-medium focus:outline-none focus:border-black" />
         </div>
 
         <!-- Class Filter Pills -->
-        <div class="grid grid-cols-3 gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-800">
-          <button data-filter="all" class="filter-btn px-2 py-1 rounded text-[11px] font-semibold bg-sky-500 text-slate-950 transition">All (19)</button>
-          <button data-filter="11" class="filter-btn px-2 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-white transition">Class 11</button>
-          <button data-filter="12" class="filter-btn px-2 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-white transition">Class 12</button>
+        <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg border border-slate-300">
+          <button data-filter="all" class="filter-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-950 text-white transition">All (19)</button>
+          <button data-filter="11" class="filter-btn px-2 py-1 rounded text-[11px] font-semibold text-slate-800 hover:bg-slate-200 transition">Class 11</button>
+          <button data-filter="12" class="filter-btn px-2 py-1 rounded text-[11px] font-semibold text-slate-800 hover:bg-slate-200 transition">Class 12</button>
         </div>
       </div>
 
@@ -174,23 +174,23 @@
       <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span id="ch-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono-tech font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">CH 02 • CLASS 11</span>
-            <span id="ch-weightage" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">High Priority</span>
-            <span id="ch-sim-tag" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">3D WebGL Active</span>
+            <span id="ch-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono-tech font-bold bg-slate-950 text-white">CH 02 • CLASS 11</span>
+            <span id="ch-weightage" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-700">High Priority</span>
+            <span id="ch-sim-tag" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-950 border border-emerald-700">3D WebGL Active</span>
           </div>
-          <h2 id="ch-title" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Kinematics</h2>
-          <p id="ch-subtitle" class="text-xs text-slate-400 mt-0.5">Projectile Motion, Equations of Motion &amp; Relative Velocity</p>
+          <h2 id="ch-title" class="text-lg sm:text-xl font-extrabold text-black tracking-tight">Kinematics</h2>
+          <p id="ch-subtitle" class="text-xs font-medium text-slate-700 mt-0.5">Projectile Motion, Equations of Motion &amp; Relative Velocity</p>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-prev-ch" class="p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Previous Chapter">
+          <button id="btn-prev-ch" class="p-2 rounded-lg bg-white hover:bg-slate-100 text-black border-2 border-slate-800 transition" title="Previous Chapter">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <button id="btn-mark-taught" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700/70 transition">
+          <button id="btn-mark-taught" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-xs font-bold text-black border-2 border-slate-800 transition">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-400"></i>
             <span id="mark-taught-text">Mark Taught</span>
           </button>
-          <button id="btn-next-ch" class="p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Next Chapter">
+          <button id="btn-next-ch" class="p-2 rounded-lg bg-white hover:bg-slate-100 text-black border-2 border-slate-800 transition" title="Next Chapter">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -200,22 +200,22 @@
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <!-- 3D Canvas Viewport -->
         <div class="xl:col-span-8 glass-panel rounded-2xl overflow-hidden flex flex-col">
-          <div id="viewport-wrapper" class="relative w-full h-[360px] sm:h-[430px] bg-[#040812] select-none">
+          <div id="viewport-wrapper" class="relative w-full h-[360px] sm:h-[430px] bg-white select-none">
             <div id="viewport-container" class="w-full h-full"></div>
 
             <!-- Top HUD Row (Formula + Orbit Hint, zero overlap) -->
             <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
               <div class="hud-chip rounded-xl px-3 py-2 min-w-0 max-w-full sm:max-w-[68%]">
-                <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-sky-400 mb-0.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-900 mb-0.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0"></span>
                   <span id="hud-sim-name" class="truncate">3D Projectile Range Lab</span>
                 </div>
-                <div id="hud-primary-formula" class="font-mono-tech text-xs font-bold text-white leading-snug break-words">R = u² sin(2θ) / g</div>
+                <div id="hud-primary-formula" class="font-mono-tech text-xs sm:text-sm font-extrabold text-black leading-snug break-words">R = u² sin(2θ) / g</div>
               </div>
 
-              <div class="hidden md:flex hud-chip rounded-lg px-2.5 py-1.5 items-center gap-1.5 text-[11px] text-slate-300 shrink-0">
-                <i data-lucide="move-3d" class="w-3.5 h-3.5 text-sky-400"></i>
-                <span>Drag 360° • Scroll Zoom</span>
+              <div class="hidden md:flex hud-chip rounded-lg px-2.5 py-1.5 items-center gap-1.5 text-[11px] font-bold text-black shrink-0">
+                <i data-lucide="move-3d" class="w-3.5 h-3.5 text-black"></i>
+                <span id="lbl-orbit-hint">Drag 360° / घुमाएँ • Zoom</span>
               </div>
             </div>
 
@@ -224,27 +224,27 @@
           </div>
 
           <!-- Simulation Transport Bar -->
-          <div class="bg-slate-950/90 border-t border-slate-800/80 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-slate-100 border-t-2 border-slate-300 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <button id="btn-play-pause" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">
+              <button id="btn-play-pause" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition">
                 <i data-lucide="pause" class="w-3.5 h-3.5"></i>
-                <span id="play-pause-text">Pause</span>
+                <span id="play-pause-text">Pause / रोकें</span>
               </button>
-              <button id="btn-reset-sim" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+              <button id="btn-reset-sim" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-black text-xs font-bold border border-slate-700 transition">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                <span>Reset</span>
+                <span id="lbl-reset">Reset / रीसेट</span>
               </button>
-              <button id="btn-reset-cam" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+              <button id="btn-reset-cam" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-black text-xs font-bold border border-slate-700 transition">
                 <i data-lucide="video" class="w-3.5 h-3.5"></i>
-                <span class="hidden sm:inline">Reset View</span>
+                <span id="lbl-reset-view" class="hidden sm:inline">View / व्यू</span>
               </button>
             </div>
 
             <div class="flex items-center gap-1.5">
-              <span class="text-[11px] text-slate-400 mr-1">Speed:</span>
-              <button data-speed="0.25" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 hover:bg-slate-700 transition">0.25x</button>
-              <button data-speed="1" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">1x</button>
-              <button data-speed="2" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 hover:bg-slate-700 transition">2x</button>
+              <span id="lbl-speed" class="text-[11px] font-bold text-black mr-1">Speed / गति:</span>
+              <button data-speed="0.25" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech font-bold bg-white text-black border border-slate-400 hover:bg-slate-200 transition">0.25x</button>
+              <button data-speed="1" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech font-bold bg-slate-950 text-white border border-slate-950 transition">1x</button>
+              <button data-speed="2" class="speed-btn px-2 py-1 rounded text-[11px] font-mono-tech font-bold bg-white text-black border border-slate-400 hover:bg-slate-200 transition">2x</button>
             </div>
           </div>
         </div>
@@ -252,12 +252,12 @@
         <!-- Right Column: Live Formula Sliders & Teacher Demo Box -->
         <div class="xl:col-span-4 glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
           <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+            <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2.5">
               <div class="flex items-center gap-2">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
-                <h3 class="text-sm font-bold text-white">Interactive Lab Controls</h3>
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-black"></i>
+                <h3 id="lbl-controls-title" class="text-sm font-extrabold text-black">Lab Controls / लैब नियंत्रण</h3>
               </div>
-              <button id="btn-preset-default" class="text-[11px] font-medium text-sky-400 hover:text-sky-300">Default Values</button>
+              <button id="btn-preset-default" class="text-[11px] font-bold text-sky-900 underline hover:text-black">Default / डिफ़ॉल्ट</button>
             </div>
 
             <!-- Dynamic Sliders Container -->
@@ -265,37 +265,37 @@
           </div>
 
           <!-- Classroom Demo Script Callout -->
-          <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3.5 space-y-1.5">
+          <div class="rounded-xl bg-amber-50 border-2 border-slate-900 p-3.5 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-black">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                Teacher's Live Demo Script
+                <span id="lbl-demo-title">Teacher Demo / शिक्षक व्याख्या</span>
               </span>
-              <span id="demo-lang-pill" class="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200">EN</span>
+              <span id="demo-lang-pill" class="text-[10px] font-mono-tech font-bold px-1.5 py-0.5 rounded bg-slate-950 text-white">EN</span>
             </div>
-            <p id="teacher-demo-script" class="text-xs text-slate-200 leading-relaxed"></p>
+            <p id="teacher-demo-script" class="text-xs sm:text-sm font-medium text-black leading-relaxed"></p>
           </div>
         </div>
       </div>
 
       <!-- Teaching Deck Tabs: Real-Life Applications | All Formulas | Quick Exam Check -->
       <section class="glass-panel rounded-2xl overflow-hidden">
-        <div class="border-b border-slate-800/80 px-3 sm:px-4 pt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="border-b-2 border-slate-200 px-3 sm:px-4 pt-2.5 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
           <div class="flex items-center gap-1">
-            <button data-tab="applications" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-sky-400 text-sky-300 transition flex items-center gap-1.5">
+            <button data-tab="applications" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-black text-black transition flex items-center gap-1.5">
               <i data-lucide="plane" class="w-4 h-4"></i>
-              <span>Real-Life &amp; Air Force Applications</span>
+              <span id="tab-lbl-apps">Real-Life Applications / वास्तविक अनुप्रयोग</span>
             </button>
-            <button data-tab="formulas" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition flex items-center gap-1.5">
+            <button data-tab="formulas" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-black transition flex items-center gap-1.5">
               <i data-lucide="sigma" class="w-4 h-4"></i>
-              <span>Chapter Formulas &amp; Units</span>
+              <span id="tab-lbl-formulas">Formulas &amp; Units / सूत्र एवं मात्रक</span>
             </button>
-            <button data-tab="quiz" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition flex items-center gap-1.5">
+            <button data-tab="quiz" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-black transition flex items-center gap-1.5">
               <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-              <span>X-Group Concept Check</span>
+              <span id="tab-lbl-quiz">Concept Check / अभ्यास प्रश्न</span>
             </button>
           </div>
-          <div id="quiz-score-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono-tech text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg mb-2">
+          <div id="quiz-score-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono-tech font-bold text-black bg-white border-2 border-slate-800 px-2.5 py-1 rounded-lg mb-2">
             Score: <span id="global-quiz-score">0</span>/<span id="global-quiz-total">38</span>
           </div>
         </div>
@@ -308,33 +308,33 @@
 
   <!-- Full Syllabus & Exam Pattern Modal -->
   <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-panel rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-700/80 shadow-2xl">
-      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border-2 border-slate-900 shadow-2xl">
+      <div class="p-4 sm:p-5 border-b-2 border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Indian Air Force Agniveer Vayu (Group X) — Physics Syllabus</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Official 19-Chapter CBSE Class 11 &amp; 12 Curriculum • Click any chapter to launch its 3D Lab</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-black">Indian Air Force Agniveer Vayu (Group X) — Physics Syllabus / भौतिकी पाठ्यक्रम</h2>
+          <p class="text-xs font-medium text-slate-700 mt-0.5">आधिकारिक 19-अध्याय कक्षा 11 एवं 12 पाठ्यक्रम • 3D लैब खोलने के लिए किसी भी अध्याय पर क्लिक करें</p>
         </div>
-        <button id="btn-close-modal" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+        <button id="btn-close-modal" class="p-2 rounded-lg bg-white hover:bg-slate-200 text-black border border-slate-400">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-5">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-[11px] text-slate-400">Physics Questions</div>
-            <div class="text-lg font-extrabold font-mono-tech text-sky-400">25 Qs</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-slate-700">Physics Questions</div>
+            <div class="text-lg font-extrabold font-mono-tech text-sky-900">25 Qs</div>
           </div>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-[11px] text-slate-400">Total X-Group Paper</div>
-            <div class="text-lg font-extrabold font-mono-tech text-white">70 Qs / 60m</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-slate-700">Total X-Group Paper</div>
+            <div class="text-lg font-extrabold font-mono-tech text-black">70 Qs / 60m</div>
           </div>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-[11px] text-slate-400">Marking Scheme</div>
-            <div class="text-lg font-extrabold font-mono-tech text-emerald-400">+1 / -0.25</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-slate-700">Marking Scheme</div>
+            <div class="text-lg font-extrabold font-mono-tech text-emerald-900">+1 / -0.25</div>
           </div>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-[11px] text-slate-400">3D Lab Coverage</div>
-            <div class="text-lg font-extrabold font-mono-tech text-amber-400">19 / 19 Units</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-slate-700">3D Lab Coverage</div>
+            <div class="text-lg font-extrabold font-mono-tech text-amber-900">19 / 19 Units</div>
           </div>
         </div>
         <div id="modal-syllabus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -363,9 +363,9 @@ const CHAPTERS = [
       const pctErr = reading > 0 ? (p.lc / reading) * 100 : 0;
       const vol = (4 / 3) * Math.PI * Math.pow(reading / 2, 3) / 1000;
       return [
-        { label: 'Diameter (D)', val: reading.toFixed(2) + ' mm', color: 'text-sky-300' },
-        { label: 'Max % Error', val: '±' + pctErr.toFixed(2) + '%', color: 'text-amber-300' },
-        { label: 'Sphere Vol', val: vol.toFixed(2) + ' cm³', color: 'text-emerald-300' }
+        { label: 'Diameter (D)', val: reading.toFixed(2) + ' mm', color: 'text-sky-900' },
+        { label: 'Max % Error', val: '±' + pctErr.toFixed(2) + '%', color: 'text-amber-900' },
+        { label: 'Sphere Vol', val: vol.toFixed(2) + ' cm³', color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -407,9 +407,9 @@ const CHAPTERS = [
       const H = (p.u * p.u * Math.sin(rad) * Math.sin(rad)) / (2 * p.g);
       const R = (p.u * p.u * Math.sin(2 * rad)) / p.g;
       return [
-        { label: 'Range (R)', val: R.toFixed(1) + ' m', color: 'text-sky-300' },
-        { label: 'Max Height (H)', val: H.toFixed(1) + ' m', color: 'text-amber-300' },
-        { label: 'Flight Time (T)', val: T.toFixed(2) + ' s', color: 'text-emerald-300' }
+        { label: 'Range (R)', val: R.toFixed(1) + ' m', color: 'text-sky-900' },
+        { label: 'Max Height (H)', val: H.toFixed(1) + ' m', color: 'text-amber-900' },
+        { label: 'Flight Time (T)', val: T.toFixed(2) + ' s', color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -453,9 +453,9 @@ const CHAPTERS = [
       const fMax = p.mu * N;
       const a = down > fMax ? (down - fMax) / p.m : 0;
       return [
-        { label: 'Normal (N)', val: N.toFixed(1) + ' N', color: 'text-sky-300' },
-        { label: 'Friction (f)', val: Math.min(down, fMax).toFixed(1) + ' N', color: 'text-amber-300' },
-        { label: 'Accel (a)', val: a.toFixed(2) + ' m/s²', color: a > 0 ? 'text-emerald-300' : 'text-rose-300' }
+        { label: 'Normal (N)', val: N.toFixed(1) + ' N', color: 'text-sky-900' },
+        { label: 'Friction (f)', val: Math.min(down, fMax).toFixed(1) + ' N', color: 'text-amber-900' },
+        { label: 'Accel (a)', val: a.toFixed(2) + ' m/s²', color: a > 0 ? 'text-emerald-900' : 'text-rose-900' }
       ];
     },
     demoScript: {
@@ -496,9 +496,9 @@ const CHAPTERS = [
       const E = p.m * g * p.h;
       const vMax = Math.sqrt(2 * g * p.h * p.e);
       return [
-        { label: 'Total Energy', val: E.toFixed(0) + ' J', color: 'text-sky-300' },
-        { label: 'Bottom Speed', val: vMax.toFixed(2) + ' m/s', color: 'text-emerald-300' },
-        { label: 'Energy Retained', val: Math.round(p.e * 100) + '%', color: 'text-amber-300' }
+        { label: 'Total Energy', val: E.toFixed(0) + ' J', color: 'text-sky-900' },
+        { label: 'Bottom Speed', val: vMax.toFixed(2) + ' m/s', color: 'text-emerald-900' },
+        { label: 'Energy Retained', val: Math.round(p.e * 100) + '%', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -540,9 +540,9 @@ const CHAPTERS = [
       const alpha = I > 0 ? tau / I : 0;
       const shapeName = p.shape <= 0.45 ? 'Solid Sphere (2/5)' : p.shape <= 0.65 ? 'Solid Disc (1/2)' : 'Thin Ring (1)';
       return [
-        { label: 'Inertia (I)', val: I.toFixed(2) + ' kg·m²', color: 'text-sky-300' },
-        { label: 'Ang. Accel (α)', val: alpha.toFixed(2) + ' rad/s²', color: 'text-emerald-300' },
-        { label: 'Rotor Profile', val: shapeName, color: 'text-amber-300' }
+        { label: 'Inertia (I)', val: I.toFixed(2) + ' kg·m²', color: 'text-sky-900' },
+        { label: 'Ang. Accel (α)', val: alpha.toFixed(2) + ' rad/s²', color: 'text-emerald-900' },
+        { label: 'Rotor Profile', val: shapeName, color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -586,9 +586,9 @@ const CHAPTERS = [
       const T_hrs = (2 * Math.PI * Math.sqrt(Math.pow(r, 3) / GM)) / 3600;
       const status = p.vratio >= 1.414 ? 'Escape Trajectory!' : p.vratio > 1.03 ? 'Elliptical Orbit' : p.vratio < 0.97 ? 'Sub-Orbital Decay' : 'Circular Orbit';
       return [
-        { label: 'Orbital Speed (v₀)', val: vo.toFixed(2) + ' km/s', color: 'text-sky-300' },
-        { label: 'Period (T)', val: T_hrs.toFixed(2) + ' hrs', color: 'text-emerald-300' },
-        { label: 'State', val: status, color: p.vratio >= 1.414 ? 'text-rose-300' : 'text-amber-300' }
+        { label: 'Orbital Speed (v₀)', val: vo.toFixed(2) + ' km/s', color: 'text-sky-900' },
+        { label: 'Period (T)', val: T_hrs.toFixed(2) + ' hrs', color: 'text-emerald-900' },
+        { label: 'State', val: status, color: p.vratio >= 1.414 ? 'text-rose-900' : 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -628,9 +628,9 @@ const CHAPTERS = [
       const v2 = p.v1 * p.ratio;
       const dP = 0.5 * p.rho * (v2 * v2 - p.v1 * p.v1);
       return [
-        { label: 'Throat Speed (v₂)', val: v2.toFixed(1) + ' m/s', color: 'text-sky-300' },
-        { label: 'Pressure Drop (ΔP)', val: dP > 1000 ? (dP/1000).toFixed(2) + ' kPa' : dP.toFixed(1) + ' Pa', color: 'text-amber-300' },
-        { label: 'Lift Principle', val: 'High v ⇒ Low P', color: 'text-emerald-300' }
+        { label: 'Throat Speed (v₂)', val: v2.toFixed(1) + ' m/s', color: 'text-sky-900' },
+        { label: 'Pressure Drop (ΔP)', val: dP > 1000 ? (dP/1000).toFixed(2) + ' kPa' : dP.toFixed(1) + ' Pa', color: 'text-amber-900' },
+        { label: 'Lift Principle', val: 'High v ⇒ Low P', color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -672,9 +672,9 @@ const CHAPTERS = [
       const W = p.qh * (eta / 100);
       const Qc = p.qh - W;
       return [
-        { label: 'Carnot Eff (η)', val: eta.toFixed(1) + '%', color: 'text-emerald-300' },
-        { label: 'Work Output (W)', val: W.toFixed(1) + ' kJ', color: 'text-sky-300' },
-        { label: 'Heat Rejected', val: Qc.toFixed(1) + ' kJ', color: 'text-amber-300' }
+        { label: 'Carnot Eff (η)', val: eta.toFixed(1) + '%', color: 'text-emerald-900' },
+        { label: 'Work Output (W)', val: W.toFixed(1) + ' kJ', color: 'text-sky-900' },
+        { label: 'Heat Rejected', val: Qc.toFixed(1) + ' kJ', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -716,9 +716,9 @@ const CHAPTERS = [
       const P_atm = (1 * 0.0821 * p.T) / p.V;
       const keAvg = 1.5 * 1.38e-23 * p.T * 1e21;
       return [
-        { label: 'v_rms Speed', val: vrms.toFixed(0) + ' m/s', color: 'text-sky-300' },
-        { label: 'Pressure (1 mol)', val: P_atm.toFixed(2) + ' atm', color: 'text-amber-300' },
-        { label: 'Avg KE/mol', val: keAvg.toFixed(2) + ' zJ', color: 'text-emerald-300' }
+        { label: 'v_rms Speed', val: vrms.toFixed(0) + ' m/s', color: 'text-sky-900' },
+        { label: 'Pressure (1 mol)', val: P_atm.toFixed(2) + ' atm', color: 'text-amber-900' },
+        { label: 'Avg KE/mol', val: keAvg.toFixed(2) + ' zJ', color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -760,9 +760,9 @@ const CHAPTERS = [
       const fPend = 1 / T;
       const nodes = p.n + 1;
       return [
-        { label: 'Pendulum Period (T)', val: T.toFixed(2) + ' s', color: 'text-sky-300' },
-        { label: 'Frequency (f)', val: fPend.toFixed(2) + ' Hz', color: 'text-emerald-300' },
-        { label: 'Standing Nodes', val: nodes + ' nodes', color: 'text-amber-300' }
+        { label: 'Pendulum Period (T)', val: T.toFixed(2) + ' s', color: 'text-sky-900' },
+        { label: 'Frequency (f)', val: fPend.toFixed(2) + ' Hz', color: 'text-emerald-900' },
+        { label: 'Standing Nodes', val: nodes + ' nodes', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -803,9 +803,9 @@ const CHAPTERS = [
       const F = k * (p.q1 * 1e-6) * (p.q2 * 1e-6) / (p.r * p.r);
       const Emid = (k * (p.q1 + p.q2) * 1e-6) / Math.pow(p.r / 2, 2);
       return [
-        { label: 'Coulomb Force', val: (F * 1000).toFixed(2) + ' mN', color: 'text-sky-300' },
-        { label: 'Midpoint E-Field', val: (Emid / 1000).toFixed(1) + ' kN/C', color: 'text-amber-300' },
-        { label: 'Interaction', val: 'Attractive', color: 'text-emerald-300' }
+        { label: 'Coulomb Force', val: (F * 1000).toFixed(2) + ' mN', color: 'text-sky-900' },
+        { label: 'Midpoint E-Field', val: (Emid / 1000).toFixed(1) + ' kN/C', color: 'text-amber-900' },
+        { label: 'Interaction', val: 'Attractive', color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -845,9 +845,9 @@ const CHAPTERS = [
       const P = p.V * I;
       const vd = I * 0.14;
       return [
-        { label: 'Current (I)', val: I.toFixed(2) + ' A', color: 'text-sky-300' },
-        { label: 'Power Heat (P)', val: P.toFixed(1) + ' W', color: 'text-amber-300' },
-        { label: 'Drift Speed (v_d)', val: vd.toFixed(2) + ' mm/s', color: 'text-emerald-300' }
+        { label: 'Current (I)', val: I.toFixed(2) + ' A', color: 'text-sky-900' },
+        { label: 'Power Heat (P)', val: P.toFixed(1) + ' W', color: 'text-amber-900' },
+        { label: 'Drift Speed (v_d)', val: vd.toFixed(2) + ' mm/s', color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -887,9 +887,9 @@ const CHAPTERS = [
       const r = (p.v * 1.04) / p.B;
       const freq = (15.2 * p.B);
       return [
-        { label: 'Orbit Radius (r)', val: r.toFixed(2) + ' cm', color: 'text-sky-300' },
-        { label: 'Cyclotron Freq', val: freq.toFixed(1) + ' MHz', color: 'text-emerald-300' },
-        { label: 'Work by B-Field', val: '0.00 J', color: 'text-amber-300' }
+        { label: 'Orbit Radius (r)', val: r.toFixed(2) + ' cm', color: 'text-sky-900' },
+        { label: 'Cyclotron Freq', val: freq.toFixed(1) + ' MHz', color: 'text-emerald-900' },
+        { label: 'Work by B-Field', val: '0.00 J', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -929,9 +929,9 @@ const CHAPTERS = [
       const peakEmf = 0.25 * p.N * p.B * (2 * Math.PI * p.omega);
       const rmsEmf = peakEmf / Math.SQRT2;
       return [
-        { label: 'Peak EMF (ε₀)', val: peakEmf.toFixed(1) + ' V', color: 'text-sky-300' },
-        { label: 'RMS Voltage', val: rmsEmf.toFixed(1) + ' V', color: 'text-emerald-300' },
-        { label: 'Lenz Law', val: 'Opposes ΔΦ', color: 'text-amber-300' }
+        { label: 'Peak EMF (ε₀)', val: peakEmf.toFixed(1) + ' V', color: 'text-sky-900' },
+        { label: 'RMS Voltage', val: rmsEmf.toFixed(1) + ' V', color: 'text-emerald-900' },
+        { label: 'Lenz Law', val: 'Opposes ΔΦ', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -972,9 +972,9 @@ const CHAPTERS = [
       const b0uT = (p.e0 * 1000 / c) * 1e6;
       const band = p.freq < 2 ? 'L-Band Radar' : p.freq < 4 ? 'S-Band Radar' : 'C-Band Radar';
       return [
-        { label: 'Wavelength (λ)', val: lambdaCm.toFixed(1) + ' cm', color: 'text-sky-300' },
-        { label: 'B₀ Field', val: b0uT.toFixed(2) + ' μT', color: 'text-amber-300' },
-        { label: 'IAF Band', val: band, color: 'text-emerald-300' }
+        { label: 'Wavelength (λ)', val: lambdaCm.toFixed(1) + ' cm', color: 'text-sky-900' },
+        { label: 'B₀ Field', val: b0uT.toFixed(2) + ' μT', color: 'text-amber-900' },
+        { label: 'IAF Band', val: band, color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -997,8 +997,7 @@ const CHAPTERS = [
     quiz: [
       { q: 'Electromagnetic waves are produced by:', opts: ['Stationary charge', 'Charge moving with constant velocity', 'Accelerated charge', 'Neutral particle'], ans: 2, exp: 'Only an accelerating or oscillating electric charge radiates electromagnetic waves.' },
       { q: 'Which of the following EM waves has the shortest wavelength and highest penetrating power?', opts: ['Microwaves', 'Ultraviolet', 'X-rays', 'Gamma rays'], ans: 3, exp: 'Gamma rays have the highest frequency and shortest wavelength in the EM spectrum.' }
-    ]
-  },
+    ]  },
   {
     id: 16, cls: 12, priority: 'High Priority',
     title: 'Optics',
@@ -1017,9 +1016,9 @@ const CHAPTERS = [
       const m = isInf ? 99 : v / uSigned;
       const nature = isInf ? 'At Infinity' : v > 0 ? 'Real & Inverted' : 'Virtual & Erect';
       return [
-        { label: 'Image Dist (v)', val: isInf ? '∞' : v.toFixed(1) + ' cm', color: 'text-sky-300' },
-        { label: 'Magnification (m)', val: isInf ? '∞' : m.toFixed(2) + '×', color: 'text-amber-300' },
-        { label: 'Image Nature', val: nature, color: 'text-emerald-300' }
+        { label: 'Image Dist (v)', val: isInf ? '∞' : v.toFixed(1) + ' cm', color: 'text-sky-900' },
+        { label: 'Magnification (m)', val: isInf ? '∞' : m.toFixed(2) + '×', color: 'text-amber-900' },
+        { label: 'Image Nature', val: nature, color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -1060,9 +1059,9 @@ const CHAPTERS = [
       const emitted = p.Ephoton > p.phi;
       const lambdaNm = 1240 / p.Ephoton;
       return [
-        { label: 'Max KE (K_max)', val: kmax.toFixed(2) + ' eV', color: emitted ? 'text-emerald-300' : 'text-rose-300' },
-        { label: 'Stopping V₀', val: kmax.toFixed(2) + ' V', color: 'text-sky-300' },
-        { label: 'Wavelength (λ)', val: lambdaNm.toFixed(0) + ' nm', color: 'text-amber-300' }
+        { label: 'Max KE (K_max)', val: kmax.toFixed(2) + ' eV', color: emitted ? 'text-emerald-900' : 'text-rose-900' },
+        { label: 'Stopping V₀', val: kmax.toFixed(2) + ' V', color: 'text-sky-900' },
+        { label: 'Wavelength (λ)', val: lambdaNm.toFixed(0) + ' nm', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -1103,9 +1102,9 @@ const CHAPTERS = [
       const lambdaNm = 1240 / dE;
       const series = lower === 1 ? 'Lyman (UV)' : lower === 2 ? 'Balmer (Visible)' : lower === 3 ? 'Paschen (IR)' : 'Brackett (IR)';
       return [
-        { label: 'Photon ΔE', val: dE.toFixed(2) + ' eV', color: 'text-sky-300' },
-        { label: 'Emitted λ', val: lambdaNm.toFixed(0) + ' nm', color: 'text-amber-300' },
-        { label: 'Series', val: series, color: 'text-emerald-300' }
+        { label: 'Photon ΔE', val: dE.toFixed(2) + ' eV', color: 'text-sky-900' },
+        { label: 'Emitted λ', val: lambdaNm.toFixed(0) + ' nm', color: 'text-amber-900' },
+        { label: 'Series', val: series, color: 'text-emerald-900' }
       ];
     },
     demoScript: {
@@ -1146,9 +1145,9 @@ const CHAPTERS = [
       const current = isFwd ? (p.vbias - p.vbarrier) * 18 : 0;
       const widthNm = Math.max(8, Math.min(180, 60 - p.vbias * 24));
       return [
-        { label: 'Bias Mode', val: isFwd ? 'Forward ON' : isRev ? 'Reverse OFF' : 'Below Knee', color: isFwd ? 'text-emerald-300' : 'text-rose-300' },
-        { label: 'Diode Current', val: current.toFixed(1) + ' mA', color: 'text-sky-300' },
-        { label: 'Depletion Width', val: widthNm.toFixed(0) + ' nm', color: 'text-amber-300' }
+        { label: 'Bias Mode', val: isFwd ? 'Forward ON' : isRev ? 'Reverse OFF' : 'Below Knee', color: isFwd ? 'text-emerald-900' : 'text-rose-900' },
+        { label: 'Diode Current', val: current.toFixed(1) + ' mA', color: 'text-sky-900' },
+        { label: 'Depletion Width', val: widthNm.toFixed(0) + ' nm', color: 'text-amber-900' }
       ];
     },
     demoScript: {
@@ -1175,6 +1174,20 @@ const CHAPTERS = [
   }
 ];
 
+
+const HI_DATA = {"1": {"title": "भौतिक जगत तथा मापन", "subtitle": "SI मात्रक, विमीय विश्लेषण, वर्नियर कैलिपर्स एवं त्रुटि विश्लेषण", "simName": "3D वर्नियर कैलिपर्स एवं त्रुटि लैब", "params": {"msr": "मुख्य पैमाना पाठ्यांक (MSR)", "vsr": "वर्नियर संपाती भाग (VSR)", "lc": "अल्पतमांक (Least Count)"}, "demo": "MSR स्लाइडर को 10 mm से 50 mm तक खिसकाकर दिखाएं कि 3D कैलिपर्स के जबड़े कैसे खुलते हैं। फिर अल्पतमांक (LC) बढ़ाकर समझाएं कि छोटा अल्पतमांक प्रतिशत त्रुटि को कैसे कम करता है।", "formulas": [{"name": "वर्नियर कैलिपर्स पाठ्यांक", "vars": "अल्पतमांक (LC) = 1 मुख्य भाग − 1 वर्नियर भाग", "tip": "शून्यांक त्रुटि (Zero Error) को हमेशा उचित चिह्न (+ या −) के साथ घटाएं।"}, {"name": "घात नियम में प्रतिशत त्रुटि", "vars": "भाग में मौजूद राशियों की त्रुटियाँ भी हमेशा जुड़ती हैं", "tip": "एयरफोर्स X ग्रुप में सबसे अधिक पूछा जाने वाला संख्यात्मक प्रश्न!"}, {"name": "प्रमुख विमीय सूत्र", "vars": "प्लांक नियतांक h = [ML²T⁻¹] = कोणीय संवेग", "tip": "समान विमा वाले जोड़े याद रखें: कार्य व बल आघूर्ण, प्रतिबल व दाब।"}], "apps": [{"title": "जेट इंजन टरबाइन ब्लेड की सूक्ष्म माप", "text": "विमान के टरबाइन शाफ्ट में 0.01 mm तक की सटीकता जरूरी होती है। त्रिज्या में छोटी सी त्रुटि (Δr) आयतन में 3 गुना (3Δr/r) त्रुटि पैदा करती है, जिससे उच्च RPM पर कंपन होता है।"}, {"title": "एयरोस्पेस समीकरणों की विमीय जाँच", "text": "विंड-टनल परीक्षण से पहले इंजीनियर विमीय समांगता से ड्रैग बल समीकरणों की शुद्धता जांचते हैं ताकि उड़ान सॉफ्टवेयर में कोई मात्रक त्रुटि न हो।"}], "quiz": [{"q": "यदि किसी गोले की त्रिज्या मापने में 2% की त्रुटि होती है, तो उसके आयतन में प्रतिशत त्रुटि क्या होगी?", "opts": ["2%", "4%", "6%", "8%"], "exp": "V = (4/3)πr³, अतः ΔV/V = 3(Δr/r) = 3 × 2% = 6%।"}, {"q": "निम्नलिखित में से किस जोड़े का विमीय सूत्र समान है?", "opts": ["बल एवं शक्ति", "कार्य एवं बल आघूर्ण", "आवेग एवं दाब", "वेग एवं त्वरण"], "exp": "कार्य (F·d) और बल आघूर्ण (r×F) दोनों की विमा [ML²T⁻²] होती है।"}]}, "2": {"title": "शुद्धगतिकी (गतिकी)", "subtitle": "गति के समीकरण, 3D प्रक्षेप्य गति एवं आपेक्षिक वेग", "simName": "3D प्रक्षेप्य एवं बैलिस्टिक पथ लैब", "params": {"u": "प्रक्षेपण वेग (u)", "theta": "प्रक्षेपण कोण (θ)", "g": "गुरुत्वीय त्वरण (g)"}, "demo": "अधिकतम परास दिखाने के लिए कोण θ को 45° पर सेट करें। फिर 30° और 60° (पूरक कोण) बदलकर 3D ग्रिड पर लाइव साबित करें कि दोनों एक ही लक्ष्य दूरी (R) पर गिरते हैं!", "formulas": [{"name": "एकसमान त्वरित गति के समीकरण", "vars": "nवें सेकंड में तय दूरी: sₙ = u + (a/2)(2n − 1)", "tip": "ये समीकरण केवल तभी लागू होते हैं जब त्वरण (a) नियत हो।"}, {"name": "क्षैतिज परास (Horizontal Range)", "vars": "θ तथा (90° − θ) कोणों पर परास समान होता है", "tip": "45° पर R_max = u²/g तथा अधिकतम ऊँचाई H = R_max / 4 होती है।"}, {"name": "अधिकतम ऊँचाई एवं उड्डयन काल", "vars": "उच्चतम बिंदु पर v_y = 0, क्षैतिज वेग v_x = u cosθ (न्यूनतम)", "tip": "उच्चतम बिंदु पर भी त्वरण नीचे की ओर g रहता है, शून्य नहीं!"}], "apps": [{"title": "तोपखाना (Artillery) एवं एयर-ड्रॉप सटीकता", "text": "तोपखाने और राहत सामग्री गिराने वाले विमान प्रक्षेप्य सूत्रों से सटीक लक्ष्य बिंदु निकालते हैं। 45° पर अधिकतम दूरी मिलती है और पहाड़ी क्षेत्रों में उच्च कोण का उपयोग होता है।"}, {"title": "फाइटर जेट रनवे टेकऑफ़ दूरी", "text": "v² = u² + 2as सूत्र से पायलट यह जांचते हैं कि विमान को उड़ान वेग तक पहुँचने के लिए न्यूनतम कितनी रनवे लंबाई (s) चाहिए।"}], "quiz": [{"q": "प्रक्षेप्य पथ के उच्चतम बिंदु पर वेग और त्वरण के बीच का कोण कितना होता है?", "opts": ["0°", "45°", "90°", "180°"], "exp": "उच्चतम बिंदु पर वेग क्षैतिज (u cosθ) और गुरुत्वीय त्वरण g ऊर्ध्वाधर नीचे होता है, अतः कोण 90° है।"}, {"q": "किसी प्रक्षेप्य के लिए यदि परास R = 4H हो, तो प्रक्षेपण कोण θ क्या होगा?", "opts": ["30°", "45°", "60°", "76°"], "exp": "tanθ = 4H/R = 4H/4H = 1 ⇒ θ = 45°।"}]}, "3": {"title": "गति के नियम", "subtitle": "न्यूटन के नियम, आवेग, घर्षण एवं बंकित सड़कें", "simName": "3D आनत तल एवं बल सदिश लैब", "params": {"m": "द्रव्यमान (m)", "theta": "आनत कोण (θ)", "mu": "घर्षण गुणांक (μ)"}, "demo": "घर्षण गुणांक μ को तब तक बढ़ाएं जब तक त्वरण 0.00 m/s² न हो जाए — यही विराम कोण (tanθ = μ) है! 3D तीरों में देखें कि घर्षण बल कैसे mg sinθ को संतुलित करता है।", "formulas": [{"name": "न्यूटन का द्वितीय नियम एवं आवेग", "vars": "p = mv (रेखीय संवेग), F-t ग्राफ का क्षेत्रफल = आवेग", "tip": "बल संवेग परिवर्तन की दर के बराबर होता है।"}, {"name": "स्थैतिक एवं गतिज घर्षण", "vars": "N = अभिलंब प्रतिक्रिया बल", "tip": "घर्षण बल संपर्क क्षेत्रफल पर निर्भर नहीं करता।"}, {"name": "सड़क का बंकन (Banking of Roads)", "vars": "बिना घर्षण सुरक्षित चाल: v = √(rg tanθ)", "tip": "तेज़ मोड़ पर फिसलने से बचाने के लिए सड़क का बाहरी किनारा ऊँचा बनाया जाता है।"}], "apps": [{"title": "विमानवाहक पोत (INS विक्रांत) अरेस्टर केबल", "text": "फाइटर जेट लैंड करते समय अरेस्टर तार रुकने का समय Δt बढ़ा देते हैं। F = Δp/Δt के कारण पायलट और विमान पर लगने वाला झटका बहुत कम हो जाता है।"}, {"title": "फाइटर जेट के बंकित मोड़ (Banked Turns)", "text": "तेज़ मोड़ लेते समय फाइटर जेट अपने पंख झुका लेते हैं ताकि लिफ्ट का क्षैतिज घटक आवश्यक अभिकेंद्रीय बल (mv²/r) प्रदान कर सके।"}], "quiz": [{"q": "30° झुकाव वाले आनत तल पर रखा गुटका ठीक फिसलना शुरू करता है। स्थैतिक घर्षण गुणांक क्या है?", "opts": ["1/2", "1/√3", "√3/2", "√3"], "exp": "विराम कोण पर μ = tan30° = 1/√3 होता है।"}, {"q": "क्रिकेट खिलाड़ी तेज़ गेंद पकड़ते समय अपने हाथ पीछे क्यों खींचता है?", "opts": ["आवेग घटाने के लिए", "बल बढ़ाने के लिए", "समय Δt बढ़ाकर बल कम करने के लिए", "संवेग घटाने के लिए"], "exp": "संपर्क समय Δt बढ़ने से हाथों पर लगने वाला बल F = Δp/Δt कम हो जाता है।"}]}, "4": {"title": "कार्य, ऊर्जा तथा शक्ति", "subtitle": "कार्य-ऊर्जा प्रमेय, ऊर्जा संरक्षण एवं संघट्ट", "simName": "3D ऊर्जा संरक्षण ट्रैक लैब", "params": {"m": "पिंड का द्रव्यमान (m)", "h": "प्रारंभिक ऊँचाई (h)", "e": "दक्षता / प्रत्यावस्थान गुणांक"}, "demo": "गेंद को 3D वक्र ट्रैक पर नीचे आते देखें: जैसे-जैसे स्थितिज ऊर्जा (PE) स्तंभ घटता है, गतिज ऊर्जा (KE) स्तंभ उतना ही बढ़ता है। कुल ऊर्जा हमेशा संरक्षित रहती है!", "formulas": [{"name": "कार्य-ऊर्जा प्रमेय", "vars": "किया गया कार्य W = F·s·cosθ", "tip": "वृत्तीय गति में अभिकेंद्रीय बल द्वारा किया गया कार्य सदैव शून्य होता है (θ = 90°)।"}, {"name": "शक्ति एवं इंजन क्षमता", "vars": "1 अश्वशक्ति (HP) = 746 वाट, 1 kWh = 3.6 × 10⁶ J", "tip": "kWh ऊर्जा का मात्रक है, शक्ति का नहीं — यह प्रश्न बार-बार आता है!"}, {"name": "संवेग और गतिज ऊर्जा में संबंध", "vars": "यदि संवेग p दोगुना हो जाए, तो गतिज ऊर्जा K चार गुनी हो जाती है", "tip": "अक्सर पूछा गया MCQ: यदि K में 300% वृद्धि हो, तो संवेग में 100% वृद्धि होती है।"}], "apps": [{"title": "ग्लाइडर व विमान में ऊँचाई-वेग ऊर्जा रूपांतरण", "text": "विमानन में ऊँचाई को स्थितिज ऊर्जा (mgh) और गति को गतिज ऊर्जा (½mv²) माना जाता है। इंजन बंद होने पर पायलट ऊँचाई कम करके v = √(2gh) से गति बनाता है।"}, {"title": "जेट इंजन थ्रस्ट शक्ति (P = F·v)", "text": "सुपरसोनिक गति पर वायु प्रतिरोध (Drag) तोड़ने के लिए इंजन को अत्यधिक शक्ति P = F·v उत्पन्न करनी पड़ती है।"}], "quiz": [{"q": "यदि किसी पिंड का रेखीय संवेग 50% बढ़ा दिया जाए, तो उसकी गतिज ऊर्जा कितने प्रतिशत बढ़ेगी?", "opts": ["50%", "100%", "125%", "225%"], "exp": "K ∝ p² ⇒ नया K = (1.5)²K = 2.25K ⇒ 125% वृद्धि।"}, {"q": "वृत्तीय कक्षा में घूमते उपग्रह पर गुरुत्वाकर्षण बल द्वारा किया गया कार्य होता है:", "opts": ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], "exp": "बल और विस्थापन के बीच 90° का कोण होता है, अतः W = Fs cos90° = 0।"}]}, "5": {"title": "कणों के निकाय तथा घूर्णी गति", "subtitle": "द्रव्यमान केंद्र, बल आघूर्ण, जड़त्व आघूर्ण एवं कोणीय संवेग", "simName": "3D जाइरोस्कोप एवं जड़त्व आघूर्ण लैब", "params": {"m": "रोटर द्रव्यमान (M)", "r": "त्रिज्या (R)", "shape": "आकृति गुणांक k (0.4 गोला, 0.5 चकती, 1 वलय)"}, "demo": "द्रव्यमान स्थिर रखकर त्रिज्या R को 0.5 m से 3.0 m बढ़ाएं: I ∝ R² होने के कारण जड़त्व आघूर्ण 36 गुना बढ़ जाता है और समान बल आघूर्ण पर पहिया धीमा घूमता है!", "formulas": [{"name": "मानक पिंडों का जड़त्व आघूर्ण", "vars": "खोखला गोला: (2/3)MR² | छड़ (केंद्र से): ML²/12", "tip": "समांतर अक्ष प्रमेय: I = I_cm + Md²।"}, {"name": "बल आघूर्ण एवं कोणीय संवेग", "vars": "यदि बाह्य बल आघूर्ण τ = 0, तो I₁ω₁ = I₂ω₂ (संवेग संरक्षण)", "tip": "कोणीय संवेग L की विमा प्लांक नियतांक h [ML²T⁻¹] के समान होती है।"}, {"name": "आनत तल पर लोटनिक गति (Rolling)", "vars": "ठोस गोला सबसे पहले नीचे पहुँचता है (न्यूनतम k²/R² = 2/5)", "tip": "प्रसिद्ध रेस क्रम: ठोस गोला > चकती > वलय!"}], "apps": [{"title": "विमान जाइरोस्कोप एवं कृत्रिम क्षितिज", "text": "कोणीय संवेग संरक्षण (L = Iω) के कारण तेज़ घूमता जाइरोस्कोप अपनी दिशा नहीं बदलता, जिससे घने बादलों में भी पायलट को विमान का सटीक कोण दिखता है।"}, {"title": "हेलीकॉप्टर का टेल रोटर (बल आघूर्ण संतुलन)", "text": "मुख्य रोटर के विपरीत प्रतिक्रिया बल आघूर्ण को संतुलित करने के लिए पीछे लंबी पूँछ (बड़ा r) पर टेल रोटर लगाया जाता है।"}], "quiz": [{"q": "समान द्रव्यमान व त्रिज्या का ठोस गोला, चकती और वलय आनत तल से लुढ़काए जाते हैं। सबसे पहले नीचे कौन पहुँचेगा?", "opts": ["वलय (Ring)", "चकती (Disc)", "ठोस गोला (Solid Sphere)", "सभी एक साथ"], "exp": "ठोस गोले का k²/R² = 2/5 सबसे कम है, अतः उसका त्वरण सबसे अधिक होगा।"}, {"q": "यदि पृथ्वी बिना द्रव्यमान खोए अचानक अपनी त्रिज्या की आधी सिकुड़ जाए, तो दिन की अवधि हो जाएगी:", "opts": ["48 घंटे", "12 घंटे", "6 घंटे", "24 घंटे"], "exp": "Iω = नियत ⇒ T ∝ R²। त्रिज्या आधी होने पर T = 24/4 = 6 घंटे।"}]}, "6": {"title": "गुरुत्वाकर्षण", "subtitle": "सार्वत्रिक गुरुत्वाकर्षण, g में परिवर्तन, पलायन एवं कक्षीय वेग", "simName": "3D उपग्रह कक्षीय यांत्रिकी लैब", "params": {"alt": "कक्षा की ऊँचाई (h)", "vratio": "प्रक्षेपण वेग अनुपात (v / v₀)"}, "demo": "ऊँचाई को 36,000 km सेट करके भू-स्थिर उपग्रह (आवर्तकाल T ≈ 24 घंटे) दिखाएं। फिर वेग अनुपात 1.45×v₀ करें और 3D में उपग्रह को पृथ्वी से पलायन करते देखें!", "formulas": [{"name": "ऊँचाई एवं गहराई के साथ g में परिवर्तन", "vars": "पृथ्वी के केंद्र (d = R) पर g = 0 होता है", "tip": "g का मान ध्रुवों पर अधिकतम और भूमध्य रेखा पर न्यूनतम होता है।"}, {"name": "पलायन वेग एवं कक्षीय वेग", "vars": "v_e = √2 · v_o (उपग्रह के द्रव्यमान से स्वतंत्र!)", "tip": "कक्षीय वेग को 41.4% बढ़ाने पर उपग्रह कक्षा छोड़कर पलायन कर जाता है।"}, {"name": "केप्लर का तृतीय नियम", "vars": "भू-स्थिर कक्षा: ऊँचाई ≈ 36,000 km, आवर्तकाल = 24 घंटे", "tip": "ध्रुवीय उपग्रह रक्षा निगरानी के लिए 500–800 km ऊँचाई पर घूमते हैं।"}], "apps": [{"title": "ISRO GSAT-7A (भारतीय वायुसेना संचार उपग्रह)", "text": "वायुसेना का GSAT-7A उपग्रह 36,000 km की भू-स्थिर कक्षा (T = 24 घंटे) में रहता है, जिससे रडार स्टेशनों और फाइटर विमानों का 24×7 संपर्क बना रहता है।"}, {"title": "रॉकेट प्रक्षेपण एवं अंतरग्रहीय पलायन", "text": "निम्न पृथ्वी कक्षा के लिए 7.9 km/s और चंद्रयान जैसे मिशनों में पृथ्वी का गुरुत्व पार करने के लिए 11.2 km/s पलायन वेग आवश्यक है।"}], "quiz": [{"q": "पृथ्वी की सतह से पलायन वेग प्रक्षेपित पिंड के द्रव्यमान m पर कैसे निर्भर करता है?", "opts": ["m¹", "m⁻¹", "m⁰ (स्वतंत्र)", "m¹/²"], "exp": "v_e = √(2GM/R) केवल ग्रह के द्रव्यमान M व त्रिज्या R पर निर्भर करता है, m पर नहीं।"}, {"q": "यदि पृथ्वी के निकट घूमते उपग्रह का कक्षीय वेग 41.4% बढ़ा दिया जाए, तो उपग्रह:", "opts": ["पृथ्वी पर गिर जाएगा", "आवर्तकाल दोगुना होगा", "अंतरिक्ष में पलायन कर जाएगा", "अपरिवर्तित रहेगा"], "exp": "v_e = √2 v_o = 1.414 v_o (अर्थात 41.4% वृद्धि)।"}]}, "7": {"title": "स्थूल द्रव्य के गुण", "subtitle": "प्रत्यास्थता, पास्कल नियम, बरनौली प्रमेय, श्यानता एवं पृष्ठ तनाव", "simName": "3D वेंचुरी वायुप्रवाह एवं बरनौली लैब", "params": {"v1": "प्रवेश वायु वेग (v₁)", "ratio": "क्षेत्रफल अनुपात (A₁ / A₂)", "rho": "द्रव घनत्व (ρ)"}, "demo": "क्षेत्रफल अनुपात (A₁/A₂) बढ़ाकर 3D वेंचुरी नली को बीच से संकरा करें: कणों की गति बढ़ते ही बीच वाला दाब स्तंभ नीचे गिर जाता है — यही विमान के पंखों में लिफ्ट बनाता है!", "formulas": [{"name": "यंग एवं आयतन प्रत्यास्थता गुणांक", "vars": "इस्पात (Steel), रबर की तुलना में अधिक प्रत्यास्थ है", "tip": "एयरफोर्स का पसंदीदा प्रश्न: इस्पात और रबर में कौन अधिक प्रत्यास्थ है? उत्तर: इस्पात!"}, {"name": "बरनौली एवं सांतत्य समीकरण", "vars": "द्रव्यमान और ऊर्जा संरक्षण पर आधारित", "tip": "जहाँ द्रव का वेग अधिक होता है, वहाँ दाब सदैव कम होता है।"}, {"name": "स्टोक्स नियम एवं पृष्ठ तनाव", "vars": "द्रव बूँद = 2T/R | साबुन बुलबुला = 4T/R", "tip": "ताप बढ़ने पर द्रवों की श्यानता घटती है, पर गैसों की श्यानता बढ़ती है!"}], "apps": [{"title": "फाइटर विमान के पंखों पर एयरोडायनामिक लिफ्ट", "text": "विमान के पंख की ऊपरी सतह घुमावदार होने से ऊपर हवा तेज़ बहती है। बरनौली प्रमेय के अनुसार ऊपर कम दाब और नीचे अधिक दाब बनता है, जो विमान को ऊपर उठाता है।"}, {"title": "पिटोट ट्यूब एयरस्पीड मीटर एवं हाइड्रोलिक ब्रेक", "text": "फाइटर जेट की नोक पर लगा पिटोट ट्यूब ΔP = ½ρv² से लाइव गति मापता है, जबकि लैंडिंग गियर ब्रेक पास्कल नियम पर कार्य करते हैं।"}], "quiz": [{"q": "बरनौली का प्रमेय किसके संरक्षण के नियम पर आधारित है?", "opts": ["संवेग", "कोणीय संवेग", "ऊर्जा", "आवेश"], "exp": "बरनौली समीकरण आदर्श द्रव के एकांक आयतन की यांत्रिक ऊर्जा संरक्षण को दर्शाता है।"}, {"q": "तापमान बढ़ने पर किसी गैस की श्यानता (Viscosity):", "opts": ["बढ़ती है", "घटती है", "नियत रहती है", "शून्य हो जाती है"], "exp": "गैसों में ताप बढ़ने से अणुओं की टक्करें बढ़ती हैं, जिससे श्यानता बढ़ती है।"}]}, "8": {"title": "ऊष्मागतिकी", "subtitle": "ऊष्मागतिकी के नियम, समतापी/रुद्धोष्म प्रक्रम एवं कार्नो इंजन", "simName": "3D कार्नो ऊष्मा इंजन पिस्टन लैब", "params": {"th": "उच्च ताप स्रोत (T_H)", "tc": "निम्न ताप सिंक (T_C)", "qh": "प्रदत्त ऊष्मा (Q_H)"}, "demo": "स्रोत ताप T_H को 1400 K तक बढ़ाएं: 3D सिलेंडर के अंदर गैस कण लाल होकर तेज़ी से टकराते हैं और कार्नो दक्षता η बढ़ जाती है। ध्यान दें कि T_C = 0 K बिना η कभी 100% नहीं हो सकती!", "formulas": [{"name": "ऊष्मागतिकी का प्रथम नियम", "vars": "ऊर्जा संरक्षण के सिद्धांत पर आधारित", "tip": "समतापी में ΔU = 0; रुद्धोष्म में ΔQ = 0 ⇒ ΔU = −ΔW।"}, {"name": "कार्नो इंजन की दक्षता", "vars": "तापमान सदैव केल्विन (K = °C + 273) में रखना अनिवार्य है", "tip": "परीक्षा की सबसे आम भूल: °C को केल्विन में न बदलना!"}, {"name": "मेयर सूत्र एवं रुद्धोष्म नियम", "vars": "γ = C_p/C_v (एकपरमाणुक 1.67, द्विपरमाणुक 1.4)", "tip": "रुद्धोष्म वक्र की ढाल = γ × समतापी वक्र की ढाल।"}], "apps": [{"title": "उच्च ऊँचाई पर जेट इंजन की बेहतर दक्षता", "text": "विमान 35,000 फीट पर उड़ते हैं जहाँ बाहरी हवा बहुत ठंडी (T_C ≈ 218 K) होती है। कम T_C के कारण कार्नो दक्षता η = 1 − T_C/T_H बढ़ जाती है और ईंधन बचता है।"}, {"title": "डीजल एवं पेट्रोल आंतरिक दहन इंजन", "text": "सैन्य ट्रकों के डीजल इंजन में रुद्धोष्म संपीड़न (ΔQ = 0) से हवा इतनी गर्म हो जाती है कि ईंधन स्वतः जलकर पिस्टन को कार्य देता है।"}], "quiz": [{"q": "एक कार्नो इंजन 327°C तथा 27°C के बीच कार्य करता है। इसकी अधिकतम दक्षता क्या होगी?", "opts": ["25%", "50%", "75%", "91%"], "exp": "केल्विन में: T_H = 600 K, T_C = 300 K ⇒ η = 1 − 300/600 = 50%।"}, {"q": "आदर्श गैस के समतापी प्रसार में कौन सी राशि शून्य रहती है?", "opts": ["किया गया कार्य ΔW", "अवशोषित ऊष्मा ΔQ", "आंतरिक ऊर्जा परिवर्तन ΔU", "दाब P"], "exp": "आदर्श गैस की आंतरिक ऊर्जा केवल ताप पर निर्भर करती है। ΔT = 0 होने से ΔU = 0।"}]}, "9": {"title": "आदर्श गैस का व्यवहार तथा अणुगति सिद्धांत", "subtitle": "आदर्श गैस समीकरण, वर्ग माध्य मूल वेग एवं स्वातंत्र्य कोटियाँ", "simName": "3D गैस अणु कक्ष लैब", "params": {"T": "परम ताप (T)", "V": "कक्ष आयतन (V)", "M": "मोलर द्रव्यमान (M: 4 He, 28 N₂, 32 O₂)"}, "demo": "ताप स्थिर रखकर आयतन V घटाएं और बॉयल का नियम (दाब वृद्धि) दिखाएं। फिर ताप T को 200 K से 800 K बढ़ाएं — 3D बॉक्स में अणु तेज़ और लाल हो जाएंगे!", "formulas": [{"name": "आदर्श गैस समीकरण एवं दाब", "vars": "R = 8.314 J/mol·K, बोल्ट्ज़मैन k_B = 1.38 × 10⁻²³ J/K", "tip": "प्रति अणु औसत गतिज ऊर्जा = (3/2)k_B T केवल परम ताप T पर निर्भर करती है।"}, {"name": "अणुओं की चालों का क्रम", "vars": "क्रम: v_rms > v_avg > v_mp", "tip": "समान ताप पर हल्की गैसें (H₂, He) भारी गैसों से अधिक तेज़ चलती हैं।"}, {"name": "स्वातंत्र्य कोटियाँ (Degrees of Freedom)", "vars": "आंतरिक ऊर्जा U = (f/2)nRT", "tip": "द्विपरमाणुक गैस (O₂, N₂) के लिए f = 5 तथा γ = 1.4।"}], "apps": [{"title": "विमान कॉकपिट प्रेशराइजेशन एवं ऑक्सीजन सिस्टम", "text": "अधिक ऊँचाई पर बाहरी दाब बहुत कम होता है। PV = nRT के अनुसार कॉकपिट का दाब व ताप नियंत्रित रखा जाता है ताकि पायलट को ऑक्सीजन की कमी न हो।"}, {"title": "चंद्रमा पर वायुमंडल क्यों नहीं है?", "text": "चंद्रमा पर पलायन वेग केवल 2.38 km/s है, इसलिए गैस अणु अपनी v_rms चाल के कारण आसानी से अंतरिक्ष में पलायन कर जाते हैं।"}], "quiz": [{"q": "यदि किसी गैस का परम ताप 4 गुना कर दिया जाए, तो अणुओं का वर्ग माध्य मूल वेग (v_rms) हो जाएगा:", "opts": ["समान", "2 गुना", "4 गुना", "16 गुना"], "exp": "v_rms ∝ √T ⇒ √4 = 2 गुना।"}, {"q": "आदर्श गैस के एक अणु की औसत स्थानांतरीय गतिज ऊर्जा केवल किस पर निर्भर करती है?", "opts": ["दाब", "आयतन", "परम ताप", "मोलर द्रव्यमान"], "exp": "KE_avg = (3/2)k_B T केवल परम ताप T पर निर्भर करती है।"}]}, "10": {"title": "दोलन तथा तरंगें", "subtitle": "सरल आवर्त गति (SHM), सरल लोलक, अप्रगामी तरंगें एवं डॉपलर प्रभाव", "simName": "3D लोलक एवं अप्रगामी तरंग लैब", "params": {"L": "लोलक की लंबाई (L)", "n": "संनादी विधा (Harmonic n)", "amp": "तरंग आयाम (A)"}, "demo": "संनादी विधा n को 1 से 5 तक बढ़ाकर 3D डोरी पर स्थिर निस्पंद (Nodes) और प्रस्पंद (Antinodes) दिखाएं। फिर लंबाई L बढ़ाकर देखें कि लोलक का आवर्तकाल कैसे बढ़ता है।", "formulas": [{"name": "सरल आवर्त गति (SHM)", "vars": "माध्य स्थिति पर वेग अधिकतम; चरम स्थिति पर त्वरण अधिकतम", "tip": "माध्य पर KE अधिकतम व PE शून्य; चरम पर PE अधिकतम व KE शून्य।"}, {"name": "सरल लोलक एवं स्प्रिंग-द्रव्यमान", "vars": "सेकंड लोलक: T = 2 s, लंबाई L ≈ 1 m", "tip": "लोलक का आवर्तकाल गोलक के द्रव्यमान पर निर्भर नहीं करता; मुक्त गिरती लिफ्ट में T = ∞।"}, {"name": "डॉपलर प्रभाव एवं विस्पंद (Beats)", "vars": "समीप आने पर आवृत्ति बढ़ती है; दूर जाने पर घटती है", "tip": "वायु में ध्वनि की चाल ताप और आर्द्रता बढ़ने से बढ़ती है।"}], "apps": [{"title": "वायुसेना डॉपलर रडार एवं मौसम ट्रैकिंग", "text": "वायुसेना के डॉपलर रडार दुश्मन विमान से परावर्तित तरंग की आवृत्ति में बदलाव (Δf) से उसकी सटीक गति और दिशा तुरंत ज्ञात कर लेते हैं।"}, {"title": "विमान पंखों व पुलों में अनुनाद (Resonance) से बचाव", "text": "पुल पार करते समय सैनिक कदमताल तोड़ देते हैं और विमान के पंखों में डैम्पर लगाए जाते हैं ताकि अनुनाद से संरचना टूटे नहीं।"}], "quiz": [{"q": "यदि एक सरल लोलक को चंद्रमा (जहाँ गुरुत्व g/6 है) पर ले जाया जाए, तो उसका आवर्तकाल:", "opts": ["√6 गुना घटेगा", "√6 गुना बढ़ेगा", "6 गुना बढ़ेगा", "अपरिवर्तित रहेगा"], "exp": "T ∝ 1/√g ⇒ T_moon = √6 · T_earth।"}, {"q": "पृथ्वी की परिक्रमा करते कृत्रिम उपग्रह के अंदर सरल लोलक का आवर्तकाल होता है:", "opts": ["शून्य", "2 सेकंड", "अनंत (∞)", "1 सेकंड"], "exp": "उपग्रह के अंदर भारहीनता (g_eff = 0) के कारण T = 2π√(L/0) = ∞।"}]}, "11": {"title": "स्थिरवैद्युतिकी", "subtitle": "कूलॉम का नियम, विद्युत क्षेत्र, द्विध्रुव, गाउस प्रमेय एवं संधारित्र", "simName": "3D विद्युत द्विध्रुव एवं क्षेत्र रेखाएँ लैब", "params": {"q1": "धनावेश q₁ (+)", "q2": "ऋणावेश q₂ (−)", "r": "आवेशों के बीच दूरी (r)"}, "demo": "3D द्विध्रुव को घुमाकर दिखाएं कि विद्युत बल रेखाएँ लाल (+q) से निकलकर नीले (−q) पर समाप्त होती हैं। दूरी r कम करने पर कूलॉम बल 1/r² के अनुसार तेज़ी से बढ़ता है!", "formulas": [{"name": "कूलॉम का नियम एवं विद्युत क्षेत्र", "vars": "k = 9 × 10⁹ N·m²/C², ε₀ = 8.85 × 10⁻¹² C²/N·m²", "tip": "खोखले आवेशित चालक के भीतर E = 0 तथा विभव V नियत होता है (विद्युत परिरक्षण)।"}, {"name": "गाउस का नियम एवं द्विध्रुव आघूर्ण", "vars": "द्विध्रुव आघूर्ण p = q × 2a", "tip": "अक्षीय व निरक्षीय विद्युत क्षेत्र का अनुपात हमेशा 2 : 1 होता है।"}, {"name": "समांतर प्लेट संधारित्र एवं ऊर्जा", "vars": "श्रेणी: 1/C = 1/C₁ + 1/C₂ | समांतर: C = C₁ + C₂", "tip": "परावैद्युत (K) रखने पर धारिता K गुनी हो जाती है।"}], "apps": [{"title": "विमानों में आकाशीय बिजली से सुरक्षा (फैराडे पिंजरा)", "text": "विमान का धातु का ढांचा खोखले चालक (गाउस नियम: भीतर E = 0) जैसा काम करता है। बिजली गिरने पर भी आवेश बाहरी सतह से बह जाता है और पायलट सुरक्षित रहता है।"}, {"title": "रडार पल्स संधारित्र एवं स्टैटिक विक्स", "text": "सैन्य रडार को उच्च ऊर्जा पल्स देने के लिए बड़े संधारित्र (U = ½CV²) और पंखों पर अतिरिक्त आवेश निकालने हेतु स्टैटिक विक्स लगे होते हैं।"}], "quiz": [{"q": "छोटे विद्युत द्विध्रुव के कारण समान दूरी पर अक्षीय और निरक्षीय विद्युत क्षेत्र का अनुपात होता है:", "opts": ["1 : 2", "2 : 1", "1 : 1", "4 : 1"], "exp": "E_axial = 2kp/r³ तथा E_eq = kp/r³, अतः अनुपात 2 : 1 है।"}, {"q": "आवेशित खोखले गोलीय चालक के भीतर विद्युत क्षेत्र का मान होता है:", "opts": ["केंद्र पर अधिकतम", "नियत अशून्य", "सर्वत्र शून्य", "r के समानुपाती"], "exp": "गाउस नियम के अनुसार चालक के भीतर परिबद्ध आवेश शून्य है, अतः E = 0।"}]}, "12": {"title": "विद्युत धारा", "subtitle": "ओम का नियम, अनुगमन वेग, किरचॉफ के नियम एवं व्हीटस्टोन सेतु", "simName": "3D इलेक्ट्रॉन अनुगमन वेग एवं जूल तापन लैब", "params": {"V": "आरोपित विभवांतर (V)", "R": "तार का प्रतिरोध (R)"}, "demo": "वोल्टेज V को 24 V और प्रतिरोध R को 1 Ω करें: 3D ताँबे के तार में इलेक्ट्रॉन तेज़ बहेंगे और जाली परमाणु अधिक कंपन व गर्म (P = I²R) होते दिखेंगे!", "formulas": [{"name": "ओम का नियम एवं प्रतिरोध", "vars": "तार को खींचकर n गुना लंबा करने पर नया प्रतिरोध = n²R", "tip": "प्रसिद्ध X-ग्रुप ट्रिक: खींचकर लंबाई दोगुनी करने पर प्रतिरोध 4 गुना हो जाता है!"}, {"name": "अनुगमन वेग (Drift Velocity)", "vars": "धारा घनत्व J = I/A = σE", "tip": "अनुगमन वेग बहुत कम (~10⁻⁴ m/s) होने पर भी स्विच दबाते ही बल्ब तुरंत जलता है क्योंकि विद्युत क्षेत्र प्रकाश की चाल से फैलता है।"}, {"name": "किरचॉफ नियम एवं व्हीटस्टोन सेतु", "vars": "संतुलित सेतु में गैल्वेनोमीटर से कोई धारा नहीं बहती", "tip": "प्रथम नियम (KCL) = आवेश संरक्षण; द्वितीय नियम (KVL) = ऊर्जा संरक्षण।"}], "apps": [{"title": "विमान 28V DC एवियोनिक्स बस एवं वायरिंग", "text": "सैन्य विमानों में 28V DC सप्लाई होती है। इंजीनियर R = ρL/A तथा P = I²R से तार की मोटाई तय करते हैं ताकि उड़ान में वायरिंग गर्म न हो।"}, {"title": "विमान पंखों पर व्हीटस्टोन स्ट्रेन गेज", "text": "फाइटर जेट के पंखों पर लगे व्हीटस्टोन सेतु स्ट्रेन गेज तेज़ मोड़ के दौरान पंखों पर पड़ने वाले सूक्ष्म तनाव को तुरंत मापते हैं।"}], "quiz": [{"q": "10 Ω प्रतिरोध वाले तार को खींचकर उसकी लंबाई दोगुनी कर दी जाए, तो नया प्रतिरोध क्या होगा?", "opts": ["5 Ω", "20 Ω", "40 Ω", "10 Ω"], "exp": "आयतन नियत रहने पर R ∝ L² ⇒ नया प्रतिरोध = 2² × 10 = 40 Ω।"}, {"q": "किरचॉफ का प्रथम नियम (संधि नियम) और द्वितीय नियम (लूप नियम) क्रमशः किसके संरक्षण पर आधारित हैं?", "opts": ["ऊर्जा एवं आवेश", "आवेश एवं ऊर्जा", "संवेग एवं आवेश", "द्रव्यमान एवं ऊर्जा"], "exp": "प्रथम नियम आवेश संरक्षण और द्वितीय नियम ऊर्जा संरक्षण पर आधारित है।"}]}, "13": {"title": "विद्युत धारा का चुंबकीय प्रभाव तथा चुंबकत्व", "subtitle": "बायो-सावर्ट नियम, लॉरेंज बल, साइक्लोट्रॉन गति एवं परिनालिका", "simName": "3D साइक्लोट्रॉन कुंडलिनी (Helix) कण लैब", "params": {"B": "चुंबकीय क्षेत्र (B)", "v": "कण का वेग (v)", "pitch": "अग्र कोण (कुंडलिनी पथ)"}, "demo": "कोण 0° पर शुद्ध वृत्त और 25° पर 3D कुंडलिनी (Helix) पथ दिखाएं! चुंबकीय क्षेत्र B बढ़ाने पर त्रिज्या r = mv/qB तुरंत छोटी होती दिखती है।", "formulas": [{"name": "लॉरेंज चुंबकीय बल", "vars": "90° पर अधिकतम; समांतर (0° या 180°) पर शून्य", "tip": "चुंबकीय बल गतिशील आवेश पर कभी कार्य नहीं करता (केवल दिशा बदलता है, चाल नहीं!)।"}, {"name": "साइक्लोट्रॉन त्रिज्या एवं आवृत्ति", "vars": "आवृत्ति f कण के वेग v और त्रिज्या r से स्वतंत्र होती है", "tip": "महत्वपूर्ण प्रश्न: क्या साइक्लोट्रॉन का आवर्तकाल वेग पर निर्भर करता है? नहीं!"}, {"name": "बायो-सावर्ट एवं परिनालिका क्षेत्र", "vars": "μ₀ = 4π × 10⁻⁷ T·m/A", "tip": "समान दिशा में धारा वाले समांतर तार आकर्षित करते हैं; विपरीत दिशा वाले प्रतिकर्षित।"}], "apps": [{"title": "पृथ्वी की चुंबकीय ढाल (वैन एलन बेल्ट)", "text": "सूर्य से आने वाले आवेशित कण पृथ्वी के चुंबकीय क्षेत्र में ऐसे ही 3D कुंडलिनी पथ में फंस जाते हैं, जिससे उपग्रह व जीवमंडल विकिरण से सुरक्षित रहते हैं।"}, {"title": "इलेक्ट्रोमैग्नेटिक कैटापुल्ट (EMALS) एवं मोटर", "text": "आधुनिक विमानवाहक पोतों के लॉन्च सिस्टम F = BIL बल से भारी फाइटर जेट्स को कुछ सेकंड में उड़ान गति दे देते हैं।"}], "quiz": [{"q": "एक ही दिशा में विद्युत धारा प्रवाहित करने वाले दो लंबे समांतर तार एक-दूसरे को:", "opts": ["प्रतिकर्षित करेंगे", "आकर्षित करेंगे", "कोई बल नहीं लगाएंगे", "लंबवत घूमेंगे"], "exp": "समान दिशा में धारा वाले समांतर चालक सदैव एक-दूसरे को आकर्षित करते हैं।"}, {"q": "जब कोई आवेशित कण एकसमान चुंबकीय क्षेत्र के लंबवत गति करता है, तो उसकी गतिज ऊर्जा:", "opts": ["बढ़ती है", "घटती है", "नियत रहती है", "शून्य हो जाती है"], "exp": "चुंबकीय बल सदैव वेग के लंबवत होता है, अतः कार्य शून्य और गतिज ऊर्जा नियत रहती है।"}]}, "14": {"title": "विद्युत चुंबकीय प्रेरण तथा प्रत्यावर्ती धारा", "subtitle": "फैराडे नियम, लेंज़ नियम, LCR अनुनाद एवं ट्रांसफॉर्मर", "simName": "3D फैराडे परिनालिका एवं छड़ चुंबक लैब", "params": {"N": "कुंडली के फेरे (N)", "omega": "चुंबक दोलन आवृत्ति", "B": "चुंबकीय तीव्रता (B)"}, "demo": "चुंबक की दोलन आवृत्ति बढ़ाएं और 3D ताँबे की कुंडली में प्रेरित धारा रिंग को तेज़ी से चमकते देखें — यह सिद्ध करता है कि EMF फ्लक्स परिवर्तन की दर (dΦ/dt) पर निर्भर है!", "formulas": [{"name": "फैराडे एवं लेंज़ का नियम", "vars": "लेंज़ का नियम ऊर्जा संरक्षण पर आधारित है", "tip": "एयरफोर्स X ग्रुप का पसंदीदा प्रश्न: लेंज़ का नियम किसके संरक्षण पर आधारित है? ऊर्जा!"}, {"name": "AC का वर्ग माध्य मूल मान एवं प्रतिघात", "vars": "प्रतिबाधा Z = √[R² + (X_L − X_C)²]", "tip": "DC (f = 0) के लिए प्रेरक शॉर्ट सर्किट (X_L = 0) और संधारित्र ओपन सर्किट (X_C = ∞) होता है।"}, {"name": "LCR अनुनाद एवं शक्ति गुणांक", "vars": "अनुनाद पर X_L = X_C, Z = R (न्यूनतम), धारा अधिकतम, cosφ = 1", "tip": "ट्रांसफॉर्मर केवल AC पर कार्य करता है, DC पर कभी नहीं।"}], "apps": [{"title": "विमान AC जनरेटर (400 Hz एवियोनिक्स)", "text": "फाइटर जेट के जनरेटर 50 Hz के बजाय 400 Hz AC उत्पन्न करते हैं क्योंकि उच्च आवृत्ति पर ट्रांसफॉर्मर 8 गुना हल्के व छोटे बन जाते हैं!"}, {"title": "रडार एवं ATC रेडियो ट्यूनिंग (LCR अनुनाद)", "text": "एयर ट्रैफिक कंट्रोल रेडियो में संधारित्र C बदलकर f_r = 1/(2π√LC) पर अनुनाद सेट किया जाता है ताकि स्पष्ट सिग्नल प्राप्त हो।"}], "quiz": [{"q": "लेंज़ का नियम किसके संरक्षण के नियम का प्रत्यक्ष परिणाम है?", "opts": ["आवेश", "द्रव्यमान", "संवेग", "ऊर्जा"], "exp": "विरोधी चुंबकीय बल के विरुद्ध किया गया यांत्रिक कार्य विद्युत ऊर्जा में बदलता है।"}, {"q": "श्रेणी LCR परिपथ में अनुनाद की स्थिति पर शक्ति गुणांक (cosφ) का मान होता है:", "opts": ["0", "0.5", "1", "अनंत"], "exp": "अनुनाद पर X_L = X_C होने से Z = R तथा cosφ = R/Z = 1 होता है।"}]}, "15": {"title": "विद्युत चुंबकीय तरंगें", "subtitle": "अनुप्रस्थ E एवं B संचरण, प्रकाश की चाल एवं EM स्पेक्ट्रम", "simName": "3D लंबवत E एवं B रडार तरंग लैब", "params": {"freq": "तरंग आवृत्ति (स्केल)", "e0": "विद्युत क्षेत्र आयाम (E₀)"}, "demo": "3D दृश्य को घुमाकर दिखाएं कि नीले विद्युत क्षेत्र सदिश (Y-अक्ष) और नारंगी चुंबकीय क्षेत्र सदिश (Z-अक्ष) परस्पर 90° पर समान कला में X-अक्ष पर आगे बढ़ते हैं!", "formulas": [{"name": "निर्वात में विद्युत चुंबकीय तरंग की चाल", "vars": "संचरण की दिशा = E × B", "tip": "बार-बार पूछा गया प्रश्न: 1/√(μ₀ε₀) की विमा वेग [LT⁻¹] के समान होती है।"}, {"name": "EM स्पेक्ट्रम (बढ़ती आवृत्ति का क्रम)", "vars": "रेडियो → माइक्रो → अवरक्त → दृश्य → पराबैंगनी → एक्स-रे → गामा", "tip": "निर्वात में सभी EM तरंगें c = 3×10⁸ m/s से चलती हैं!"}, {"name": "विस्थापन धारा (Displacement Current)", "vars": "आवेशित होते संधारित्र प्लेटों के बीच मैक्सवेल द्वारा प्रस्तुत", "tip": "EM तरंगें केवल त्वरित (Accelerated) आवेशों से उत्पन्न होती हैं।"}], "apps": [{"title": "स्टेल्थ फाइटर जेट एवं माइक्रोवेव रडार", "text": "वायु रक्षा रडार GHz माइक्रोवेव तरंगें भेजते हैं। स्टेल्थ विमानों के कोणीय पैनल इन E व B तरंगों को दूसरी दिशा में परावर्तित कर देते हैं।"}, {"title": "अवरक्त (IR) हीट-सीकिंग मिसाइलें", "text": "जेट इंजन के गर्म धुएँ से तीव्र अवरक्त (Infrared) EM तरंगें निकलती हैं, जिन्हें हीट-सीकिंग मिसाइलें लॉक करके लक्ष्य भेदती हैं।"}], "quiz": [{"q": "विद्युत चुंबकीय तरंगें किसके द्वारा उत्पन्न होती हैं?", "opts": ["स्थिर आवेश", "एकसमान वेग से गतिशील आवेश", "त्वरित आवेश", "उदासीन कण"], "exp": "केवल त्वरित या दोलन करता हुआ आवेश विद्युत चुंबकीय तरंगें उत्सर्जित करता है।"}, {"q": "निम्नलिखित में से किस EM तरंग की तरंगदैर्घ्य सबसे कम और भेदन क्षमता सर्वाधिक होती है?", "opts": ["माइक्रोवेव", "पराबैंगनी", "एक्स-रे", "गामा किरणें"], "exp": "गामा किरणों की आवृत्ति सबसे अधिक और तरंगदैर्घ्य सबसे कम होती है।"}]}, "16": {"title": "प्रकाशिकी", "subtitle": "परावर्तन, अपवर्तन, पूर्ण आंतरिक परावर्तन (TIR), लेंस एवं व्यतिकरण", "simName": "3D प्रकाशीय बेंच एवं लेज़र किरण लैब", "params": {"u": "वस्तु की दूरी |u|", "f": "फोकस दूरी (f)"}, "demo": "वस्तु की दूरी |u| को फोकस दूरी f से कम (जैसे 10 cm) करें: 3D लेज़र किरणों में देखें कि वास्तविक उल्टा प्रतिबिंब तुरंत आभासी व सीधा आवर्धित प्रतिबिंब बन जाता है!", "formulas": [{"name": "पतले लेंस का सूत्र एवं क्षमता", "vars": "उत्तल f > 0 (+P); अवतल f < 0 (−P)", "tip": "संपर्क में रखे लेंसों की कुल क्षमता P = P₁ + P₂ होती है।"}, {"name": "स्नेल का नियम एवं पूर्ण आंतरिक परावर्तन (TIR)", "vars": "TIR के लिए प्रकाश सघन से विरल माध्यम में जाए और i > i_c हो", "tip": "ऑप्टिकल फाइबर, मृगमरीचिका और हीरे की चमक TIR पर आधारित हैं!"}, {"name": "यंग का द्वि-स्लिट प्रयोग (YDSE)", "vars": "दीप्त फ्रिंज: nλ | अदीप्त फ्रिंज: (2n−1)λ/2", "tip": "पानी (अपवर्तनांक n) में डुबोने पर फ्रिंज चौड़ाई β/n हो जाती है।"}], "apps": [{"title": "फाइटर हेलमेट HUD एवं टारगेटिंग पॉड", "text": "हेड-अप डिस्प्ले (HUD) में उत्तल लेंस संकेतों को अनंत (u = f ⇒ v = ∞) पर फोकस करता है ताकि पायलट को बाहर आकाश और स्क्रीन के बीच आँखें बार-बार फोकस न करनी पड़ें।"}, {"title": "ऑप्टिकल फाइबर एवियोनिक्स (TIR)", "text": "आधुनिक विमानों में पूर्ण आंतरिक परावर्तन पर आधारित ऑप्टिकल फाइबर से सेंसर डेटा चलता है जिसे दुश्मन रडार जैम नहीं कर सकता।"}], "quiz": [{"q": "उच्च गति सैन्य संचार में प्रयुक्त ऑप्टिकल फाइबर किस सिद्धांत पर कार्य करता है?", "opts": ["विवर्तन", "ध्रुवण", "पूर्ण आंतरिक परावर्तन (TIR)", "प्रकीर्णन"], "exp": "प्रकाश संकेत क्रांतिक कोण से अधिक कोण पर टकराकर फाइबर के भीतर आगे बढ़ते हैं।"}, {"q": "+5 D तथा −3 D क्षमता के दो पतले लेंस संपर्क में रखे हैं। संयोजन की फोकस दूरी क्या होगी?", "opts": ["+50 cm", "−50 cm", "+20 cm", "+100 cm"], "exp": "P = +5 − 3 = +2 D ⇒ f = 100/2 = +50 cm।"}]}, "17": {"title": "विकिरण तथा द्रव्य की द्वैत प्रकृति", "subtitle": "प्रकाश विद्युत प्रभाव, आइंस्टीन समीकरण एवं डी-ब्रोग्ली तरंगदैर्घ्य", "simName": "3D प्रकाश विद्युत निर्वात नली लैब", "params": {"Ephoton": "फोटॉन ऊर्जा (hν)", "phi": "कार्य फलन (φ₀)", "intensity": "प्रकाश तीव्रता"}, "demo": "फोटॉन ऊर्जा (hν) को कार्य फलन φ₀ से कम करें: तीव्रता 5 करने पर भी एक भी इलेक्ट्रॉन नहीं निकलेगा! जैसे ही hν > φ₀ होगा, 3D नली में फोटोइलेक्ट्रॉन एनोड की ओर दौड़ने लगेंगे।", "formulas": [{"name": "आइंस्टीन का प्रकाश विद्युत समीकरण", "vars": "h = 6.63 × 10⁻³⁴ J·s | hc ≈ 1240 eV·nm", "tip": "अधिकतम गतिज ऊर्जा केवल आवृत्ति ν पर निर्भर करती है, तीव्रता पर नहीं; प्रकाश धारा तीव्रता पर निर्भर करती है!"}, {"name": "डी-ब्रोग्ली द्रव्य तरंगदैर्घ्य", "vars": "V वोल्ट से त्वरित इलेक्ट्रॉन के लिए: λ = 12.27 / √V Å", "tip": "सीधा संख्यात्मक प्रश्न: V = 100V होने पर λ = 12.27 / 10 = 1.227 Å।"}], "apps": [{"title": "नाइट-विज़न गॉगल्स (रात्रि दृष्टि उपकरण)", "text": "पायलट के नाइट-विज़न गॉगल्स में फोटोकैथोड रात की हल्की रोशनी से प्रकाश विद्युत प्रभाव द्वारा इलेक्ट्रॉन निकालता है जिन्हें 30,000 गुना बढ़ाकर स्पष्ट छवि बनती है।"}, {"title": "उपग्रह सौर पैनल (Solar Arrays)", "text": "रक्षा उपग्रहों के सोलर सेल सूर्य के फोटॉन ऊर्जा (hν) को सीधे विद्युत धारा में बदलते हैं।"}], "quiz": [{"q": "प्रकाश विद्युत प्रभाव में (देहली आवृत्ति से अधिक पर) आपतित प्रकाश की तीव्रता बढ़ाने से क्या बढ़ता है?", "opts": ["अधिकतम गतिज ऊर्जा", "निरोधी विभव", "प्रकाश विद्युत धारा", "कार्य फलन"], "exp": "तीव्रता बढ़ने से प्रति सेकंड अधिक फोटॉन टकराते हैं जिससे प्रकाश विद्युत धारा बढ़ती है।"}, {"q": "100 V विभवांतर से त्वरित इलेक्ट्रॉन की डी-ब्रोग्ली तरंगदैर्घ्य लगभग कितनी होती है?", "opts": ["12.27 Å", "1.227 Å", "0.1227 Å", "122.7 Å"], "exp": "λ = 12.27 / √100 = 1.227 Å।"}]}, "18": {"title": "परमाणु तथा नाभिक", "subtitle": "बोर मॉडल, हाइड्रोजन स्पेक्ट्रम, रेडियोधर्मिता एवं बंधन ऊर्जा", "simName": "3D बोर क्वांटम परमाणु संक्रमण लैब", "params": {"ni": "उच्च कक्षा (n_i)", "nf": "निम्न कक्षा (n_f)"}, "demo": "n_f = 2 (बामर श्रेणी) सेट करके n_i को 3, 4 और 5 पर बदलें: 3D परमाणु में इलेक्ट्रॉन कक्षा बदलकर दृश्य प्रकाश के फोटॉन उत्सर्जित करेगा!", "formulas": [{"name": "बोर का हाइड्रोजन परमाणु मॉडल", "vars": "n = 1: −13.6 eV, n = 2: −3.4 eV, n = 3: −1.51 eV", "tip": "लाइमन = पराबैंगनी (UV), बामर = दृश्य (Visible), पाश्चन = अवरक्त (IR)!"}, {"name": "नाभिकीय त्रिज्या एवं द्रव्यमान-ऊर्जा", "vars": "नाभिकीय घनत्व द्रव्यमान संख्या A से स्वतंत्र (नियत) होता है", "tip": "1 u = 931.5 MeV; सभी नाभिकों का घनत्व समान (~2.3 × 10¹⁷ kg/m³) होता है!"}, {"name": "रेडियोधर्मी क्षय एवं अर्ध-आयु", "vars": "माध्य आयु τ = 1/λ = 1.44 T½", "tip": "नाभिकीय विखंडन भारी U-235 को तोड़ता है; संलयन सूर्य को ऊर्जा देता है।"}], "apps": [{"title": "GPS एवं NavIC उपग्रहों की परमाणु घड़ियाँ", "text": "रक्षा नेविगेशन उपग्रहों में सीज़ियम/रुबिडियम परमाणु घड़ियाँ क्वांटम ऊर्जा संक्रमण ΔE = hν से सटीक समय व स्थान निर्धारित करती हैं।"}, {"title": "परमाणु पनडुब्बी (INS अरिहंत) एवं लेज़र रेंजफाइंडर", "text": "परमाणु रिएक्टर E = Δmc² विखंडन ऊर्जा से पनडुब्बी को महीनों तक बिना ईंधन भरे पानी के नीचे चलाते हैं।"}], "quiz": [{"q": "हाइड्रोजन परमाणु की कौन सी स्पेक्ट्रमी श्रेणी दृश्य (Visible) क्षेत्र में आती है?", "opts": ["लाइमन", "बामर", "पाश्चन", "ब्रैकेट"], "exp": "n = 2 कक्षा पर समाप्त होने वाले संक्रमण (बामर श्रेणी) दृश्य प्रकाश क्षेत्र में होते हैं।"}, {"q": "परमाणु नाभिक का घनत्व द्रव्यमान संख्या A के किस घात के समानुपाती होता है?", "opts": ["A¹", "A^(1/3)", "A⁰ (नियत)", "A⁻¹"], "exp": "आयतन ∝ R³ ∝ A और द्रव्यमान ∝ A, अतः घनत्व A से स्वतंत्र (A⁰) होता है।"}]}, "19": {"title": "इलेक्ट्रॉनिक युक्तियाँ", "subtitle": "अर्धचालक, P-N संधि डायोड, दिष्टकारी एवं लॉजिक गेट्स", "simName": "3D P-N संधि अवक्षय परत (Depletion Layer) लैब", "params": {"vbias": "बायस वोल्टेज (V_bias)", "vbarrier": "रोधी विभव (0.3V Ge / 0.7V Si)"}, "demo": "बायस वोल्टेज को −5 V (पश्च बायस) से +5 V (अग्र बायस) तक खिसकाएं: 3D क्रिस्टल में बैंगनी अवक्षय परत पतली होती जाएगी और 0.7V पार करते ही धारा बहने लगेगी!", "formulas": [{"name": "P-प्रकार एवं N-प्रकार अर्धचालक", "vars": "N-प्रकार: बहुसंख्यक इलेक्ट्रॉन | P-प्रकार: बहुसंख्यक कोटर (Holes)", "tip": "याद रखें: N-प्रकार और P-प्रकार दोनों अर्धचालक विद्युत रूप से उदासीन (Neutral) होते हैं!"}, {"name": "दिष्टकारी (Rectifier) एवं जेनर डायोड", "vars": "जेनर डायोड पश्च बायस भंजन में वोल्टता नियंत्रक के रूप में कार्य करता है", "tip": "अक्सर पूछा गया प्रश्न: वोल्टेज रेगुलेटर के रूप में किस डायोड का उपयोग होता है? जेनर डायोड!"}, {"name": "सार्वत्रिक लॉजिक गेट्स (NAND व NOR)", "vars": "NAND और NOR को सार्वत्रिक (Universal) गेट कहा जाता है", "tip": "डी-मॉर्गन प्रमेय: (A + B)̅ = Ā·B̅ तथा (A·B)̅ = Ā + B̅।"}], "apps": [{"title": "एवियोनिक्स पावर सप्लाई दिष्टकारी एवं जेनर रेगुलेटर", "text": "विमान के जनरेटर से मिली AC को पूर्ण-तरंग दिष्टकारी DC में बदलते हैं और जेनर डायोड फ्लाइट कंप्यूटर को स्थिर वोल्टेज देते हैं।"}, {"title": "कॉकपिट सुरक्षा इंटरलॉक (डिजिटल लॉजिक गेट्स)", "text": "मिसाइल लॉन्च सिस्टम में AND लॉजिक गेट (मास्टर आर्म = 1 तथा ट्रिगर = 1) लगा होता है ताकि गलती से एक स्विच दबने पर फायर न हो।"}], "quiz": [{"q": "निम्नलिखित में से किन लॉजिक गेट्स को सार्वत्रिक गेट (Universal Gates) कहा जाता है?", "opts": ["AND एवं OR", "NAND एवं NOR", "XOR एवं XNOR", "NOT एवं AND"], "exp": "केवल NAND या केवल NOR गेट्स की सहायता से कोई भी अन्य लॉजिक गेट बनाया जा सकता है।"}, {"q": "P-N संधि डायोड में पश्च बायस (Reverse Bias) वोल्टेज बढ़ाने पर अवक्षय परत की चौड़ाई:", "opts": ["घटती है", "बढ़ती है", "नियत रहती है", "शून्य हो जाती है"], "exp": "पश्च बायस में बहुसंख्यक आवेश वाहक संधि से दूर खिंचते हैं, जिससे अवक्षय परत चौड़ी हो जाती है।"}]}};
+
+function bi(en, hi, inline = false) {
+  if (state.lang === 'en' || !hi) return en;
+  if (state.lang === 'hi') return hi;
+  return inline ? `${en} / ${hi}` : `${en}<span class="block text-[0.9em] text-slate-700 font-semibold mt-0.5">${hi}</span>`;
+}
+function biPlain(en, hi) {
+  if (state.lang === 'en' || !hi) return en;
+  if (state.lang === 'hi') return hi;
+  return `${en} • ${hi}`;
+}
+
 // ============================================================================
 // APP STATE
 // ============================================================================
@@ -1183,7 +1196,7 @@ const state = {
   classFilter: 'all',
   searchQuery: '',
   activeTab: 'applications',
-  lang: 'en',
+  lang: 'both',
   classroomMode: false,
   isPlaying: true,
   simSpeed: 1,
@@ -1226,8 +1239,8 @@ let activeSimUpdater = null;
 function initThree() {
   const container = document.getElementById('viewport-container');
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x040812);
-  scene.fog = new THREE.FogExp2(0x040812, 0.022);
+  scene.background = new THREE.Color(0xffffff);
+  scene.fog = new THREE.FogExp2(0xffffff, 0.012);
 
   camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 200);
   updateCameraPosition();
@@ -1239,16 +1252,16 @@ function initThree() {
   container.appendChild(renderer.domElement);
 
   // Lighting
-  scene.add(new THREE.AmbientLight(0x94a3b8, 0.75));
-  const dir1 = new THREE.DirectionalLight(0x38bdf8, 1.1);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  const dir1 = new THREE.DirectionalLight(0xffffff, 0.95);
   dir1.position.set(10, 16, 12);
   scene.add(dir1);
-  const dir2 = new THREE.DirectionalLight(0xf59e0b, 0.55);
+  const dir2 = new THREE.DirectionalLight(0xcbd5e1, 0.45);
   dir2.position.set(-10, 8, -10);
   scene.add(dir2);
 
   // Lab reference floor grid
-  const grid = new THREE.GridHelper(24, 24, 0x1e3a5f, 0x0f1c33);
+  const grid = new THREE.GridHelper(24, 24, 0x475569, 0xcbd5e1);
   grid.position.y = -2.2;
   scene.add(grid);
 
@@ -1379,7 +1392,7 @@ function buildChapterSimulation(ch) {
 
     const targetRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.55, 0.08, 12, 32),
-      new THREE.MeshBasicMaterial({ color: 0x10b981 })
+      new THREE.MeshBasicMaterial({ color: 0x047857 })
     );
     targetRing.rotation.x = Math.PI / 2;
     simGroup.add(targetRing);
@@ -1387,10 +1400,10 @@ function buildChapterSimulation(ch) {
     const trailGeo = new THREE.BufferGeometry();
     const trailPos = new Float32Array(80 * 3);
     trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
-    const trailLine = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    const trailLine = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0x0369a1 }));
     simGroup.add(trailLine);
 
-    const vArrow = makeArrow(0x10b981, 1.8);
+    const vArrow = makeArrow(0x047857, 1.8);
     simGroup.add(vArrow);
 
     activeSimUpdater = (t, params) => {
@@ -1443,9 +1456,9 @@ function buildChapterSimulation(ch) {
     );
     rampGroup.add(block);
 
-    const arrowN = makeArrow(0x38bdf8, 2.0);
-    const arrowF = makeArrow(0xf59e0b, 1.5);
-    const arrowMg = makeArrow(0xf43f5e, 2.4);
+    const arrowN = makeArrow(0x0369a1, 2.0);
+    const arrowF = makeArrow(0xb45309, 1.5);
+    const arrowMg = makeArrow(0xb91c1c, 2.4);
     simGroup.add(arrowN, arrowF, arrowMg);
 
     activeSimUpdater = (t, params) => {
@@ -1484,7 +1497,7 @@ function buildChapterSimulation(ch) {
     }
     const track = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+      new THREE.LineBasicMaterial({ color: 0x0369a1 })
     );
     simGroup.add(track);
 
@@ -1541,7 +1554,7 @@ function buildChapterSimulation(ch) {
     const spoke = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.22, 0.22), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
     rotor.add(spoke);
 
-    const arrowL = makeArrow(0x10b981, 3.2);
+    const arrowL = makeArrow(0x047857, 3.2);
     arrowL.position.set(0, 0.5, 0);
     simGroup.add(arrowL);
 
@@ -1577,7 +1590,7 @@ function buildChapterSimulation(ch) {
 
     const orbitRing = new THREE.Mesh(
       new THREE.TorusGeometry(4.2, 0.03, 8, 80),
-      new THREE.MeshBasicMaterial({ color: 0x10b981 })
+      new THREE.MeshBasicMaterial({ color: 0x047857 })
     );
     orbitRing.rotation.x = Math.PI / 2;
     simGroup.add(orbitRing);
@@ -1617,7 +1630,7 @@ function buildChapterSimulation(ch) {
 
     const particles = [];
     const pGeo = new THREE.SphereGeometry(0.1, 8, 8);
-    const pMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    const pMat = new THREE.MeshBasicMaterial({ color: 0x047857 });
     for (let i = 0; i < 48; i++) {
       const m = new THREE.Mesh(pGeo, pMat);
       m.userData = { x: -5 + Math.random() * 10, ang: Math.random() * Math.PI * 2, rFrac: Math.random() * 0.85 };
@@ -1695,7 +1708,7 @@ function buildChapterSimulation(ch) {
   else if (ch.id === 9) {
     const box = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(5, 5, 5)),
-      new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+      new THREE.LineBasicMaterial({ color: 0x0369a1 })
     );
     box.position.y = 0.5;
     simGroup.add(box);
@@ -1739,14 +1752,14 @@ function buildChapterSimulation(ch) {
     const wavePts = 90;
     const waveGeo = new THREE.BufferGeometry();
     waveGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wavePts * 3), 3));
-    const waveLine = new THREE.Line(waveGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    const waveLine = new THREE.Line(waveGeo, new THREE.LineBasicMaterial({ color: 0x0369a1 }));
     simGroup.add(waveLine);
 
     const nodesGroup = new THREE.Group();
     simGroup.add(nodesGroup);
     const nodeSpheres = [];
     for (let i = 0; i < 6; i++) {
-      const ns = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+      const ns = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), new THREE.MeshBasicMaterial({ color: 0xb45309 }));
       nodesGroup.add(ns);
       nodeSpheres.push(ns);
     }
@@ -1758,7 +1771,7 @@ function buildChapterSimulation(ch) {
     const bob = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 20), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x065f46 }));
     simGroup.add(bob);
     const rodGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 3.8, -2.5), new THREE.Vector3(0, 0, -2.5)]);
-    const rodLine = new THREE.Line(rodGeo, new THREE.LineBasicMaterial({ color: 0xcbd5e1 }));
+    const rodLine = new THREE.Line(rodGeo, new THREE.LineBasicMaterial({ color: 0x0f172a }));
     simGroup.add(rodLine);
 
     activeSimUpdater = (t, params) => {
@@ -1807,7 +1820,7 @@ function buildChapterSimulation(ch) {
       fieldLines.push(ln);
     }
 
-    const testCharge = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
+    const testCharge = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0x047857 }));
     simGroup.add(testCharge);
 
     activeSimUpdater = (t, params) => {
@@ -1861,7 +1874,7 @@ function buildChapterSimulation(ch) {
 
     const electrons = [];
     const eGeo = new THREE.SphereGeometry(0.11, 10, 10);
-    const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x0369a1 });
     for (let i = 0; i < 55; i++) {
       const e = new THREE.Mesh(eGeo, eMat);
       e.userData = { x: -4.8 + Math.random() * 9.6, y: (Math.random() - 0.5) * 2.2, z: (Math.random() - 0.5) * 2.2 };
@@ -1894,7 +1907,7 @@ function buildChapterSimulation(ch) {
   else if (ch.id === 13) {
     for (let y = -1.5; y <= 2.5; y += 2) {
       for (let z = -2; z <= 2; z += 2) {
-        const a = makeArrow(0x10b981, 8.5);
+        const a = makeArrow(0x047857, 8.5);
         a.position.set(-4.2, y, z);
         a.setDirection(new THREE.Vector3(1, 0, 0));
         simGroup.add(a);
@@ -1903,7 +1916,7 @@ function buildChapterSimulation(ch) {
 
     const helixGeo = new THREE.BufferGeometry();
     helixGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(180 * 3), 3));
-    const helixLine = new THREE.Line(helixGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    const helixLine = new THREE.Line(helixGeo, new THREE.LineBasicMaterial({ color: 0x0369a1 }));
     simGroup.add(helixLine);
 
     const particle = new THREE.Mesh(
@@ -1981,10 +1994,9 @@ function buildChapterSimulation(ch) {
     simGroup.add(axis);
 
     const eBars = [], bBars = [];
-    const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-    const bMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-    const barGeo = new THREE.BoxGeometry(0.08, 1, 0.08);
-    for (let i = 0; i < 44; i++) {
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x0369a1 });
+    const bMat = new THREE.MeshBasicMaterial({ color: 0xb45309 });
+    const barGeo = new THREE.BoxGeometry(0.08, 1, 0.08);    for (let i = 0; i < 44; i++) {
       const eb = new THREE.Mesh(barGeo, eMat);
       const bb = new THREE.Mesh(barGeo, bMat);
       bb.rotation.x = Math.PI / 2;
@@ -2022,15 +2034,15 @@ function buildChapterSimulation(ch) {
     lens.position.set(0, 0.5, 0);
     simGroup.add(lens);
 
-    const objArrow = makeArrow(0x10b981, 1.5);
-    const imgArrow = makeArrow(0xf59e0b, 1.5);
+    const objArrow = makeArrow(0x047857, 1.5);
+    const imgArrow = makeArrow(0xb45309, 1.5);
     simGroup.add(objArrow, imgArrow);
 
     const ray1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xf43f5e }));
-    const ray2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0x38bdf8 }));
+    const ray2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0x0369a1 }));
     simGroup.add(ray1, ray2);
 
-    const f1Dot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+    const f1Dot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xb45309 }));
     const f2Dot = f1Dot.clone();
     simGroup.add(f1Dot, f2Dot);
 
@@ -2081,7 +2093,7 @@ function buildChapterSimulation(ch) {
     const photons = [], electrons = [];
     const pGeo = new THREE.SphereGeometry(0.14, 12, 12);
     const pMat = new THREE.MeshBasicMaterial({ color: 0xa855f7 });
-    const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x0369a1 });
 
     for (let i = 0; i < 15; i++) {
       const ph = new THREE.Mesh(pGeo, pMat);
@@ -2135,8 +2147,8 @@ function buildChapterSimulation(ch) {
       simGroup.add(ring);
     }
 
-    const electron = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-    const photon = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+    const electron = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), new THREE.MeshBasicMaterial({ color: 0x0369a1 }));
+    const photon = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xb45309 }));
     simGroup.add(electron, photon);
 
     activeSimUpdater = (t, params) => {
@@ -2226,7 +2238,8 @@ function renderSidebar() {
   const filtered = CHAPTERS.filter(ch => {
     if (state.classFilter !== 'all' && String(ch.cls) !== state.classFilter) return false;
     if (!q) return true;
-    const inTitle = ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q);
+    const hi = HI_DATA[ch.id] || {};
+    const inTitle = ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q) || (hi.title || '').includes(q);
     const inFormula = ch.formulas.some(f => f.name.toLowerCase().includes(q) || f.eq.toLowerCase().includes(q));
     return inTitle || inFormula;
   });
@@ -2245,21 +2258,21 @@ function renderSidebar() {
     return `
       <button data-ch="${ch.id}" class="ch-item w-full text-left px-3 py-2.5 rounded-xl border transition flex items-start gap-2.5 ${
         active
-          ? 'bg-sky-500/15 border-sky-500/50 text-white shadow-sm'
-          : 'bg-transparent border-transparent hover:bg-slate-800/70 text-slate-300'
+          ? 'bg-slate-950 border-slate-950 text-white shadow-sm'
+          : 'bg-white border-slate-200 hover:bg-slate-100 text-black'
       }">
         <span class="font-mono-tech text-[11px] font-bold px-1.5 py-0.5 rounded mt-0.5 shrink-0 ${
-          active ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+          active ? 'bg-white text-black' : 'bg-slate-200 text-black'
         }">${String(ch.id).padStart(2, '0')}</span>
         <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold leading-snug truncate">${ch.title}</div>
-          <div class="text-[10px] text-slate-400 flex items-center gap-2 mt-0.5">
+          <div class="text-xs font-bold leading-snug">${state.lang === "hi" ? (HI_DATA[ch.id]?.title || ch.title) : ch.title}</div>${state.lang === "both" ? `<div class="text-[11px] font-semibold leading-snug ${active ? 'text-slate-200' : 'text-slate-700'}">${HI_DATA[ch.id]?.title || ""}</div>` : ""}
+          <div class="text-[10px] ${active ? 'text-slate-300' : 'text-slate-600'} flex items-center gap-2 mt-0.5 font-medium">
             <span>Class ${ch.cls}</span>
             <span>•</span>
             <span>${ch.formulas.length} Formulas</span>
           </div>
         </div>
-        ${taught ? '<span class="text-emerald-400 mt-0.5 shrink-0" title="Taught"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>' : ''}
+        ${taught ? `<span class="${active ? 'text-emerald-300' : 'text-emerald-700'} mt-0.5 shrink-0" title="Taught"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>` : ''}
       </button>
     `;
   }).join('');
@@ -2278,7 +2291,7 @@ function renderTelemetry(ch) {
   const metrics = ch.compute(params);
   document.getElementById('hud-telemetry').innerHTML = metrics.map(m => `
     <div class="hud-chip rounded-lg px-2.5 py-1.5">
-      <div class="text-[10px] uppercase tracking-wider text-slate-400">${m.label}</div>
+      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">${m.label}</div>
       <div class="font-mono-tech text-xs sm:text-sm font-bold ${m.color}">${m.val}</div>
     </div>
   `).join('');
@@ -2290,8 +2303,8 @@ function renderControls(ch) {
   container.innerHTML = ch.params.map(p => `
     <div class="space-y-1.5">
       <div class="flex items-center justify-between text-xs">
-        <label for="slider-${p.key}" class="font-medium text-slate-300">${p.label}</label>
-        <span id="val-${p.key}" class="font-mono-tech font-bold text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">${params[p.key]} ${p.unit}</span>
+        <label for="slider-${p.key}" class="font-bold text-black leading-snug">${biPlain(p.label, HI_DATA[ch.id]?.params?.[p.key])}</label>
+        <span id="val-${p.key}" class="font-mono-tech font-extrabold text-black bg-slate-100 px-2 py-0.5 rounded border border-slate-800">${params[p.key]} ${p.unit}</span>
       </div>
       <input id="slider-${p.key}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}" />
     </div>
@@ -2311,20 +2324,21 @@ function renderControls(ch) {
 function renderActiveChapterHeader(ch) {
   document.getElementById('ch-badge').textContent = `CH ${String(ch.id).padStart(2, '0')} • CLASS ${ch.cls}`;
   document.getElementById('ch-weightage').textContent = ch.priority;
-  document.getElementById('ch-title').textContent = ch.title;
-  document.getElementById('ch-subtitle').textContent = ch.subtitle;
-  document.getElementById('hud-sim-name').textContent = ch.simName;
+  const hi = HI_DATA[ch.id] || {};
+  document.getElementById('ch-title').innerHTML = bi(ch.title, hi.title, true);
+  document.getElementById('ch-subtitle').innerHTML = biPlain(ch.subtitle, hi.subtitle);
+  document.getElementById('hud-sim-name').textContent = biPlain(ch.simName, hi.simName);
   document.getElementById('hud-primary-formula').textContent = ch.primaryFormula;
 
   const isTaught = !!state.taughtChapters[ch.id];
   const btn = document.getElementById('btn-mark-taught');
-  document.getElementById('mark-taught-text').textContent = isTaught ? 'Taught ✓' : 'Mark Taught';
+  document.getElementById('mark-taught-text').textContent = isTaught ? biPlain('Taught ✓', 'पढ़ाया गया ✓') : biPlain('Mark Taught', 'पढ़ाया गया');
   btn.className = isTaught
-    ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-semibold text-emerald-300 border border-emerald-500/40 transition'
-    : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700/70 transition';
+    ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-xs font-extrabold text-emerald-950 border-2 border-emerald-800 transition'
+    : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-xs font-bold text-black border-2 border-slate-800 transition';
 
-  document.getElementById('demo-lang-pill').textContent = state.lang === 'en' ? 'EN' : 'HINGLISH';
-  document.getElementById('teacher-demo-script').textContent = ch.demoScript[state.lang];
+  document.getElementById('demo-lang-pill').textContent = state.lang === 'both' ? 'EN + हिन्दी' : state.lang === 'hi' ? 'हिन्दी' : 'EN';
+  document.getElementById('teacher-demo-script').innerHTML = bi(ch.demoScript.en, hi.demo);
 }
 
 function renderTabContent(ch) {
@@ -2334,74 +2348,81 @@ function renderTabContent(ch) {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const active = btn.dataset.tab === state.activeTab;
     btn.className = active
-      ? 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-sky-400 text-sky-300 transition flex items-center gap-1.5'
-      : 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white transition flex items-center gap-1.5';
+      ? 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-black text-black transition flex items-center gap-1.5'
+      : 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-black transition flex items-center gap-1.5';
   });
 
   if (state.activeTab === 'applications') {
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        ${ch.applications.map(app => `
-          <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 space-y-2 hover:border-sky-500/40 transition">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+        ${ch.applications.map((app, aIdx) => {
+          const hiApp = HI_DATA[ch.id]?.apps?.[aIdx] || {};
+          return `
+          <div class="rounded-xl bg-white border-2 border-slate-300 p-4 space-y-2 hover:border-black transition">
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center text-white shrink-0 mt-0.5">
                 <i data-lucide="${app.icon}" class="w-4 h-4"></i>
               </div>
-              <h4 class="text-sm font-bold text-white">${app.title}</h4>
+              <h4 class="text-sm font-extrabold text-black leading-snug">${bi(app.title, hiApp.title)}</h4>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${app[state.lang]}</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed">${bi(app.en, hiApp.text)}</p>
           </div>
-        `).join('')}
+        `; }).join('')}
       </div>
     `;
   } else if (state.activeTab === 'formulas') {
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        ${ch.formulas.map(f => `
-          <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-4 flex flex-col justify-between gap-3">
+        ${ch.formulas.map((f, fIdx) => {
+          const hiF = HI_DATA[ch.id]?.formulas?.[fIdx] || {};
+          return `
+          <div class="rounded-xl bg-white border-2 border-slate-300 p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="text-xs font-bold text-sky-400 uppercase tracking-wide mb-1.5">${f.name}</div>
-              <div class="font-mono-tech text-xs sm:text-sm font-bold text-white bg-slate-950/90 border border-slate-800 rounded-lg px-3 py-2.5 break-words">${f.eq}</div>
-              <p class="text-[11px] text-slate-400 mt-2">${f.vars}</p>
+              <div class="text-xs font-extrabold text-black uppercase tracking-wide mb-1.5">${bi(f.name, hiF.name)}</div>
+              <div class="font-mono-tech text-xs sm:text-sm font-extrabold text-black bg-slate-100 border-2 border-slate-900 rounded-lg px-3 py-2.5 break-words">${f.eq}</div>
+              <p class="text-xs font-medium text-slate-800 mt-2">${bi(f.vars, hiF.vars)}</p>
             </div>
-            <div class="space-y-1.5 pt-2 border-t border-slate-800/80">
-              <div class="text-[11px] font-mono-tech text-emerald-300">Unit: ${f.unit}</div>
-              <div class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-md px-2 py-1"><strong>X-Group Tip:</strong> ${f.tip}</div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-300">
+              <div class="text-xs font-mono-tech font-bold text-emerald-950">Unit / मात्रक: ${f.unit}</div>
+              <div class="text-xs font-medium text-black bg-amber-50 border border-amber-700 rounded-md px-2 py-1.5"><strong>X-Group Tip / टिप:</strong> ${bi(f.tip, hiF.tip)}</div>
             </div>
           </div>
-        `).join('')}
+        `; }).join('')}
       </div>
     `;
   } else if (state.activeTab === 'quiz') {
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         ${ch.quiz.map((qObj, qIdx) => {
+          const hiQ = HI_DATA[ch.id]?.quiz?.[qIdx] || {};
           const key = `${ch.id}-${qIdx}`;
           const chosen = state.quizAnswers[key];
           const answered = chosen !== undefined;
           return `
-            <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-4 space-y-3">
+            <div class="rounded-xl bg-white border-2 border-slate-300 p-4 space-y-3">
               <div class="flex items-start gap-2">
-                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Q${qIdx + 1}</span>
-                <p class="text-xs sm:text-sm font-semibold text-white leading-snug">${qObj.q}</p>
+                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-slate-950 text-white shrink-0">Q${qIdx + 1}</span>
+                <p class="text-xs sm:text-sm font-extrabold text-black leading-snug">${bi(qObj.q, hiQ.q)}</p>
               </div>
               <div class="space-y-1.5">
                 ${qObj.opts.map((opt, oIdx) => {
-                  let cls = 'bg-slate-950/80 border-slate-800 text-slate-300 hover:border-sky-500/50';
+                  const hiOpt = hiQ.opts?.[oIdx];
+                  let cls = 'bg-slate-50 border-slate-400 text-black font-medium hover:border-black hover:bg-slate-100';
                   if (answered) {
-                    if (oIdx === qObj.ans) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
-                    else if (oIdx === chosen) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                    if (oIdx === qObj.ans) cls = 'bg-emerald-100 border-emerald-800 text-emerald-950 font-extrabold';
+                    else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-800 text-rose-950 font-bold';
                   }
+                  const optText = (hiOpt && hiOpt !== opt) ? biPlain(opt, hiOpt) : opt;
                   return `
                     <button data-qidx="${qIdx}" data-oidx="${oIdx}" class="quiz-opt w-full text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">
-                      <span class="font-mono-tech mr-2 opacity-70">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+                      <span class="font-mono-tech mr-2 opacity-70">${String.fromCharCode(65 + oIdx)}.</span>${optText}
                     </button>
                   `;
                 }).join('')}
               </div>
               ${answered ? `
-                <div class="text-xs rounded-lg p-2.5 ${chosen === qObj.ans ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-200 border border-amber-500/30'}">
-                  <strong>${chosen === qObj.ans ? 'Correct (+1)!' : 'Explanation (−0.25):'}</strong> ${qObj.exp}
+                <div class="text-xs rounded-lg p-2.5 ${chosen === qObj.ans ? 'bg-emerald-50 text-emerald-950 border-2 border-emerald-800 font-medium' : 'bg-amber-50 text-black border-2 border-amber-800 font-medium'}">
+                  <strong>${chosen === qObj.ans ? 'Correct / सही (+1)!' : 'Explanation / व्याख्या (−0.25):'}</strong> ${bi(qObj.exp, hiQ.exp)}
                 </div>
               ` : ''}
             </div>
@@ -2448,12 +2469,12 @@ function selectChapter(id) {
 function renderSyllabusModal() {
   const grid = document.getElementById('modal-syllabus-grid');
   grid.innerHTML = CHAPTERS.map(ch => `
-    <button data-jump="${ch.id}" class="modal-jump-btn text-left p-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-sky-500/50 transition flex items-start gap-3">
-      <span class="font-mono-tech text-xs font-bold px-2 py-1 rounded bg-sky-500/15 text-sky-300 shrink-0">${String(ch.id).padStart(2, '0')}</span>
+    <button data-jump="${ch.id}" class="modal-jump-btn text-left p-3.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-300 hover:border-black transition flex items-start gap-3">
+      <span class="font-mono-tech text-xs font-bold px-2 py-1 rounded bg-slate-950 text-white shrink-0">${String(ch.id).padStart(2, '0')}</span>
       <div class="min-w-0">
-        <div class="text-xs font-bold text-white">${ch.title}</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">${ch.simName}</div>
-        <div class="text-[10px] font-mono-tech text-amber-300/90 mt-1 truncate">${ch.primaryFormula}</div>
+        <div class="text-xs font-extrabold text-black">${biPlain(ch.title, HI_DATA[ch.id]?.title)}</div>
+        <div class="text-[11px] font-medium text-slate-700 mt-0.5">${biPlain(ch.simName, HI_DATA[ch.id]?.simName)}</div>
+        <div class="text-[10px] font-mono-tech font-bold text-sky-900 mt-1 truncate">${ch.primaryFormula}</div>
       </div>
     </button>
   `).join('');
@@ -2498,8 +2519,8 @@ function bindEvents() {
       state.classFilter = btn.dataset.filter;
       document.querySelectorAll('.filter-btn').forEach(b => {
         b.className = b === btn
-          ? 'filter-btn px-2 py-1 rounded text-[11px] font-semibold bg-sky-500 text-slate-950 transition'
-          : 'filter-btn px-2 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-white transition';
+          ? 'filter-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-950 text-white transition'
+          : 'filter-btn px-2 py-1 rounded text-[11px] font-semibold text-slate-800 hover:bg-slate-200 transition';
       });
       renderSidebar();
     });
@@ -2530,10 +2551,12 @@ function bindEvents() {
   });
 
   document.getElementById('btn-lang-toggle').addEventListener('click', () => {
-    state.lang = state.lang === 'en' ? 'hinglish' : 'en';
-    document.getElementById('lang-label').textContent = state.lang === 'en' ? 'EN' : 'Hinglish';
+    state.lang = state.lang === 'both' ? 'hi' : state.lang === 'hi' ? 'en' : 'both';
+    document.getElementById('lang-label').textContent = state.lang === 'both' ? 'EN + हिन्दी' : state.lang === 'hi' ? 'हिन्दी' : 'EN';
     const ch = getActiveChapter();
+    renderSidebar();
     renderActiveChapterHeader(ch);
+    renderControls(ch);
     renderTabContent(ch);
   });
 
@@ -2566,8 +2589,8 @@ function bindEvents() {
       state.simSpeed = Number(btn.dataset.speed);
       document.querySelectorAll('.speed-btn').forEach(b => {
         b.className = b === btn
-          ? 'speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-sky-500/20 text-sky-300 border border-sky-500/40 transition'
-          : 'speed-btn px-2 py-1 rounded text-[11px] font-mono-tech bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+          ? 'speed-btn px-2 py-1 rounded text-[11px] font-mono-tech font-bold bg-slate-950 text-white border border-slate-950 transition'
+          : 'speed-btn px-2 py-1 rounded text-[11px] font-mono-tech font-bold bg-white text-black border border-slate-400 hover:bg-slate-200 transition';
       });
     });
   });
